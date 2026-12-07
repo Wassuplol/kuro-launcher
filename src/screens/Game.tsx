@@ -32,6 +32,7 @@ export function GameScreen() {
   const loadServers = useDiscovery((state) => state.loadServers);
 
   const [tab, setTab] = useState<"about" | "servers">("about");
+  const [art, setArt] = useState<string | null>(null);
 
   useEffect(() => {
     if (target) void loadGame(target.universe);
@@ -39,6 +40,23 @@ export function GameScreen() {
 
   useEffect(() => {
     setTab("about");
+  }, [target]);
+
+  // Roblox's own sixteen by nine art for this place. The page has room for a banner, so it
+  // gets one; a game with no rendered art keeps the icon band.
+  useEffect(() => {
+    if (!target) return;
+    let alive = true;
+    setArt(null);
+    void api
+      .gameHero(target.universe)
+      .then((url) => {
+        if (alive) setArt(url);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
   }, [target]);
 
   if (!target) {
@@ -88,56 +106,70 @@ export function GameScreen() {
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-start gap-6 pt-1">
-        <div className="h-[188px] w-[188px] shrink-0 overflow-hidden rounded-[12px] bg-raised shadow-[0_24px_54px_-24px_rgba(0,0,0,0.95)] ring-1 ring-white/10">
-          {detail?.icon ? (
-            <img src={detail.icon} alt="" className="h-full w-full object-cover" />
-          ) : null}
-        </div>
+      <section className="hero-frame relative mt-1 overflow-hidden rounded-[16px] bg-panel">
+        {art ? (
+          <img src={art} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+        ) : detail?.icon ? (
+          <img
+            src={detail.icon}
+            alt=""
+            aria-hidden
+            className="absolute inset-0 h-full w-full scale-125 object-cover blur-[36px] saturate-150 brightness-50"
+          />
+        ) : null}
+        <span aria-hidden className="game-scrim absolute inset-0" />
 
-        <div className="min-w-[280px] flex-1">
-          <h2 className="text-[32px] leading-[1.08] font-semibold tracking-[-0.024em] text-body">
-            {name}
-          </h2>
-
-          <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[12.5px] text-muted">
-            <span>by {detail?.creator || "an unknown creator"}</span>
-            <span aria-hidden className="h-[3px] w-[3px] rounded-full bg-white/20" />
-            {/* A paid game says so before the Play button, not after the client opens. */}
-            <span className={detail?.price ? "text-gold" : undefined}>
-              {detail == null ? "…" : detail.price ? `${detail.price} Robux to play` : "Free"}
-            </span>
-            {detail?.genre ? (
-              <>
-                <span aria-hidden className="h-[3px] w-[3px] rounded-full bg-white/20" />
-                <span>{detail.genre}</span>
-              </>
-            ) : null}
-          </p>
-
-          <div className="mt-4 flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => prefill(String(target.place))}
-              className="ui flex h-[30px] items-center gap-1.5 rounded-control bg-gold px-3 text-[12px] font-semibold text-page hover:bg-gold-hover"
-            >
-              <Play size={13} strokeWidth={2.2} />
-              Play
-            </button>
-            <button
-              type="button"
-              onClick={() => void api.openSite(`https://www.roblox.com/games/${target.place}`)}
-              className="ui flex h-[30px] items-center gap-1.5 rounded-control border border-white/10 px-3 text-[12px] text-muted hover:border-white/20 hover:text-body"
-            >
-              <ExternalLink size={12} strokeWidth={1.7} />
-              Open on roblox.com
-            </button>
-            {loading ? (
-              <span className="ml-1 text-[11px] text-[var(--dim)]">Reading</span>
+        <div className="relative flex min-h-[300px] flex-wrap items-end gap-6 p-7">
+          <div className="h-[132px] w-[132px] shrink-0 overflow-hidden rounded-[13px] shadow-[0_26px_50px_-22px_rgb(0_0_0/0.95)] ring-1 ring-white/15">
+            {detail?.icon ? (
+              <img src={detail.icon} alt="" className="h-full w-full object-cover" />
             ) : null}
           </div>
+
+          <div className="min-w-[260px] flex-1 pb-1">
+            <h2 className="text-[34px] leading-[1.03] font-semibold tracking-[-0.028em] text-body">
+              {name}
+            </h2>
+
+            <p className="mt-2.5 flex flex-wrap items-center gap-2 text-[12.5px] text-muted">
+              <span>by {detail?.creator || "an unknown creator"}</span>
+              <span aria-hidden className="h-[3px] w-[3px] rounded-full bg-white/20" />
+              {/* A paid game says so before the Play button, not after the client opens. */}
+              <span className={detail?.price ? "text-gold" : undefined}>
+                {detail == null ? "…" : detail.price ? `${detail.price} Robux to play` : "Free"}
+              </span>
+              {detail?.genre && detail.genre.trim().toLowerCase() !== "all" ? (
+                <>
+                  <span aria-hidden className="h-[3px] w-[3px] rounded-full bg-white/20" />
+                  <span>{detail.genre}</span>
+                </>
+              ) : null}
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => prefill(String(target.place))}
+                className="ui flex h-[32px] items-center gap-1.5 rounded-[7px] bg-gold px-3.5 text-[12.5px] font-semibold text-page shadow-[0_10px_24px_-12px_rgb(231_193_105/0.55)] hover:bg-gold-hover"
+              >
+                <Play size={13} strokeWidth={2.3} />
+                Play
+              </button>
+              <button
+                type="button"
+                onClick={() => void api.openSite(`https://www.roblox.com/games/${target.place}`)}
+                className="ui flex h-[32px] items-center gap-1.5 rounded-[7px] border border-white/12 px-3.5 text-[12.5px] text-body/90 hover:border-white/22 hover:text-body"
+              >
+                <ExternalLink size={12} strokeWidth={1.8} />
+                Open on roblox.com
+              </button>
+              {loading ? (
+                <span className="ml-1 text-[11px] text-[var(--dim)]">Reading</span>
+              ) : null}
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
       <dl className="mt-6 flex flex-wrap border-t border-white/6 pt-3.5">
         <Fact label="Playing" value={detail ? detail.players.toLocaleString() : "…"} />
@@ -147,7 +179,7 @@ export function GameScreen() {
           value={ratio === null ? (detail ? "no votes" : "…") : `${ratio}%`}
           note={ratio === null ? undefined : `of ${total.toLocaleString()}`}
         />
-        <Fact label="Max players" value={detail ? String(detail.maxPlayers) : "…"} />
+        <Fact label="Per server" value={detail ? String(detail.maxPlayers) : "…"} />
       </dl>
 
       <div className="mt-6 flex gap-6 border-b border-white/6">

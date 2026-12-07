@@ -38,7 +38,7 @@ folder and run `sha256sum -c SHA256SUMS.txt` before running anything.
 
 | Works | Notes |
 |---|---|
-| **Home** | Roblox's whole catalogue, and it needs no session: twenty-five shelves across five pages, composed rather than stacked. One spotlight for the game Roblox ranks first, a card of the launches this machine made, then the charts, the music rows and the seventeen genre rows under three group labels, with a sticky genre index beside them on a wide window. Every card arrives complete in the same call, and sponsored tiles are dropped rather than drawn |
+| **Home** | Roblox's whole catalogue, and it needs no session: twenty-five shelves across five pages, composed rather than stacked. One spotlight over the game Roblox ranks first, drawn on that game's own sixteen by nine key art; a card of the launches this machine made; then the charts, the music rows and the seventeen genre rows under three group labels, in three card sizes, with a sticky genre index beside them on a wide window. Every card arrives complete in the same call, and sponsored tiles are dropped rather than drawn |
 | **Profile** | Any account's page: name, join date, description, friends and followers, the groups they are in with the role held in each, and what they published. Public, so a stranger opens before anybody signs in |
 | **Stage** | One pad per account on this machine, with the avatar Roblox renders for that account right now, lit when it can start and unlit when it is left off. A server can be picked from the place's public list, lowest ping first, and one press starts every lit pad in that exact instance. Two pads need the multi-instance lock, and the page says so before it needs it |
 | **Search** | Games and people from Roblox's index, one deliberate query at a time |
@@ -61,7 +61,7 @@ folder and run `sha256sum -c SHA256SUMS.txt` before running anything.
 | **Install** | NSIS and MSI installers and a portable exe, built by CI on a tag, with SHA-256 for every file |
 
 <p align="center">
-  <img src="assets/home.webp" alt="Home: one spotlight, the launches this machine made, then the catalogue in three groups, with the genre index beside it" width="100%">
+  <img src="assets/home.webp" alt="Home: a spotlight over the game Roblox ranks first, using its own key art; the launches this machine made; then the catalogue in three groups" width="100%">
 </p>
 
 <p align="center">
@@ -77,7 +77,7 @@ folder and run `sha256sum -c SHA256SUMS.txt` before running anything.
 </p>
 
 <p align="center">
-  <img src="assets/game.webp" alt="A game page: the icon at full size, its access and actions, four facts on a ruled strip, and tabs with an underline" width="100%">
+  <img src="assets/game.webp" alt="A game page: a banner of the game's own key art with the icon, its access and actions, four facts on a ruled strip, and tabs with an underline" width="100%">
 </p>
 
 <p align="center">

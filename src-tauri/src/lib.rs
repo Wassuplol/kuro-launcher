@@ -1787,6 +1787,19 @@ async fn library_recent(state: State<'_, AppState>) -> Result<library::Log, Laun
     .map_err(|e| worker_failed(format!("The play log was not read: {e}")))
 }
 
+/// The wide art for one game, for the two places with room to show it.
+#[tauri::command]
+async fn game_hero(
+    state: State<'_, AppState>,
+    universe: u64,
+) -> Result<Option<String>, LaunchError> {
+    let budget = state.budget.clone();
+    let cache = state.cache.clone();
+    tauri::async_runtime::spawn_blocking(move || discovery::hero(&budget, &cache, universe))
+        .await
+        .map_err(|e| worker_failed(format!("The game art was not read: {e}")))
+}
+
 /// Records a launch that actually started. Called after `launch_start` answers,
 /// because the page is what knows which game a place belongs to.
 #[tauri::command]
@@ -2726,6 +2739,7 @@ pub fn run() {
             discovery_servers,
             discovery_budget,
             library_favorites,
+            game_hero,
             library_recent,
             library_record,
             library_clear,

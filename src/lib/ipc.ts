@@ -206,6 +206,8 @@ export const api = {
     call<DiscoverySearch>("discovery_search", { term, people }),
   discoveryBudget: () => call<[string, number, number][]>("discovery_budget"),
   discoveryGame: (universe: number) => call<GameDetail>("discovery_game", { universe }),
+  /** The sixteen by nine art Roblox renders for a game page. Null when it has none. */
+  gameHero: (universe: number) => call<string | null>("game_hero", { universe }),
   discoveryServers: (place: number) => call<GameServers>("discovery_servers", { place }),
 
   /** One page of the account's favourites. Public data: no session needed. */

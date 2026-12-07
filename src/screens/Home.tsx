@@ -51,6 +51,7 @@ export function HomeScreen() {
   const reduced = useReducedMotion();
   const [active, setActive] = useState<string | null>(null);
   const [recent, setRecent] = useState<Played[] | null>(null);
+  const [hero, setHero] = useState<string | null>(null);
 
   useEffect(() => {
     // Both at mount on purpose: `loadRest` waits for the first page itself, so the first
@@ -138,6 +139,27 @@ export function HomeScreen() {
 
   const total = shelves.reduce((sum, shelf) => sum + shelf.games.length, 0);
 
+  // Roblox renders a sixteen by nine image for every game page. The spotlight is the one
+  // place with room for it, so it asks once per lead and falls back to the icon.
+  const leadUniverse = lead?.game.universe ?? null;
+  useEffect(() => {
+    if (leadUniverse === null) {
+      setHero(null);
+      return;
+    }
+    let alive = true;
+    setHero(null);
+    void api
+      .gameHero(leadUniverse)
+      .then((url) => {
+        if (alive) setHero(url);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [leadUniverse]);
+
   const jump = (id: string) => {
     document
       .getElementById(`shelf-${id}`)
@@ -176,7 +198,7 @@ export function HomeScreen() {
       {shelves.length > 0 ? (
         <div className="grid grid-cols-1 items-start min-[1400px]:grid-cols-[minmax(0,1fr)_236px] min-[1400px]:gap-7">
           <div className="min-w-0">
-            {lead ? <Spotlight game={lead.game} from={lead.shelf} /> : null}
+            {lead ? <Spotlight game={lead.game} from={lead.shelf} art={hero} /> : null}
 
             {recent && recent.length > 0 ? <KeepPlaying entries={recent} /> : null}
 
@@ -203,6 +225,7 @@ export function HomeScreen() {
                   <Shelf
                     key={shelf.id}
                     shelf={shelf}
+                    size="lg"
                     // The spotlight already showed this game at three times the size.
                     skip={shelf.id === "top-trending" ? lead?.game.universe : undefined}
                     ranked={shelf.id === "top-playing-now"}
@@ -214,7 +237,7 @@ export function HomeScreen() {
             {music.length > 0 ? (
               <Group label="Music">
                 {music.map((shelf) => (
-                  <Shelf key={shelf.id} shelf={shelf} />
+                  <Shelf key={shelf.id} shelf={shelf} size="md" />
                 ))}
               </Group>
             ) : null}
@@ -222,7 +245,7 @@ export function HomeScreen() {
             {genres.length > 0 ? (
               <Group label="By genre">
                 {genres.map((shelf) => (
-                  <Shelf key={shelf.id} shelf={shelf} />
+                  <Shelf key={shelf.id} shelf={shelf} size="sm" />
                 ))}
               </Group>
             ) : null}
@@ -230,7 +253,7 @@ export function HomeScreen() {
             {extras.length > 0 ? (
               <Group label="Also here">
                 {extras.map((shelf) => (
-                  <Shelf key={shelf.id} shelf={shelf} />
+                  <Shelf key={shelf.id} shelf={shelf} size="sm" />
                 ))}
               </Group>
             ) : null}
@@ -279,14 +302,26 @@ export function HomeScreen() {
  * out of a square asset: no stretched screenshot, no invented key art, and every game in
  * the catalogue can fill it.
  */
-function Spotlight({ game, from }: { game: GameCard; from: string }) {
+function Spotlight({
+  game,
+  from,
+  art,
+}: {
+  game: GameCard;
+  from: string;
+  art: string | null;
+}) {
   const openGame = useShell((state) => state.openGame);
   const prefill = useShell((state) => state.prefill);
   const name = game.name.trim();
 
   return (
-    <section className="spotlight relative mt-1 h-[214px] overflow-hidden rounded-[14px] border border-white/8 bg-panel">
-      {game.icon ? (
+    <section className="spotlight hero-frame relative mt-1 h-[240px] overflow-hidden rounded-[16px] bg-panel">
+      {art ? (
+        // The game's own page art, at the size Roblox renders it. A square icon stretched
+        // across a band is a blur; this is a picture.
+        <img src={art} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+      ) : game.icon ? (
         <img
           src={game.icon}
           alt=""
@@ -296,50 +331,59 @@ function Spotlight({ game, from }: { game: GameCard; from: string }) {
       ) : null}
       <span aria-hidden className="spotlight-scrim absolute inset-0" />
 
-      <div className="relative flex h-full items-center gap-[22px] px-[26px]">
+      <div className="relative flex h-full items-center gap-6 px-7">
         <button
           type="button"
           onClick={() => openGame(game.universe, game.place)}
           title={name ? `Open ${name}` : "Open the game"}
-          className="spot-art block h-[150px] w-[150px] shrink-0 overflow-hidden rounded-[12px] shadow-[0_20px_48px_-20px_rgba(0,0,0,0.95)] ring-1 ring-white/10"
+          className="spot-art group/art block h-[150px] w-[150px] shrink-0 overflow-hidden rounded-[13px] shadow-[0_26px_50px_-22px_rgb(0_0_0/0.95)] ring-1 ring-white/15"
         >
           {game.icon ? (
-            <img src={game.icon} alt="" className="h-full w-full object-cover" />
+            <img
+              src={game.icon}
+              alt=""
+              className="h-full w-full object-cover transition-transform duration-[520ms] ease-[var(--ease-out)] group-hover/art:scale-[1.06]"
+            />
           ) : null}
         </button>
 
         <div className="min-w-0">
-          <h2 className="spot-name max-w-[34ch] truncate text-[31px] leading-[1.06] font-semibold tracking-[-0.024em] text-body">
+          {/* The editorial line first, the name second, the numbers third: the same order
+              a masthead uses, and the only order where a 32 px name is not the first thing
+              shouting. */}
+          <p className="text-[9.5px] font-semibold tracking-[0.16em] text-[var(--dim)] uppercase">
+            #1 in {from}
+          </p>
+
+          <h2 className="spot-name mt-2 max-w-[34ch] truncate text-[32px] leading-[1.04] font-semibold tracking-[-0.026em] text-body">
             {name || "Reading the name"}
           </h2>
 
-          <div className="spot-meta mt-2.5 flex min-w-0 items-center gap-2.5 text-[12px] text-muted">
+          <div className="spot-meta mt-3 flex min-w-0 items-center gap-2.5 text-[12px] text-muted">
             <span className="flex shrink-0 items-center gap-1.5 text-body">
               <span
                 aria-hidden
-                className="h-[5px] w-[5px] rounded-full bg-success shadow-[0_0_8px_rgba(143,217,182,0.6)]"
+                className="h-[5px] w-[5px] rounded-full bg-success shadow-[0_0_9px_rgb(143_217_182/0.65)]"
               />
               <span className="num">{game.players.toLocaleString()} playing</span>
             </span>
             <span aria-hidden className="h-[3px] w-[3px] shrink-0 rounded-full bg-white/20" />
-            <span className="truncate">#1 in {from}</span>
-            <span aria-hidden className="h-[3px] w-[3px] shrink-0 rounded-full bg-white/20" />
             <span className="shrink-0">{game.price ? `${game.price} Robux` : "Free"}</span>
           </div>
 
-          <div className="mt-4 flex gap-1.5">
+          <div className="mt-5 flex gap-1.5">
             <button
               type="button"
               onClick={() => prefill(String(game.place))}
-              className="ui flex h-[30px] items-center gap-1.5 rounded-control bg-gold px-3 text-[12px] font-semibold text-page hover:bg-gold-hover"
+              className="ui flex h-[32px] items-center gap-1.5 rounded-[7px] bg-gold px-3.5 text-[12.5px] font-semibold text-page shadow-[0_10px_24px_-12px_rgb(231_193_105/0.55)] hover:bg-gold-hover"
             >
-              <Play size={13} strokeWidth={2.2} />
+              <Play size={13} strokeWidth={2.3} />
               Play
             </button>
             <button
               type="button"
               onClick={() => openGame(game.universe, game.place)}
-              className="ui flex h-[30px] items-center rounded-control border border-white/10 px-3 text-[12px] text-muted hover:border-white/20 hover:text-body"
+              className="ui flex h-[32px] items-center rounded-[7px] border border-white/12 px-3.5 text-[12.5px] text-body/90 hover:border-white/22 hover:text-body"
             >
               Game page
             </button>
@@ -409,25 +453,44 @@ function Group({
 }) {
   return (
     <section className="mt-8">
-      <div className="flex items-baseline gap-2.5">
+      <div className="flex items-center gap-3">
         <h2 className="shrink-0 text-[11px] font-semibold tracking-[0.16em] text-muted uppercase">
           {label}
         </h2>
-        {note ? <p className="min-w-0 truncate text-[11px] text-[var(--dim)]">{note}</p> : null}
+        {note ? <p className="min-w-0 shrink-0 truncate text-[11px] text-[var(--dim)]">{note}</p> : null}
+        {/* A rule that runs out rather than a border that runs edge to edge: the group is
+            a chapter, not a box. */}
+        <span aria-hidden className="h-px min-w-4 flex-1 bg-gradient-to-r from-white/10 to-transparent" />
       </div>
       {children}
     </section>
   );
 }
 
+/**
+ * Three sizes, one per band.
+ *
+ * A page of twenty-five rows at one size has no rhythm however good that size is. The
+ * charts are the page's subject, so they get the largest card; the music rows are a
+ * diversion and get the middle one; the seventeen genre rows are a directory and get the
+ * smallest, which is also the only way all seventeen are reachable without a long scroll.
+ */
+const TILE: Record<"lg" | "md" | "sm", string> = {
+  lg: "w-[190px]",
+  md: "w-[168px]",
+  sm: "w-[150px]",
+};
+
 function Shelf({
   shelf,
   skip,
   ranked,
+  size = "md",
 }: {
   shelf: ShelfRow;
   skip?: number;
   ranked?: boolean;
+  size?: "lg" | "md" | "sm";
 }) {
   const games = skip ? shelf.games.filter((game) => game.universe !== skip) : shelf.games;
   if (games.length === 0) return null;
@@ -453,7 +516,7 @@ function Shelf({
             key={`${shelf.id}-${game.universe}`}
             game={game}
             rank={ranked ? index + 1 : undefined}
-            className="w-[158px] shrink-0"
+            className={`${TILE[size]} shrink-0`}
           />
         ))}
       </div>

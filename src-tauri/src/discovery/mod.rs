@@ -891,6 +891,67 @@ fn detail_of(game: &RawGame) -> Detail {
     }
 }
 
+/// The wide art behind a game.
+///
+/// Every icon is a square, and a spotlight built from a stretched square is a blur, not a
+/// picture. Roblox renders each game page at sixteen by nine and serves it anonymously, so
+/// the one place with room for key art asks for it once and keeps it for an hour.
+const HEROES: &str = "https://thumbnails.roblox.com/v1/games/multiget/thumbnails";
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawHeroes {
+    #[serde(default)]
+    data: Vec<RawHero>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawHero {
+    #[serde(default)]
+    thumbnails: Vec<RawHeroShot>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawHeroShot {
+    #[serde(default)]
+    state: String,
+    #[serde(default)]
+    image_url: String,
+}
+
+/// The first finished screenshot for a universe, or nothing.
+///
+/// A game with no rendered art is not a failure: the caller falls back to the icon, and
+/// every square in the catalogue has one of those.
+pub fn hero(budget: &Budget, cache: &Cache, universe: u64) -> Option<String> {
+    let key = format!("hero:{universe}");
+    if let Some(url) = cache.get(&key) {
+        return Some(url);
+    }
+
+    budget.spend(Class::Thumbs).ok()?;
+    let url = format!(
+        "{HEROES}?universeIds={universe}&size=768x432&format=Png&isCircular=false&countPerUniverse=1"
+    );
+    let answer = http::get(&url).ok()?;
+    if !answer.ok() {
+        return None;
+    }
+
+    let parsed: RawHeroes = serde_json::from_str(&answer.body).ok()?;
+    let shot = parsed
+        .data
+        .first()?
+        .thumbnails
+        .first()
+        .filter(|shot| shot.state == "Completed" && !shot.image_url.is_empty())?;
+
+    cache.put(&key, &shot.image_url, Duration::from_secs(3600));
+    Some(shot.image_url.clone())
+}
+
 /// Icons are cheap (1500 a minute), so they are not cached per section, only per id.
 pub(crate) fn icons(
     budget: &Budget,
