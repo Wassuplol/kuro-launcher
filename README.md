@@ -38,7 +38,7 @@ folder and run `sha256sum -c SHA256SUMS.txt` before running anything.
 
 | Works | Notes |
 |---|---|
-| **Home** | Roblox's whole catalogue, and it needs no session: twenty-seven shelves across five pages, being the charts, the seventeen genre rows, the paid row and the music rows. Every card arrives complete (name, players, icon) in the same call, and sponsored tiles are dropped rather than drawn |
+| **Home** | Roblox's whole catalogue, and it needs no session: twenty-five shelves across five pages, composed rather than stacked. One spotlight for the game Roblox ranks first, a card of the launches this machine made, then the charts, the music rows and the seventeen genre rows under three group labels, with a sticky genre index beside them on a wide window. Every card arrives complete in the same call, and sponsored tiles are dropped rather than drawn |
 | **Profile** | Any account's page: name, join date, description, friends and followers, the groups they are in with the role held in each, and what they published. Public, so a stranger opens before anybody signs in |
 | **Stage** | One pad per account on this machine, with the avatar Roblox renders for that account right now, lit when it can start and unlit when it is left off. A server can be picked from the place's public list, lowest ping first, and one press starts every lit pad in that exact instance. Two pads need the multi-instance lock, and the page says so before it needs it |
 | **Search** | Games and people from Roblox's index, one deliberate query at a time |
@@ -51,14 +51,18 @@ folder and run `sha256sum -c SHA256SUMS.txt` before running anything.
 | **Launch** | A place id, a game link, a private invite, a friend, or one exact server. One client at a time, idempotent |
 | **Versions** | Discover across both install roots, direct install with hash and signature checks, pin, prune, verify, repair |
 | **Flags** | Roblox's own 25,585-key catalogue, named profiles, a per-flag scope chain, and a write you can undo |
-| **Money** | The account's Robux in the title bar, and a paid game's price on its tile, in search and on its page before anything starts |
+| **Money** | The account's Robux on its own row in the sidebar, and a paid game's price on its tile, in search and on its page before anything starts |
 | **Presence** | What you are playing on your Discord profile, off until you turn it on, and only while a client is inside a session |
 | **Links** | `kuro://` party links carrying a place, one exact server and one account. Registered from Settings for whichever copy is running, removed by the same button |
 | **Roblox links** | `roblox://` and `roblox-player:` pointed at this app, so a Play press on roblox.com opens the game here. Roblox's own launcher comes back when it is turned off, or on uninstall |
 | **Over the game** | An always-on-top strip naming the server the client actually reached, and how long the join took |
 | **Graphics** | A GPU preference written for the exact client executable, re-applied when Roblox installs a new version folder |
-| **Shell** | Nine pages, a command palette, settings, named failures with a code, a cause and an action |
+| **Shell** | Ten pages behind a labelled sidebar in three groups, which collapses to glyphs on `Ctrl B` and becomes a drawer below 900 px. A command palette, settings, and named failures with a code, a cause and an action |
 | **Install** | NSIS and MSI installers and a portable exe, built by CI on a tag, with SHA-256 for every file |
+
+<p align="center">
+  <img src="assets/home.webp" alt="Home: one spotlight, the launches this machine made, then the catalogue in three groups, with the genre index beside it" width="100%">
+</p>
 
 <p align="center">
   <img src="assets/search.webp" alt="Search results for tower defense, rendered from Roblox's index" width="100%">
@@ -74,6 +78,10 @@ folder and run `sha256sum -c SHA256SUMS.txt` before running anything.
 
 <p align="center">
   <img src="assets/stage.webp" alt="The Stage: one pad per account, the avatar Roblox renders now, and one press that hands every lit pad the same destination" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/game.webp" alt="A game page: the icon at full size, its access and actions, four facts on a ruled strip, and tabs with an underline" width="100%">
 </p>
 
 <p align="center">

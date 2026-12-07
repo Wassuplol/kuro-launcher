@@ -1,5 +1,4 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import * as Tooltip from "@radix-ui/react-tooltip";
 import { useHotkeys } from "react-hotkeys-hook";
 import {
   History,
@@ -7,6 +6,7 @@ import {
   Library,
   MessagesSquare,
   PackageCheck,
+  PanelLeft,
   Play,
   Search,
   Settings,
@@ -16,16 +16,17 @@ import {
   UsersRound,
 } from "lucide-react";
 import { motion } from "motion/react";
-import type { ComponentType } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 
 import { AssistantPanel } from "../components/AssistantPanel";
-import { RobuxPill } from "../components/RobuxPill";
-import { RailItem } from "../components/RailItem";
 import { WindowControls } from "../components/WindowControls";
 import { cn } from "../lib/cn";
+import { api } from "../lib/ipc";
 import { ENTER } from "../lib/motion";
+import { revealIcon } from "../lib/revealIcon";
 import { useReducedMotion } from "../lib/useReducedMotion";
-import { PAGE_LABEL, type Page } from "./router";
+import type { AccountView } from "../lib/types";
+import { NAV, PAGE_LABEL, PAGE_SHORTCUT, type Page } from "./router";
 import { useShell } from "../store/shell";
 
 import { AccountsScreen } from "../screens/Accounts";
@@ -43,28 +44,37 @@ import { VersionsScreen } from "../screens/Versions";
 
 const win = getCurrentWindow();
 
-const RAIL: { page: Page; icon: typeof Home; shortcut?: string }[] = [
-  { page: "home", icon: Home, shortcut: "Ctrl 1" },
-  // The stage sits second because it is where a person with more than one account
-  // starts, and it is the only page whose content is theirs rather than Roblox's.
-  { page: "stage", icon: UsersRound },
-  { page: "search", icon: Search, shortcut: "Ctrl 2" },
-  { page: "library", icon: Library, shortcut: "Ctrl 3" },
-  { page: "sessions", icon: History, shortcut: "Ctrl 0" },
-  { page: "friends", icon: Users, shortcut: "Ctrl 4" },
-];
-
 /**
- * The rail used to point at four pages and hide every working verb behind
- * Ctrl+K. These are the things that do something today, so they sit on the rail
- * beside the pages and keep their palette entries as the second door.
+ * Narrower than this and a 220 px column is a third of the window.
+ *
+ * The sidebar keeps its labels while there is room for them and becomes a drawer when
+ * there is not: the same component, positioned over the page instead of beside it. A rail
+ * that stays in the flow at 500 px spends four fifths of the window on navigation.
  */
-const TOOLS: { page: Page; label: string; icon: typeof Home; shortcut: string }[] = [
-  { page: "launch", label: "Launch a place", icon: Play, shortcut: "Ctrl 5" },
-  { page: "accounts", label: "Accounts", icon: UserRound, shortcut: "Ctrl 6" },
-  { page: "flags", label: "Flags", icon: SlidersHorizontal, shortcut: "Ctrl 7" },
-  { page: "versions", label: "Roblox versions", icon: PackageCheck, shortcut: "Ctrl 8" },
-];
+const COMPACT = 900;
+
+function useViewportWidth(): number {
+  const [width, setWidth] = useState(() => window.innerWidth);
+  useEffect(() => {
+    const read = () => setWidth(window.innerWidth);
+    window.addEventListener("resize", read);
+    return () => window.removeEventListener("resize", read);
+  }, []);
+  return width;
+}
+
+const ICONS: Partial<Record<Page, typeof Home>> = {
+  home: Home,
+  search: Search,
+  library: Library,
+  stage: UsersRound,
+  launch: Play,
+  friends: Users,
+  sessions: History,
+  accounts: UserRound,
+  flags: SlidersHorizontal,
+  versions: PackageCheck,
+};
 
 const SCREENS: Record<Page, ComponentType> = {
   home: HomeScreen,
@@ -81,16 +91,169 @@ const SCREENS: Record<Page, ComponentType> = {
   game: GameScreen,
 };
 
-function TitleBar() {
+/**
+ * One row of the sidebar.
+ *
+ * The old rail was a column of glyphs with the label hidden in a tooltip, which meant the
+ * window never said what it could do without being interrogated. A label costs fifteen
+ * characters and buys the whole navigation map, so it is on the row, and the tooltip is
+ * only there for the hotkey.
+ *
+ * The collapsed state keeps the same row, centred: the label goes, the glyph stays, and
+ * the shape is the same shape, so the window does not reflow into a different design.
+ */
+function NavItem({
+  label,
+  page,
+  icon: Icon,
+  active,
+  collapsed,
+  onClick,
+}: {
+  label: string;
+  page?: Page;
+  icon: typeof Home;
+  active?: boolean;
+  collapsed: boolean;
+  onClick: () => void;
+}) {
+  const iconRef = useRef<SVGSVGElement>(null);
+  const reduced = useReducedMotion();
+
+  // anime.js draws the glyph when its page becomes the live one. It is the same motion a
+  // pad gets on the stage, one object deep, and it is the only thing that loops nowhere.
+  useEffect(() => {
+    if (!active || reduced || !iconRef.current) return;
+    revealIcon(iconRef.current);
+  }, [active, reduced]);
+
+  const shortcut = page ? PAGE_SHORTCUT[page] : undefined;
+
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      aria-current={active ? "page" : undefined}
+      title={shortcut ? `${label} (Ctrl ${shortcut})` : label}
+      onClick={onClick}
+      className={cn(
+        "ui relative flex h-[30px] shrink-0 items-center gap-2.5 rounded-[6px] text-[12.5px] whitespace-nowrap",
+        collapsed ? "justify-center px-0" : "px-[9px]",
+        active ? "bg-white/[0.06] text-body" : "text-muted hover:bg-white/[0.04] hover:text-body",
+      )}
+    >
+      {active ? (
+        <span
+          aria-hidden
+          className="absolute top-[7px] bottom-[7px] left-0 w-[2px] rounded-full bg-gold"
+        />
+      ) : null}
+      <Icon
+        ref={iconRef}
+        size={15}
+        strokeWidth={1.7}
+        className={cn("shrink-0", active ? "text-gold" : "text-[var(--dim)]")}
+      />
+      {collapsed ? null : <span className="truncate">{label}</span>}
+    </button>
+  );
+}
+
+/**
+ * The account this machine would launch as, with the balance on it.
+ *
+ * The face comes from the profile call the Profile page already makes, so the card costs
+ * one request and knows what the rest of the app knows. An unknown balance is a dash,
+ * never a zero: the two mean different things and only one of them is true.
+ */
+function AccountCard({ collapsed }: { collapsed: boolean }) {
+  const go = useShell((state) => state.go);
+  const [accounts, setAccounts] = useState<AccountView[] | null>(null);
+  const [robux, setRobux] = useState<number | null>(null);
+  const [face, setFace] = useState<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void api
+      .accountsList()
+      .then((list) => {
+        if (alive) setAccounts(list);
+      })
+      .catch(() => {
+        if (alive) setAccounts([]);
+      });
+    void api
+      .robux()
+      .then((balance) => {
+        if (alive) setRobux(balance.robux);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const account = accounts?.find((entry) => entry.isDefault) ?? accounts?.[0] ?? null;
+  const userId = account?.userId ?? null;
+
+  useEffect(() => {
+    if (userId === null) {
+      setFace(null);
+      return;
+    }
+    let alive = true;
+    void api
+      .userProfile(userId)
+      .then((profile) => {
+        if (alive) setFace(profile.headshot);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [userId]);
+
+  return (
+    <button
+      type="button"
+      onClick={() => go("accounts")}
+      title={account ? `${account.display} (${account.name})` : "No account yet"}
+      className={cn(
+        "ui mb-1 flex w-full items-center gap-2.5 rounded-[7px] py-1.5 hover:bg-white/[0.045]",
+        collapsed ? "justify-center px-0" : "px-2",
+      )}
+    >
+      <span className="grid h-[26px] w-[26px] shrink-0 place-items-center overflow-hidden rounded-[6px] bg-raised text-[11px] font-semibold text-muted ring-1 ring-white/8">
+        {face ? (
+          <img src={face} alt="" className="h-full w-full object-cover" />
+        ) : (
+          (account?.display.slice(0, 1).toUpperCase() ?? "?")
+        )}
+      </span>
+      {collapsed ? null : (
+        <span className="min-w-0 text-left">
+          <span className="block truncate text-[12px] text-body">
+            {account?.display ?? "Not signed in"}
+          </span>
+          <span className="num block truncate text-[10.5px] text-[var(--dim)]">
+            {account ? (robux === null ? "R$ -" : `R$ ${robux.toLocaleString()}`) : "Add an account"}
+          </span>
+        </span>
+      )}
+    </button>
+  );
+}
+
+function TopBar({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   const page = useShell((state) => state.page);
   const openPalette = useShell((state) => state.openPalette);
 
-  // A frameless window has no frame to drag by, so dragging is asked for. The
-  // capability that allows `startDragging` was not in the list, which is why the
-  // window could not be moved at all: the call was refused and nothing said so.
+  // A frameless window has no frame to drag by, so dragging is asked for. The capability
+  // that allows `startDragging` was not in the list once, which is why the window could
+  // not be moved at all: the call was refused and nothing said so.
   //
-  // The three pixels of slack keep a double click a double click, because a click
-  // that never moves never starts a drag and the maximise still reaches the header.
+  // The three pixels of slack keep a double click a double click, because a click that
+  // never moves never starts a drag and the maximise still reaches the header.
   const beginDrag = (event: React.MouseEvent<HTMLElement>) => {
     if (event.button !== 0) return;
     const target = event.target as HTMLElement;
@@ -110,8 +273,8 @@ function TitleBar() {
       }
       cleanup();
       void (async () => {
-        // Explorer restores a maximised window when you drag it, and a window that
-        // will not move because it is maximised reads as broken.
+        // Explorer restores a maximised window when you drag it, and a window that will
+        // not move because it is maximised reads as broken.
         if (await win.isMaximized()) await win.unmaximize();
         await win.startDragging();
       })();
@@ -125,31 +288,59 @@ function TitleBar() {
     <header
       onMouseDown={beginDrag}
       onDoubleClick={() => void win.toggleMaximize()}
-      className="col-span-full flex h-11 items-center gap-3 bg-gradient-to-b from-chrome to-page pl-4 select-none"
+      className="flex h-[var(--top)] shrink-0 items-stretch border-b border-white/[0.05] bg-chrome select-none"
     >
-      <span className="flex items-baseline gap-2">
-        <span className="text-[12.5px] font-semibold tracking-[0.26em] text-body">KURO</span>
-        <span aria-hidden className="mb-[3px] h-[5px] w-[5px] rounded-[1px] bg-gold/70" />
-      </span>
-      <span className="text-[12px] text-[var(--dim)]">{PAGE_LABEL[page]}</span>
+      <div
+        className={cn(
+          "flex shrink-0 items-center gap-2 border-r border-white/[0.05] transition-[width] duration-200 ease-[var(--ease-kuro)]",
+          open ? "w-[220px] pl-3" : "w-16 justify-center",
+        )}
+      >
+        <button
+          type="button"
+          onClick={onToggle}
+          title={open ? "Close the sidebar (Ctrl B)" : "Open the sidebar (Ctrl B)"}
+          aria-label={open ? "Close the sidebar" : "Open the sidebar"}
+          className="ui grid h-[26px] w-[26px] shrink-0 place-items-center rounded-[5px] text-[var(--dim)] hover:bg-white/5 hover:text-body"
+        >
+          {open ? (
+            <PanelLeft size={15} strokeWidth={1.7} />
+          ) : (
+            // Collapsed, the mark is the handle: the brand is the only thing small enough
+            // to survive a sixty-four pixel column, and a square that does nothing is worse
+            // than a square that opens the door.
+            <span aria-hidden className="h-[13px] w-[13px] rounded-[3px] bg-gold/85" />
+          )}
+        </button>
+        {open ? (
+          <span className="flex items-baseline gap-1.5 text-[12.5px] font-semibold tracking-[0.26em] text-body">
+            KURO
+            <span aria-hidden className="mb-px h-[5px] w-[5px] rounded-[1px] bg-gold/70" />
+          </span>
+        ) : null}
+      </div>
 
-      <div className="ml-auto flex h-full items-stretch">
-        <RobuxPill />
+      <div className="flex min-w-0 flex-1 items-center pr-4 pl-5">
         <button
           type="button"
           onClick={openPalette}
-          className="ui my-auto mr-3 flex h-6 items-center gap-1.5 rounded-control px-2 text-[11px] text-[var(--dim)] hover:bg-white/5 hover:text-body"
+          title={`Search and commands (${PAGE_LABEL[page]})`}
+          className="ui flex h-[30px] w-full max-w-[430px] items-center gap-2 rounded-[7px] border border-white/8 bg-white/[0.03] px-2.5 text-[12.5px] text-[var(--dim)] hover:border-white/15 hover:bg-white/[0.045]"
         >
-          Commands
-          <span className="num text-[var(--dim)]">Ctrl K</span>
+          <Search size={14} strokeWidth={1.8} className="shrink-0" />
+          <span className="truncate">Search games, people, places</span>
+          <kbd className="num ml-auto shrink-0 rounded-[4px] border border-white/8 px-1.5 text-[10px] tracking-[0.04em]">
+            Ctrl K
+          </kbd>
         </button>
-        <WindowControls />
       </div>
+
+      <WindowControls />
     </header>
   );
 }
 
-function Rail() {
+function Sidebar({ open, overlay = false }: { open: boolean; overlay?: boolean }) {
   const page = useShell((state) => state.page);
   const go = useShell((state) => state.go);
   const openSettings = useShell((state) => state.openSettings);
@@ -160,49 +351,58 @@ function Rail() {
   return (
     <nav
       aria-label="Main"
-      className="row-start-2 flex flex-col items-center gap-1 overflow-y-auto pt-3 pb-3"
+      className={cn(
+        "flex h-full shrink-0 flex-col overflow-x-hidden overflow-y-auto border-r border-white/[0.05] bg-chrome pt-1.5 pb-2.5",
+        open ? "w-[220px] px-3" : "w-16 px-2",
+        // In the flow it animates its width; as a drawer it arrives over the page, and a
+        // width transition there would fight the shadow that separates it from the content.
+        overlay
+          ? "shadow-[18px_0_40px_-18px_rgba(0,0,0,0.85)]"
+          : "transition-[width] duration-200 ease-[var(--ease-kuro)]",
+      )}
     >
-      <Tooltip.Provider delayDuration={400}>
-        {RAIL.map((item) => (
-          <RailItem
-            key={item.page}
-            label={PAGE_LABEL[item.page]}
-            shortcut={item.shortcut}
-            icon={item.icon}
-            active={page === item.page}
-            onClick={() => go(item.page)}
-          />
-        ))}
-
-        <span aria-hidden className="my-2 h-px w-5 shrink-0 bg-white/8" />
-
-        {TOOLS.map((tool) => (
-          <RailItem
-            key={tool.page}
-            label={tool.label}
-            shortcut={tool.shortcut}
-            icon={tool.icon}
-            active={page === tool.page}
-            onClick={() => go(tool.page)}
-          />
-        ))}
-
-        <div className="mt-auto flex shrink-0 flex-col gap-1 pt-2">
-          <RailItem
-            label="Assistant"
-            shortcut="Ctrl 9"
-            icon={MessagesSquare}
-            active={assistantOpen}
-            onClick={() => toggleAssistant()}
-          />
-          <RailItem
-            label="Settings"
-            icon={Settings}
-            active={settingsOpen}
-            onClick={openSettings}
-          />
+      {NAV.map((group) => (
+        <div key={group.label} role="group" aria-label={group.label}>
+          {open ? (
+            <p className="mt-[18px] mb-1.5 px-[9px] text-[9.5px] font-semibold tracking-[0.16em] text-[var(--dim)] uppercase first:mt-2">
+              {group.label}
+            </p>
+          ) : (
+            <span aria-hidden className="my-2.5 block h-px bg-white/8" />
+          )}
+          <div className="flex flex-col gap-px">
+            {group.pages.map((entry) => (
+              <NavItem
+                key={entry}
+                page={entry}
+                label={PAGE_LABEL[entry]}
+                icon={ICONS[entry] ?? Home}
+                active={page === entry}
+                collapsed={!open}
+                onClick={() => go(entry)}
+              />
+            ))}
+          </div>
         </div>
-      </Tooltip.Provider>
+      ))}
+
+      <div className="mt-auto flex flex-col gap-px pt-2">
+        <AccountCard collapsed={!open} />
+        <NavItem
+          label="Assistant"
+          icon={MessagesSquare}
+          active={assistantOpen}
+          collapsed={!open}
+          onClick={() => toggleAssistant()}
+        />
+        <NavItem
+          label="Settings"
+          icon={Settings}
+          active={settingsOpen}
+          collapsed={!open}
+          onClick={openSettings}
+        />
+      </div>
     </nav>
   );
 }
@@ -227,6 +427,8 @@ function PageOutlet() {
 
 export function Shell() {
   const go = useShell((state) => state.go);
+  const sideOpen = useShell((state) => state.sideOpen);
+  const toggleSide = useShell((state) => state.toggleSide);
   const assistantOpen = useShell((state) => state.assistantOpen);
   const toggleAssistant = useShell((state) => state.toggleAssistant);
   const openPalette = useShell((state) => state.openPalette);
@@ -243,8 +445,9 @@ export function Shell() {
   useHotkeys("ctrl+7", () => go("flags"), { preventDefault: true });
   useHotkeys("ctrl+8", () => go("versions"), { preventDefault: true });
   useHotkeys("ctrl+9", () => toggleAssistant(), { preventDefault: true, enableOnFormTags: true });
-  // The hotkey library matches physical key codes, so the search key is
-  // "slash", not "/". Layout independent, which is what a launcher wants.
+  useHotkeys("ctrl+b", () => toggleSide(), { preventDefault: true, enableOnFormTags: true });
+  // The hotkey library matches physical key codes, so the search key is "slash", not "/".
+  // Layout independent, which is what a launcher wants.
   useHotkeys("slash", () => go("search"), { preventDefault: true });
   useHotkeys(
     "ctrl+k",
@@ -260,27 +463,70 @@ export function Shell() {
     "escape",
     () => {
       const state = useShell.getState();
-      // Only overlays close on Escape. A page is a place you are, not a layer
-      // on top of one, so Escape never throws you out of it.
+      // Only overlays close on Escape. A page is a place you are, not a layer on top of
+      // one, so Escape never throws you out of it.
       if (state.paletteOpen) closePalette();
       else if (state.settingsOpen) closeSettings();
     },
     { enableOnFormTags: true },
   );
 
+  const width = useViewportWidth();
+  const compact = width < COMPACT;
+  // Below the breakpoint the drawer is what the toggle opens; above it, the column. The
+  // drawer is its own state on purpose: a window that opens narrow should open on the
+  // page, not on a menu somebody has to dismiss.
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const open = compact ? false : sideOpen;
+  const drawer = compact && drawerOpen;
+  const page = useShell((state) => state.page);
+
+  // Going somewhere closes the drawer, the same way going somewhere closes the palette.
+  useEffect(() => {
+    setDrawerOpen(false);
+  }, [page]);
+
+  useEffect(() => {
+    if (!compact) setDrawerOpen(false);
+  }, [compact]);
+
+  const toggle = () => {
+    if (compact) setDrawerOpen((was) => !was);
+    else toggleSide();
+  };
+
   return (
-    <div
-      className={cn(
-        "grid h-full w-full grid-rows-[44px_1fr] overflow-hidden bg-page",
-        assistantOpen ? "grid-cols-[64px_1fr_360px]" : "grid-cols-[64px_1fr]",
-      )}
-    >
-      <TitleBar />
-      <Rail />
-      <main className="veil relative min-w-0 overflow-hidden">
-        <PageOutlet />
-      </main>
-      {assistantOpen ? <AssistantPanel /> : null}
+    <div className="relative flex h-full w-full flex-col overflow-hidden bg-page">
+      <TopBar open={open} onToggle={toggle} />
+      <div className="flex min-h-0 flex-1">
+        {compact ? null : <Sidebar open={open} />}
+        {/* A narrow window keeps the rail's sixty-four pixels so the page never shifts
+            sideways when the drawer opens over it. */}
+        {compact ? <div aria-hidden className="w-16 shrink-0" /> : null}
+        <main className="veil relative min-w-0 flex-1 overflow-hidden">
+          <PageOutlet />
+        </main>
+        {assistantOpen ? (
+          <div className="w-[360px] shrink-0">
+            <AssistantPanel />
+          </div>
+        ) : null}
+      </div>
+
+      {compact ? (
+        <div className="absolute top-[var(--top)] bottom-0 left-0 z-30">
+          <Sidebar open={drawer} overlay={drawer} />
+        </div>
+      ) : null}
+
+      {drawer ? (
+        // One press anywhere else closes it, which is the whole contract of a drawer.
+        <div
+          className="absolute inset-0 z-20 bg-page/55"
+          onClick={() => setDrawerOpen(false)}
+          aria-hidden
+        />
+      ) : null}
     </div>
   );
 }

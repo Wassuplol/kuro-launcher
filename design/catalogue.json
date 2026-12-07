@@ -1,0 +1,3766 @@
+[
+ {
+  "id": "top-trending",
+  "title": "Top Trending",
+  "info": "Top experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 10776692342,
+    "place": 134649509355224,
+    "name": "Snipe For Animals",
+    "players": 173889
+   },
+   {
+    "universe": 383310974,
+    "place": 920587237,
+    "name": "[DAY 6 \ud83c\udf81] Adopt Me!",
+    "players": 1002667
+   },
+   {
+    "universe": 10777305926,
+    "place": 78203199643918,
+    "name": "untitled monkey game",
+    "players": 27054
+   },
+   {
+    "universe": 10774753641,
+    "place": 120256203702735,
+    "name": "Silent Killer Simulator",
+    "players": 15892
+   },
+   {
+    "universe": 10773149360,
+    "place": 73547227876007,
+    "name": "Half Punch",
+    "players": 31219
+   },
+   {
+    "universe": 10774254581,
+    "place": 104950695908342,
+    "name": "[\ud83d\ude87] Find The Anomaly",
+    "players": 14635
+   },
+   {
+    "universe": 7709344486,
+    "place": 109983668079237,
+    "name": "Steal a Brainrot",
+    "players": 55224
+   },
+   {
+    "universe": 7628118889,
+    "place": 80898524797320,
+    "name": "Draw Me! \ud83c\udfa8",
+    "players": 27042
+   },
+   {
+    "universe": 10777337522,
+    "place": 81268852194868,
+    "name": "[\ud83c\udf0e] Crash Engine",
+    "players": 27550
+   },
+   {
+    "universe": 10775233577,
+    "place": 135213262003668,
+    "name": "Grow Wings!",
+    "players": 28653
+   },
+   {
+    "universe": 10775691788,
+    "place": 128516664027669,
+    "name": "Throw An Egg Into Space",
+    "players": 58994
+   },
+   {
+    "universe": 10778750266,
+    "place": 71816964379167,
+    "name": "[CHAPTER 2] Jupiter Incident: 2011",
+    "players": 9296
+   },
+   {
+    "universe": 10772740216,
+    "place": 79899177267858,
+    "name": "[\ud83c\udf84] Hide & Block\u26cf\ufe0f",
+    "players": 13644
+   },
+   {
+    "universe": 10773311103,
+    "place": 105124493334322,
+    "name": "[\ud83d\udcdd] Cheat During The Test",
+    "players": 9356
+   },
+   {
+    "universe": 10776816185,
+    "place": 115862955981341,
+    "name": "Road to Area 51",
+    "players": 15243
+   },
+   {
+    "universe": 10768266283,
+    "place": 126053292546368,
+    "name": "[\ud83d\udecf\ufe0f BEDFIGHTS!] Fearless Contract",
+    "players": 2356
+   },
+   {
+    "universe": 10777339959,
+    "place": 132267442422228,
+    "name": "\ud83c\udf33 Build Outdoor Houses!",
+    "players": 11721
+   },
+   {
+    "universe": 10773898062,
+    "place": 123104944483519,
+    "name": "DON'T TRUST YOUR FRIENDS [SKINWALKER]",
+    "players": 6214
+   },
+   {
+    "universe": 10774046818,
+    "place": 137591092988284,
+    "name": "[\ud83d\udc51UPDATE] Operation Z-Day",
+    "players": 14404
+   },
+   {
+    "universe": 10777186015,
+    "place": 104293512812895,
+    "name": "Block PVP",
+    "players": 12429
+   },
+   {
+    "universe": 9469309118,
+    "place": 113450637321433,
+    "name": "Build a Bakery \ud83e\udd50",
+    "players": 27183
+   },
+   {
+    "universe": 10776408857,
+    "place": 120413462077800,
+    "name": "Steal with Spider Arms\ud83d\udd77\ufe0f",
+    "players": 31144
+   },
+   {
+    "universe": 10776505075,
+    "place": 125668991074299,
+    "name": "Build an AI",
+    "players": 14017
+   },
+   {
+    "universe": 10776249452,
+    "place": 87976997054785,
+    "name": "Lifeguard Sim\ud83c\udf0a",
+    "players": 14929
+   }
+  ]
+ },
+ {
+  "id": "up-and-coming",
+  "title": "Up-and-Coming",
+  "info": "Top experiences published within the last 28 days sorted by user growth.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 10776692342,
+    "place": 134649509355224,
+    "name": "Snipe For Animals",
+    "players": 173889
+   },
+   {
+    "universe": 10776816185,
+    "place": 115862955981341,
+    "name": "Road to Area 51",
+    "players": 15484
+   },
+   {
+    "universe": 10775233577,
+    "place": 135213262003668,
+    "name": "Grow Wings!",
+    "players": 28653
+   },
+   {
+    "universe": 10776505075,
+    "place": 125668991074299,
+    "name": "Build an AI",
+    "players": 14087
+   },
+   {
+    "universe": 10777400233,
+    "place": 139648921332261,
+    "name": "DON'T BRAKE",
+    "players": 5739
+   },
+   {
+    "universe": 10777339959,
+    "place": 132267442422228,
+    "name": "\ud83c\udf33 Build Outdoor Houses!",
+    "players": 11794
+   },
+   {
+    "universe": 10778750266,
+    "place": 71816964379167,
+    "name": "[CHAPTER 2] Jupiter Incident: 2011",
+    "players": 9296
+   },
+   {
+    "universe": 10775003394,
+    "place": 88731063470782,
+    "name": "[BETA!] Bed Brawl  \ud83d\udecc",
+    "players": 4644
+   },
+   {
+    "universe": 10775691788,
+    "place": 128516664027669,
+    "name": "Throw An Egg Into Space",
+    "players": 58994
+   },
+   {
+    "universe": 10774764208,
+    "place": 127888232241302,
+    "name": "[UPD3] Anime Pixel Legends",
+    "players": 86225
+   },
+   {
+    "universe": 10778887318,
+    "place": 86643068378208,
+    "name": "Realistic Bike Crashes",
+    "players": 12791
+   },
+   {
+    "universe": 10777305926,
+    "place": 78203199643918,
+    "name": "untitled monkey game",
+    "players": 27054
+   },
+   {
+    "universe": 10774254581,
+    "place": 104950695908342,
+    "name": "[\ud83d\ude87] Find The Anomaly",
+    "players": 14725
+   },
+   {
+    "universe": 10774753641,
+    "place": 120256203702735,
+    "name": "Silent Killer Simulator",
+    "players": 15892
+   },
+   {
+    "universe": 10768372261,
+    "place": 99890824883215,
+    "name": "Patrol Sim \ud83d\ude93",
+    "players": 8029
+   },
+   {
+    "universe": 10769419495,
+    "place": 100528969248837,
+    "name": "[\ud83d\udca5RIVALS] Ability Craft",
+    "players": 19593
+   },
+   {
+    "universe": 10773311103,
+    "place": 105124493334322,
+    "name": "[\ud83d\udcdd] Cheat During The Test",
+    "players": 9356
+   },
+   {
+    "universe": 10778709503,
+    "place": 117715242418080,
+    "name": "The Hob\ud83c\udf84",
+    "players": 1667
+   },
+   {
+    "universe": 10777186015,
+    "place": 104293512812895,
+    "name": "Block PVP",
+    "players": 12429
+   },
+   {
+    "universe": 10776162764,
+    "place": 91173480534811,
+    "name": "Realistic Ragdoll Traps",
+    "players": 34776
+   },
+   {
+    "universe": 10775296835,
+    "place": 91619100760084,
+    "name": "[W5\ud83c\udf0d] +1 Heat a Knife",
+    "players": 7299
+   },
+   {
+    "universe": 10770604649,
+    "place": 83784149502814,
+    "name": "BloxNG [CRASH PHYSICS] \ud83d\udca5",
+    "players": 17663
+   },
+   {
+    "universe": 10777358288,
+    "place": 77631663237227,
+    "name": "[\ud83d\udd25] Bite By Daylight",
+    "players": 3363
+   },
+   {
+    "universe": 10777373795,
+    "place": 124995436231494,
+    "name": "Type Any Superpower!",
+    "players": 2102
+   }
+  ]
+ },
+ {
+  "id": "top-playing-now",
+  "title": "Top Playing Now",
+  "info": "Top experiences sorted by the number of concurrent users.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 383310974,
+    "place": 920587237,
+    "name": "[DAY 6 \ud83c\udf81] Adopt Me!",
+    "players": 1002667
+   },
+   {
+    "universe": 10563114921,
+    "place": 107778070777162,
+    "name": "Steal An Egg",
+    "players": 744455
+   },
+   {
+    "universe": 994732206,
+    "place": 2753915549,
+    "name": "Blox Fruits",
+    "players": 434609
+   },
+   {
+    "universe": 1686885941,
+    "place": 4924922222,
+    "name": "Brookhaven \ud83c\udfe1RP",
+    "players": 276512
+   },
+   {
+    "universe": 3317771874,
+    "place": 8737899170,
+    "name": "\ud83c\udf81 [FREE GIFT] Pet Simulator 99! \ud83c\udf89",
+    "players": 231998
+   },
+   {
+    "universe": 10776692342,
+    "place": 134649509355224,
+    "name": "Snipe For Animals",
+    "players": 173889
+   },
+   {
+    "universe": 7326934954,
+    "place": 79546208627805,
+    "name": "99 Nights in the Forest \ud83d\udd26",
+    "players": 143544
+   },
+   {
+    "universe": 6035872082,
+    "place": 17625359962,
+    "name": "RIVALS",
+    "players": 125879
+   },
+   {
+    "universe": 66654135,
+    "place": 142823291,
+    "name": "Murder Mystery 2",
+    "players": 92363
+   },
+   {
+    "universe": 10774764208,
+    "place": 127888232241302,
+    "name": "[UPD3] Anime Pixel Legends",
+    "players": 86225
+   },
+   {
+    "universe": 6701277882,
+    "place": 121864768012064,
+    "name": "[\u2601\ufe0fUPD] Fish It! \ud83d\udc1f",
+    "players": 82257
+   },
+   {
+    "universe": 7660436108,
+    "place": 107573139811370,
+    "name": "[\ud83e\ude78UPD 11\ud83d\udc79] Anime Crusaders X",
+    "players": 81325
+   },
+   {
+    "universe": 5750914919,
+    "place": 16732694052,
+    "name": "Fisch \u2744\ufe0f [NORTHSTAR CRASH]",
+    "players": 79916
+   },
+   {
+    "universe": 10766972131,
+    "place": 120219252362013,
+    "name": "Throw Food For Animals",
+    "players": 74284
+   },
+   {
+    "universe": 3183403065,
+    "place": 8304191830,
+    "name": "[\ud83e\ude77UPD 21.5\u26e9\ufe0f] Anime Adventures",
+    "players": 71839
+   },
+   {
+    "universe": 10773618503,
+    "place": 101277003916102,
+    "name": "Hyper Realistic Ragdoll",
+    "players": 71350
+   },
+   {
+    "universe": 4778845442,
+    "place": 13775256536,
+    "name": "[\ud83c\udf84XMAS] Toilet Tower Defense",
+    "players": 68384
+   },
+   {
+    "universe": 3508322461,
+    "place": 9391468976,
+    "name": "Jujutsu Shenanigans",
+    "players": 59749
+   },
+   {
+    "universe": 10775691788,
+    "place": 128516664027669,
+    "name": "Throw An Egg Into Space",
+    "players": 58994
+   },
+   {
+    "universe": 601130232,
+    "place": 1537690962,
+    "name": "Bee Swarm Simulator",
+    "players": 58981
+   },
+   {
+    "universe": 7709344486,
+    "place": 109983668079237,
+    "name": "Steal a Brainrot",
+    "players": 55224
+   },
+   {
+    "universe": 5361032378,
+    "place": 15532962292,
+    "name": "[PLUS DAYS]Sol's RNG x Ado",
+    "players": 53783
+   },
+   {
+    "universe": 3808081382,
+    "place": 10449761463,
+    "name": "The Strongest Battlegrounds",
+    "players": 45472
+   },
+   {
+    "universe": 3647333358,
+    "place": 9872472334,
+    "name": "Evade",
+    "players": 42587
+   }
+  ]
+ },
+ {
+  "id": "fun-with-friends",
+  "title": "Fun with Friends",
+  "info": "Experiences with at least 5000 users daily, sorted by the proportion of time spent as groups of friends. These experiences have at least 5,000 daily users, are within the top 10% of daily active users, or are among the top 30 most played experiences. The order of these experiences is subject to the device and location filters applied to this page.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 3359505957,
+    "place": 8884433153,
+    "name": "Collect All Pets!",
+    "players": 2702
+   },
+   {
+    "universe": 10261324687,
+    "place": 114939399233307,
+    "name": "We Drive [2-5 Player Obby]",
+    "players": 1514
+   },
+   {
+    "universe": 10771015863,
+    "place": 99847426326381,
+    "name": "Bro Vs Bro [1-6 Players]\ud83c\udf84",
+    "players": 2081
+   },
+   {
+    "universe": 1000233041,
+    "place": 2768379856,
+    "name": "3008 [2.75]",
+    "players": 10380
+   },
+   {
+    "universe": 10414383300,
+    "place": 95132192110941,
+    "name": "[\u2744\ufe0f] Ishin",
+    "players": 2156
+   },
+   {
+    "universe": 10765526558,
+    "place": 84823811089106,
+    "name": "[100+ GAMES] 1v1 Minigame Duel",
+    "players": 2057
+   },
+   {
+    "universe": 10770063377,
+    "place": 117090975481234,
+    "name": "Guess The Anime [\ud83e\udd13PRO SERVERS + CONTENT]",
+    "players": 1561
+   },
+   {
+    "universe": 3990106548,
+    "place": 11158043705,
+    "name": "Baddies \ud83d\udc85",
+    "players": 2545
+   },
+   {
+    "universe": 7178032757,
+    "place": 74260430392611,
+    "name": "[\ud83d\udd25] Rebirth Champions: Ultimate",
+    "players": 4848
+   },
+   {
+    "universe": 1494262959,
+    "place": 4588604953,
+    "name": "Criminality",
+    "players": 1358
+   },
+   {
+    "universe": 1008451066,
+    "place": 2788229376,
+    "name": "[\ud83c\udf84] Da Hood",
+    "players": 1463
+   },
+   {
+    "universe": 9582986239,
+    "place": 74729868188364,
+    "name": "Fish an Anime RNG \ud83c\udfb2",
+    "players": 997
+   },
+   {
+    "universe": 7629331599,
+    "place": 129827112113663,
+    "name": "Prospecting! \ud83d\udc8e",
+    "players": 1993
+   },
+   {
+    "universe": 2668101271,
+    "place": 6961824067,
+    "name": "Fling Things and People",
+    "players": 34625
+   },
+   {
+    "universe": 1686885941,
+    "place": 4924922222,
+    "name": "Brookhaven \ud83c\udfe1RP",
+    "players": 276512
+   },
+   {
+    "universe": 9885372266,
+    "place": 82797688803922,
+    "name": "[UPD] Unseen Liminality",
+    "players": 4322
+   },
+   {
+    "universe": 66654135,
+    "place": 142823291,
+    "name": "Murder Mystery 2",
+    "players": 93328
+   },
+   {
+    "universe": 6945584306,
+    "place": 94647229517154,
+    "name": "[\ud83c\udf84EVENT!] Azure Latch",
+    "players": 5236
+   },
+   {
+    "universe": 1278035280,
+    "place": 3663340706,
+    "name": "Warrior Cats: Ultimate Edition",
+    "players": 1893
+   },
+   {
+    "universe": 4839802560,
+    "place": 13967668166,
+    "name": "LifeTogether \ud83c\udfe0 RP",
+    "players": 17408
+   },
+   {
+    "universe": 7554119808,
+    "place": 75387700043737,
+    "name": "\ud83d\udecd\ufe0f My Avatar!",
+    "players": 11540
+   },
+   {
+    "universe": 10765841403,
+    "place": 119925538689885,
+    "name": "\ud83c\udf84 Steal or Die [RNG MAP!\ud83c\udf81]",
+    "players": 1676
+   },
+   {
+    "universe": 10775400864,
+    "place": 129481103505596,
+    "name": "\u0e04\u0e19\u0e43\u0e15\u0e49\u0e40\u0e19\u0e17\u0e35\u0e1f - Native Southerner",
+    "players": 30665
+   },
+   {
+    "universe": 1526814825,
+    "place": 4639625707,
+    "name": "[NEW MAP] War Tycoon",
+    "players": 6595
+   }
+  ]
+ },
+ {
+  "id": "top-revisited",
+  "title": "Top Revisited",
+  "info": "Experiences sorted by the proportion of users who come back after a week. These experiences have at least 5,000 daily users, are within the top 10% of daily active users, or are among the top 30 most played experiences. The order of these experiences is subject to the device and location filters applied to this page.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 6945584306,
+    "place": 94647229517154,
+    "name": "[\ud83c\udf84EVENT!] Azure Latch",
+    "players": 5207
+   },
+   {
+    "universe": 578392296,
+    "place": 1458767429,
+    "name": "ABA",
+    "players": 7450
+   },
+   {
+    "universe": 5750914919,
+    "place": 16732694052,
+    "name": "Fisch \u2744\ufe0f [NORTHSTAR CRASH]",
+    "players": 79708
+   },
+   {
+    "universe": 1531130248,
+    "place": 4646477729,
+    "name": "Tower Heroes [UPD] \ud83c\udf84",
+    "players": 1017
+   },
+   {
+    "universe": 7076793942,
+    "place": 107040934010858,
+    "name": "[FALLEN GENIUS] Project Egoist",
+    "players": 815
+   },
+   {
+    "universe": 10759638075,
+    "place": 74629631798007,
+    "name": "[PLUS DAYS] Pets Universe! \ud83d\udc3e",
+    "players": 1238
+   },
+   {
+    "universe": 7386897403,
+    "place": 100826958521689,
+    "name": "[\ud83d\udd25 FIERY UPDATE] Heroes: Online World",
+    "players": 89
+   },
+   {
+    "universe": 7178032757,
+    "place": 74260430392611,
+    "name": "[\ud83d\udd25] Rebirth Champions: Ultimate",
+    "players": 4848
+   },
+   {
+    "universe": 2640407187,
+    "place": 6911148748,
+    "name": "Car Driving Indonesia",
+    "players": 5108
+   },
+   {
+    "universe": 1176784616,
+    "place": 3260590327,
+    "name": "Tower Defense Simulator",
+    "players": 12036
+   },
+   {
+    "universe": 1393178180,
+    "place": 4299508195,
+    "name": "[\u2603\ufe0fEVENT] Polish Car Driving",
+    "players": 1104
+   },
+   {
+    "universe": 10202515720,
+    "place": 112050560592995,
+    "name": "[VIRUS404] Undertale Multiverse Simulator 1.5",
+    "players": 351
+   },
+   {
+    "universe": 10371156562,
+    "place": 108679402300081,
+    "name": "Forest Market",
+    "players": 4573
+   },
+   {
+    "universe": 5361032378,
+    "place": 15532962292,
+    "name": "[PLUS DAYS]Sol's RNG x Ado",
+    "players": 53783
+   },
+   {
+    "universe": 4260784961,
+    "place": 12068120918,
+    "name": "Napoleonic Wars",
+    "players": 142
+   },
+   {
+    "universe": 4743794878,
+    "place": 13664698400,
+    "name": "The Classic Soccer",
+    "players": 257
+   },
+   {
+    "universe": 3508322461,
+    "place": 9391468976,
+    "name": "Jujutsu Shenanigans",
+    "players": 59749
+   },
+   {
+    "universe": 3183403065,
+    "place": 8304191830,
+    "name": "[\ud83e\ude77UPD 21.5\u26e9\ufe0f] Anime Adventures",
+    "players": 71839
+   },
+   {
+    "universe": 9965411707,
+    "place": 76911729991355,
+    "name": "[UPD 7\u200b\u26e9\ufe0f\u200b\u200b] Noob Incremental",
+    "players": 3801
+   },
+   {
+    "universe": 8824087733,
+    "place": 70539431141054,
+    "name": "[UPDATE] RF Fan Leagues",
+    "players": 132
+   },
+   {
+    "universe": 5488708927,
+    "place": 15873244701,
+    "name": "[\ud83d\udd25] The Eternal Abyss",
+    "players": 228
+   },
+   {
+    "universe": 9865604662,
+    "place": 128369064996026,
+    "name": "VEF",
+    "players": 25
+   },
+   {
+    "universe": 383310974,
+    "place": 920587237,
+    "name": "[DAY 6 \ud83c\udf81] Adopt Me!",
+    "players": 1002667
+   },
+   {
+    "universe": 117307972,
+    "place": 306964494,
+    "name": "(\ud83c\udf6cUhnne Fair\ud83c\udf83) Loomian Legacy",
+    "players": 1846
+   }
+  ]
+ },
+ {
+  "id": "top-earning",
+  "title": "Top Earning",
+  "info": "Experiences sorted by total robux spent in the last 7 days. These experiences have at least 5,000 daily users, are within the top 10% of daily active users, or are among the top 30 most played experiences. The order of these experiences is subject to the device and location filters applied to this page.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 994732206,
+    "place": 2753915549,
+    "name": "Blox Fruits",
+    "players": 434609
+   },
+   {
+    "universe": 6035872082,
+    "place": 17625359962,
+    "name": "RIVALS",
+    "players": 125879
+   },
+   {
+    "universe": 5361032378,
+    "place": 15532962292,
+    "name": "[PLUS DAYS]Sol's RNG x Ado",
+    "players": 53761
+   },
+   {
+    "universe": 3183403065,
+    "place": 8304191830,
+    "name": "[\ud83e\ude77UPD 21.5\u26e9\ufe0f] Anime Adventures",
+    "players": 71839
+   },
+   {
+    "universe": 4777817887,
+    "place": 13772394625,
+    "name": "[PLUS DAYS] Blade Ball",
+    "players": 13739
+   },
+   {
+    "universe": 7660436108,
+    "place": 107573139811370,
+    "name": "[\ud83e\ude78UPD 11\ud83d\udc79] Anime Crusaders X",
+    "players": 81313
+   },
+   {
+    "universe": 10563114921,
+    "place": 107778070777162,
+    "name": "Steal An Egg",
+    "players": 744455
+   },
+   {
+    "universe": 1176784616,
+    "place": 3260590327,
+    "name": "Tower Defense Simulator",
+    "players": 12029
+   },
+   {
+    "universe": 3317771874,
+    "place": 8737899170,
+    "name": "\ud83c\udf81 [FREE GIFT] Pet Simulator 99! \ud83c\udf89",
+    "players": 231998
+   },
+   {
+    "universe": 5750914919,
+    "place": 16732694052,
+    "name": "Fisch \u2744\ufe0f [NORTHSTAR CRASH]",
+    "players": 79916
+   },
+   {
+    "universe": 6331902150,
+    "place": 18687417158,
+    "name": "Forsaken",
+    "players": 28522
+   },
+   {
+    "universe": 8172250815,
+    "place": 128828638194450,
+    "name": "[UPD 2] STAND OUT",
+    "players": 17029
+   },
+   {
+    "universe": 1946714362,
+    "place": 5571328985,
+    "name": "Bloodlines",
+    "players": 2047
+   },
+   {
+    "universe": 383310974,
+    "place": 920587237,
+    "name": "[DAY 6 \ud83c\udf81] Adopt Me!",
+    "players": 1002667
+   },
+   {
+    "universe": 4658598196,
+    "place": 13379208636,
+    "name": "Attack on Titan Revolution",
+    "players": 32373
+   },
+   {
+    "universe": 578392296,
+    "place": 1458767429,
+    "name": "ABA",
+    "players": 7450
+   },
+   {
+    "universe": 7529591378,
+    "place": 80681221431821,
+    "name": "[ALPHA] Practical Basketball",
+    "players": 7410
+   },
+   {
+    "universe": 5569032992,
+    "place": 16116270224,
+    "name": "\ud83c\udf3b Dandy's World [1.0]",
+    "players": 42578
+   },
+   {
+    "universe": 4778845442,
+    "place": 13775256536,
+    "name": "[\ud83c\udf84XMAS] Toilet Tower Defense",
+    "players": 68384
+   },
+   {
+    "universe": 4750561026,
+    "place": 13687899540,
+    "name": "Cold War",
+    "players": 3502
+   },
+   {
+    "universe": 10778033190,
+    "place": 78266264678775,
+    "name": "Anime Champions X [UPDATE]",
+    "players": 19509
+   },
+   {
+    "universe": 10766972131,
+    "place": 120219252362013,
+    "name": "Throw Food For Animals",
+    "players": 74284
+   },
+   {
+    "universe": 767752328,
+    "place": 2202352383,
+    "name": "\ud83d\udca5Super Power Training Simulator",
+    "players": 15756
+   },
+   {
+    "universe": 10771881861,
+    "place": 108901361810209,
+    "name": "[KANGAROO\ud83e\udd98] FERAL \ud83d\udc3a Animal Survival",
+    "players": 10137
+   }
+  ]
+ },
+ {
+  "id": "top-paid-access",
+  "title": "Top Paid Access",
+  "info": "Paid access experiences sorted by daily revenue.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 1946714362,
+    "place": 5571328985,
+    "name": "Bloodlines",
+    "players": 2041
+   },
+   {
+    "universe": 10777888658,
+    "place": 107817503026186,
+    "name": "SpongeBob Defenders \ud83d\udc4a [Release]",
+    "players": 393
+   },
+   {
+    "universe": 3747388906,
+    "place": 10228136016,
+    "name": "Fallen Survival\ud83c\udff9",
+    "players": 744
+   },
+   {
+    "universe": 10773753345,
+    "place": 138086712952726,
+    "name": "[\ud83d\ude92\ud83d\ude91] FIRE & EMS: Berkshire",
+    "players": 39
+   },
+   {
+    "universe": 5818442577,
+    "place": 16948929364,
+    "name": "[UPDATE 1] Eternal",
+    "players": 96
+   },
+   {
+    "universe": 1087859240,
+    "place": 3016661674,
+    "name": "[\ud83c\udf0d] Rogue Lineage",
+    "players": 571
+   },
+   {
+    "universe": 2350840700,
+    "place": 6349094071,
+    "name": "Project Flight | Alpha",
+    "players": 320
+   },
+   {
+    "universe": 10282569694,
+    "place": 96041842832519,
+    "name": "Baltic Bus Simulator | EARLY ACCESS [UPDATE]",
+    "players": 39
+   },
+   {
+    "universe": 2254119010,
+    "place": 6166197050,
+    "name": "[\u2744\ufe0f] [SALE] [BETA] Bloxugan",
+    "players": 49
+   },
+   {
+    "universe": 5851294352,
+    "place": 17070462969,
+    "name": "VOXEL DESTRUCT 2 EARLY ACCESS",
+    "players": 76
+   },
+   {
+    "universe": 9320646231,
+    "place": 115903978623312,
+    "name": "Edenville \u2744\ufe0f",
+    "players": 39
+   },
+   {
+    "universe": 10770426051,
+    "place": 78552849473967,
+    "name": "Con\u2019s Offroad Simulator [EARLY ACCESS]",
+    "players": 377
+   },
+   {
+    "universe": 10769793118,
+    "place": 139232873660945,
+    "name": "IRONCLAD (ALPHA)",
+    "players": 30
+   },
+   {
+    "universe": 9881334755,
+    "place": 131527649303934,
+    "name": "[\ud83d\udea7] Warrior Cats: Lake Territory",
+    "players": 12
+   },
+   {
+    "universe": 10001098649,
+    "place": 84152580561960,
+    "name": "[EARLY\ud83d\udca8] Bikelife Miami 3",
+    "players": 3
+   },
+   {
+    "universe": 5383076404,
+    "place": 15591486940,
+    "name": "Aurenvale",
+    "players": 22
+   },
+   {
+    "universe": 10582993047,
+    "place": 98884195482448,
+    "name": "(COMING SOON\ud83d\udd25) Project Wheelie",
+    "players": 2
+   },
+   {
+    "universe": 8274731826,
+    "place": 79651977617098,
+    "name": "Prowl: Taiga Biome",
+    "players": 38
+   },
+   {
+    "universe": 6942586315,
+    "place": 93361401490452,
+    "name": "[\ud83c\udf84XMAS] AdrenaLane [BETA]",
+    "players": 4
+   },
+   {
+    "universe": 10452420697,
+    "place": 126821001007479,
+    "name": "[EA] Combined Arms",
+    "players": 18
+   },
+   {
+    "universe": 2416015385,
+    "place": 6470225972,
+    "name": "Nowhere Railways \u2022 Early Access \u2022",
+    "players": 35
+   },
+   {
+    "universe": 10041709530,
+    "place": 102321949908992,
+    "name": "Bounty [EARLY ACCESS]",
+    "players": 6
+   },
+   {
+    "universe": 659118871,
+    "place": 1788251222,
+    "name": "Streamlined [ALPHA]",
+    "players": 72
+   },
+   {
+    "universe": 9549894418,
+    "place": 97886399571757,
+    "name": "\u26a0\ufe0f Landing Experiments: Plane Crash Sandbox",
+    "players": 7
+   }
+  ]
+ },
+ {
+  "id": "top-rated",
+  "title": "Top Rated",
+  "info": "Experiences with at least 5000 users daily, that have both a high number and proportion of likes.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 10209534490,
+    "place": 137233438285284,
+    "name": "[\ud83c\udf84] Chicken Farm \ud83d\udc23",
+    "players": 4715
+   },
+   {
+    "universe": 7028566528,
+    "place": 130739873848552,
+    "name": "[\ud83e\ude78GHOUL\u26d3\ufe0f] Basketball: Zero",
+    "players": 3736
+   },
+   {
+    "universe": 10708913337,
+    "place": 113290951185459,
+    "name": "[\ud83c\udf89UPD] Anime Dice",
+    "players": 3534
+   },
+   {
+    "universe": 10249209189,
+    "place": 112641748896693,
+    "name": "Missiles vs Cities",
+    "players": 276
+   },
+   {
+    "universe": 4785982047,
+    "place": 13796645198,
+    "name": "FLASHPOINT\u26a1",
+    "players": 757
+   },
+   {
+    "universe": 5800312217,
+    "place": 16883974868,
+    "name": "Jule's RNG",
+    "players": 154
+   },
+   {
+    "universe": 10770228857,
+    "place": 74183246285569,
+    "name": "[\u26a1] Steal a Superpower!",
+    "players": 2370
+   },
+   {
+    "universe": 7703544118,
+    "place": 79657240466394,
+    "name": "Container RNG\ud83d\udce6",
+    "players": 72
+   },
+   {
+    "universe": 7798947148,
+    "place": 100744519298647,
+    "name": "[GOKU] Anime Final Quest",
+    "players": 1051
+   },
+   {
+    "universe": 10081194651,
+    "place": 73814003954154,
+    "name": "Pickaxe Tycoon \u26cf\ufe0f",
+    "players": 349
+   },
+   {
+    "universe": 7703614594,
+    "place": 108533757090220,
+    "name": "[\ud83c\udf3c] Garden Tower Defense \ud83c\udf3b",
+    "players": 6189
+   },
+   {
+    "universe": 7848646653,
+    "place": 123821081589134,
+    "name": "Break your Bones \u2620\ufe0f",
+    "players": 346
+   },
+   {
+    "universe": 10368005384,
+    "place": 139546619723000,
+    "name": "My Giant Sandwich",
+    "players": 90
+   },
+   {
+    "universe": 9091133975,
+    "place": 96645548064314,
+    "name": "[\ud83c\udf84] Catch And Tame!",
+    "players": 762
+   },
+   {
+    "universe": 10253446435,
+    "place": 79267089300389,
+    "name": "[\ud83e\ude93] My Wood Farm",
+    "players": 106
+   },
+   {
+    "universe": 10144280947,
+    "place": 114697347887839,
+    "name": "\ud83d\udc12 +1 Speed Monkey Escape",
+    "players": 2071
+   },
+   {
+    "universe": 10039338037,
+    "place": 107646426076756,
+    "name": "[\ud83c\udf3d] Build A Ring Farm",
+    "players": 57
+   },
+   {
+    "universe": 2644656496,
+    "place": 6918802270,
+    "name": "[HALLOWEEN \ud83c\udf83] Haze Seas",
+    "players": 365
+   },
+   {
+    "universe": 9970645639,
+    "place": 77843161404023,
+    "name": "[\u2744\ufe0f] Run a Restaurant!",
+    "players": 3588
+   },
+   {
+    "universe": 10561352230,
+    "place": 103883942725157,
+    "name": "[\ud83c\udf0eW3] +1 Drain Water Per Click",
+    "players": 257
+   },
+   {
+    "universe": 5578556129,
+    "place": 16146832113,
+    "name": "Vanguards: Embers of Justice",
+    "players": 1594
+   },
+   {
+    "universe": 2655311011,
+    "place": 6938803436,
+    "name": "[\ud83c\udf0c2X] Anime Dimensions",
+    "players": 1937
+   },
+   {
+    "universe": 9362896961,
+    "place": 76285745979410,
+    "name": "[2x\u2b50] Anime Card Collection",
+    "players": 1632
+   },
+   {
+    "universe": 6925369391,
+    "place": 134257874794717,
+    "name": "Capybara Evolution",
+    "players": 164
+   }
+  ]
+ },
+ {
+  "id": "most-popular",
+  "title": "Most Popular",
+  "info": "Top experiences sorted by daily users. These experiences have at least 5,000 daily users, are within the top 10% of daily active users, or are among the top 30 most played experiences. The order of these experiences is subject to the device and location filters applied to this page.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 10563114921,
+    "place": 107778070777162,
+    "name": "Steal An Egg",
+    "players": 744455
+   },
+   {
+    "universe": 6035872082,
+    "place": 17625359962,
+    "name": "RIVALS",
+    "players": 125879
+   },
+   {
+    "universe": 994732206,
+    "place": 2753915549,
+    "name": "Blox Fruits",
+    "players": 434609
+   },
+   {
+    "universe": 3508322461,
+    "place": 9391468976,
+    "name": "Jujutsu Shenanigans",
+    "players": 59749
+   },
+   {
+    "universe": 66654135,
+    "place": 142823291,
+    "name": "Murder Mystery 2",
+    "players": 92363
+   },
+   {
+    "universe": 2711375305,
+    "place": 7041939546,
+    "name": "Catalog Avatar Creator",
+    "players": 37570
+   },
+   {
+    "universe": 10776692342,
+    "place": 134649509355224,
+    "name": "Snipe For Animals",
+    "players": 173889
+   },
+   {
+    "universe": 1686885941,
+    "place": 4924922222,
+    "name": "Brookhaven \ud83c\udfe1RP",
+    "players": 276512
+   },
+   {
+    "universe": 383310974,
+    "place": 920587237,
+    "name": "[DAY 6 \ud83c\udf81] Adopt Me!",
+    "players": 1002667
+   },
+   {
+    "universe": 10773618503,
+    "place": 101277003916102,
+    "name": "Hyper Realistic Ragdoll",
+    "players": 71350
+   },
+   {
+    "universe": 3808081382,
+    "place": 10449761463,
+    "name": "The Strongest Battlegrounds",
+    "players": 45514
+   },
+   {
+    "universe": 10766972131,
+    "place": 120219252362013,
+    "name": "Throw Food For Animals",
+    "players": 74284
+   },
+   {
+    "universe": 10777305926,
+    "place": 78203199643918,
+    "name": "untitled monkey game",
+    "players": 27054
+   },
+   {
+    "universe": 5750914919,
+    "place": 16732694052,
+    "name": "Fisch \u2744\ufe0f [NORTHSTAR CRASH]",
+    "players": 79916
+   },
+   {
+    "universe": 7709344486,
+    "place": 109983668079237,
+    "name": "Steal a Brainrot",
+    "players": 55224
+   },
+   {
+    "universe": 7326934954,
+    "place": 79546208627805,
+    "name": "99 Nights in the Forest \ud83d\udd26",
+    "players": 143544
+   },
+   {
+    "universe": 703124385,
+    "place": 1962086868,
+    "name": "Tower of Hell",
+    "players": 17023
+   },
+   {
+    "universe": 6931042565,
+    "place": 73956553001240,
+    "name": "[UPD] Volleyball Legends",
+    "players": 34106
+   },
+   {
+    "universe": 10774753641,
+    "place": 120256203702735,
+    "name": "Silent Killer Simulator",
+    "players": 15692
+   },
+   {
+    "universe": 10773149360,
+    "place": 73547227876007,
+    "name": "Half Punch",
+    "players": 31219
+   },
+   {
+    "universe": 3647333358,
+    "place": 9872472334,
+    "name": "Evade",
+    "players": 42587
+   },
+   {
+    "universe": 10773416193,
+    "place": 78884249003161,
+    "name": "[\ud83d\udee1\ufe0fCLANS] Voxel Wars",
+    "players": 21261
+   },
+   {
+    "universe": 10774254581,
+    "place": 104950695908342,
+    "name": "[\ud83d\ude87] Find The Anomaly",
+    "players": 14635
+   },
+   {
+    "universe": 7633926880,
+    "place": 114234929420007,
+    "name": "[UPD \ud83c\udf82] BloxStrike",
+    "players": 9978
+   }
+  ]
+ },
+ {
+  "id": "trending-music-experiences",
+  "title": "Trending Music Experiences",
+  "info": "Music experiences with at least 2500 users daily that have the biggest relative increase in time spent over the last 2 weeks.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 6873618609,
+    "place": 128408438948248,
+    "name": "\ud83d\udc96 Sprunki RP ROLEPLAY 2D/3D!",
+    "players": 641
+   },
+   {
+    "universe": 6243673728,
+    "place": 18420677115,
+    "name": "Silly Night Vibin\u2019 Animations [Revamp Beta]",
+    "players": 37
+   },
+   {
+    "universe": 7485177375,
+    "place": 129245229683641,
+    "name": "FIND THE MIKU [249] [delay!]",
+    "players": 17
+   },
+   {
+    "universe": 6919822640,
+    "place": 139708186687323,
+    "name": "Sprunki RP 3D [UPD]",
+    "players": 287
+   },
+   {
+    "universe": 1917762467,
+    "place": 5484617659,
+    "name": "\ud83c\udfb5 Free Boombox/Radio \ud83c\udfb5",
+    "players": 24
+   },
+   {
+    "universe": 3232838484,
+    "place": 8457392226,
+    "name": "\ud83c\udfb6 [V2.5] RH Dance Studio",
+    "players": 336
+   },
+   {
+    "universe": 7893515528,
+    "place": 89343390950953,
+    "name": "\ud83c\udfa4 My Singing Brainrot",
+    "players": 92
+   },
+   {
+    "universe": 7411615879,
+    "place": 71849204829689,
+    "name": "[ZANY ZANY] Trend City RP \ud83c\udfb6",
+    "players": 260
+   },
+   {
+    "universe": 6596003198,
+    "place": 106809703371658,
+    "name": "[\ud83c\udfb5] Project : RUSHER",
+    "players": 119
+   },
+   {
+    "universe": 8058628992,
+    "place": 114537828794341,
+    "name": "Kpop Demon Hunters RP",
+    "players": 192
+   },
+   {
+    "universe": 7430288939,
+    "place": 122627508602297,
+    "name": "Chipeo's Choir 2.0",
+    "players": 43
+   },
+   {
+    "universe": 6983536246,
+    "place": 125790795579287,
+    "name": "Incredible Blox\ud83c\udfb6",
+    "players": 123
+   },
+   {
+    "universe": 7113599041,
+    "place": 125479550217058,
+    "name": "vivid memory - cozy house [showcase/RP]",
+    "players": 69
+   },
+   {
+    "universe": 7307246329,
+    "place": 135619589726492,
+    "name": "100 Players Musical Chairs",
+    "players": 129
+   },
+   {
+    "universe": 6957393054,
+    "place": 95685043209957,
+    "name": "LITE Rebates - [FLAKE PC] - BETA",
+    "players": 27
+   },
+   {
+    "universe": 7212862432,
+    "place": 84835728302583,
+    "name": "Sprunki RP 3D Roleplay [MUSTARD!]",
+    "players": 34
+   },
+   {
+    "universe": 7104927007,
+    "place": 90945967466286,
+    "name": "Sprunki Roleplay",
+    "players": 124
+   },
+   {
+    "universe": 6970074970,
+    "place": 115132134695110,
+    "name": "Sprunki",
+    "players": 34
+   }
+  ]
+ },
+ {
+  "id": "trending-in-rpg",
+  "title": "Trending in RPG",
+  "info": "Top RPG experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 994732206,
+    "place": 2753915549,
+    "name": "Blox Fruits",
+    "players": 433188
+   },
+   {
+    "universe": 7671049560,
+    "place": 76558904092080,
+    "name": "The Forge [SKILLS]",
+    "players": 18534
+   },
+   {
+    "universe": 10774764208,
+    "place": 127888232241302,
+    "name": "[UPD3] Anime Pixel Legends",
+    "players": 86225
+   },
+   {
+    "universe": 9256885673,
+    "place": 102667004801396,
+    "name": "[\u2696\ufe0f TRADE] Eldforge",
+    "players": 2797
+   },
+   {
+    "universe": 10773515945,
+    "place": 107936647043809,
+    "name": "Eclipse Fruits [THIRD SEA]",
+    "players": 4083
+   },
+   {
+    "universe": 10712893823,
+    "place": 128197406771552,
+    "name": "\ud83c\udfb4RENP\u014c [Alpha]",
+    "players": 4364
+   },
+   {
+    "universe": 10770749098,
+    "place": 120299741604934,
+    "name": "Grimoires Era [UPDATE 4!]",
+    "players": 2385
+   },
+   {
+    "universe": 1511883870,
+    "place": 4616652839,
+    "name": "Shindo Life [252]",
+    "players": 2306
+   },
+   {
+    "universe": 10775161240,
+    "place": 119054758278810,
+    "name": "[\ud83c\udf19] ANIMEMON",
+    "players": 2729
+   },
+   {
+    "universe": 10411415023,
+    "place": 72542796092774,
+    "name": "[PROJECT MOON UPD] RE:TURN",
+    "players": 2946
+   },
+   {
+    "universe": 6161049307,
+    "place": 18172550962,
+    "name": "[PLUS DAYS] Pixel Blade",
+    "players": 1900
+   },
+   {
+    "universe": 10772648564,
+    "place": 137031505439987,
+    "name": "Undercroft",
+    "players": 1168
+   },
+   {
+    "universe": 10765525876,
+    "place": 138460405368255,
+    "name": "[\ud83c\udfc6WORLD CUP!] Start Your Blue Lock Career!",
+    "players": 1162
+   },
+   {
+    "universe": 8172250815,
+    "place": 128828638194450,
+    "name": "[UPD 2] STAND OUT",
+    "players": 16954
+   },
+   {
+    "universe": 4658598196,
+    "place": 13379208636,
+    "name": "Attack on Titan Revolution",
+    "players": 32373
+   },
+   {
+    "universe": 1451439645,
+    "place": 4520749081,
+    "name": "[\ud83d\udc09UPD 11 PART 1\ud83c\udf83] King Legacy",
+    "players": 27243
+   },
+   {
+    "universe": 7174773198,
+    "place": 104067066727140,
+    "name": "[Update 1\u26a1] Vox Seas",
+    "players": 5639
+   },
+   {
+    "universe": 1016936714,
+    "place": 2809202155,
+    "name": "\ud83c\udf83 [MOBILE] Your Bizarre Adventure \ud83c\udf83",
+    "players": 4304
+   },
+   {
+    "universe": 1235188606,
+    "place": 3475397644,
+    "name": "[GUILD WARS] Dragon Adventures \ud83d\udc09",
+    "players": 5376
+   },
+   {
+    "universe": 5595353122,
+    "place": 16205713724,
+    "name": "[\ud83c\udf83UPD + \ud83e\udd83] Project Slayers 2",
+    "players": 5717
+   },
+   {
+    "universe": 1946714362,
+    "place": 5571328985,
+    "name": "Bloodlines",
+    "players": 2047
+   },
+   {
+    "universe": 6216468795,
+    "place": 18337464872,
+    "name": "[\ud83e\ude9eVANITY] Weak Legacy 2",
+    "players": 2811
+   },
+   {
+    "universe": 648454481,
+    "place": 1730877806,
+    "name": "[\ud83c\udf83HALLOWEEN PT 3] Grand Piece Online",
+    "players": 2855
+   },
+   {
+    "universe": 10658258369,
+    "place": 84083912576274,
+    "name": "[Wolverine Power] SuperNations",
+    "players": 1223
+   }
+  ]
+ },
+ {
+  "id": "trending-in-sports-and-racing",
+  "title": "Trending in Sports & Racing",
+  "info": "Top Sports and Racing experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 6931042565,
+    "place": 73956553001240,
+    "name": "[UPD] Volleyball Legends",
+    "players": 34303
+   },
+   {
+    "universe": 6945584306,
+    "place": 94647229517154,
+    "name": "[\ud83c\udf84EVENT!] Azure Latch",
+    "players": 5207
+   },
+   {
+    "universe": 10773229738,
+    "place": 134954408729617,
+    "name": "[\u2744\ufe0f] Basketball Duels",
+    "players": 5608
+   },
+   {
+    "universe": 10772806181,
+    "place": 73956715002927,
+    "name": "[UPD] Spike Evolved! \ud83c\udfd0",
+    "players": 5487
+   },
+   {
+    "universe": 10769832216,
+    "place": 129047269843989,
+    "name": "[\u2744\ufe0f] Slap Volleyball!",
+    "players": 12153
+   },
+   {
+    "universe": 10481791182,
+    "place": 126424052816775,
+    "name": "NBA: Heroes \ud83c\udfc0 [SEASON 1\ud83d\udd25]",
+    "players": 728
+   },
+   {
+    "universe": 10772569320,
+    "place": 72198716631731,
+    "name": "[\u26bd] Sidestrike Soccer",
+    "players": 2081
+   },
+   {
+    "universe": 10131026507,
+    "place": 123414640536127,
+    "name": "[ARM-WRESTLE] Power Lifters \ud83d\udcaa",
+    "players": 3467
+   },
+   {
+    "universe": 10769477324,
+    "place": 111858957359750,
+    "name": "[GOLD] MotoLegends",
+    "players": 2213
+   },
+   {
+    "universe": 4293374620,
+    "place": 12177325772,
+    "name": "FIFA Super Soccer",
+    "players": 3200
+   },
+   {
+    "universe": 10776115855,
+    "place": 85756106536121,
+    "name": "\u26bd One Touch Soccer",
+    "players": 3155
+   },
+   {
+    "universe": 10774189829,
+    "place": 138761000050894,
+    "name": "Football Superstar",
+    "players": 1829
+   },
+   {
+    "universe": 7076793942,
+    "place": 107040934010858,
+    "name": "[FALLEN GENIUS] Project Egoist",
+    "players": 815
+   },
+   {
+    "universe": 2153167977,
+    "place": 5976159288,
+    "name": "Formula Apex Racing",
+    "players": 661
+   },
+   {
+    "universe": 10770730129,
+    "place": 106931373443671,
+    "name": "Ragdoll Soccer",
+    "players": 18366
+   },
+   {
+    "universe": 10155360168,
+    "place": 126987974021910,
+    "name": "[WINTER!] Illegal Soccer",
+    "players": 20910
+   },
+   {
+    "universe": 7529591378,
+    "place": 80681221431821,
+    "name": "[ALPHA] Practical Basketball",
+    "players": 7410
+   },
+   {
+    "universe": 6325068386,
+    "place": 18668065416,
+    "name": "[NEL NAGI] Blue Lock: Rivals",
+    "players": 10218
+   },
+   {
+    "universe": 10767012496,
+    "place": 101880234193261,
+    "name": "Turbo Soccer \u26bd [Season 1]",
+    "players": 7472
+   },
+   {
+    "universe": 7028566528,
+    "place": 130739873848552,
+    "name": "[\ud83e\ude78GHOUL\u26d3\ufe0f] Basketball: Zero",
+    "players": 3736
+   },
+   {
+    "universe": 10772309971,
+    "place": 129949708602192,
+    "name": "[UPD 12][VIRE] Skiing",
+    "players": 5377
+   },
+   {
+    "universe": 10767330648,
+    "place": 107430170196919,
+    "name": "[STATS] CRAZY 8 Ball",
+    "players": 3809
+   },
+   {
+    "universe": 7883776681,
+    "place": 90906407195271,
+    "name": "[\ud83c\udfaaEVENT] Racket Rivals",
+    "players": 4980
+   },
+   {
+    "universe": 4949420752,
+    "place": 14315258385,
+    "name": "Realistic Street Soccer",
+    "players": 6236
+   }
+  ]
+ },
+ {
+  "id": "trending-in-shooter",
+  "title": "Trending in Shooter",
+  "info": "Top Shooter experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 10774753641,
+    "place": 120256203702735,
+    "name": "Silent Killer Simulator",
+    "players": 15692
+   },
+   {
+    "universe": 7633926880,
+    "place": 114234929420007,
+    "name": "[UPD \ud83c\udf82] BloxStrike",
+    "players": 9978
+   },
+   {
+    "universe": 10768266283,
+    "place": 126053292546368,
+    "name": "[\ud83d\udecf\ufe0f BEDFIGHTS!] Fearless Contract",
+    "players": 2356
+   },
+   {
+    "universe": 10090256806,
+    "place": 120189115846709,
+    "name": "TTK Testing [INFECTED]",
+    "players": 7204
+   },
+   {
+    "universe": 111958650,
+    "place": 286090429,
+    "name": "Arsenal",
+    "players": 2459
+   },
+   {
+    "universe": 10776176370,
+    "place": 72746154142907,
+    "name": "RO-CAM [ATTACHMENTS\u203c\ufe0f\u203c\ufe0f]",
+    "players": 2906
+   },
+   {
+    "universe": 10112019404,
+    "place": 90184287580174,
+    "name": "[SEASON 3] KILLSTREAK",
+    "players": 5069
+   },
+   {
+    "universe": 10774632516,
+    "place": 135079017614182,
+    "name": "\ud83d\udca5 HITBLOX",
+    "players": 3831
+   },
+   {
+    "universe": 10775060764,
+    "place": 98178886298485,
+    "name": "BODYWORN [ALPHA]",
+    "players": 1334
+   },
+   {
+    "universe": 10772661560,
+    "place": 113570827833323,
+    "name": "Getaway Crew",
+    "players": 848
+   },
+   {
+    "universe": 10776916779,
+    "place": 110352796298780,
+    "name": "Be a Sniper! [JAPAN! \ud83d\udc79]",
+    "players": 5701
+   },
+   {
+    "universe": 10769850944,
+    "place": 97410220632721,
+    "name": "[\ud83c\udf85\ud83c\udffcUPDATE] DROPZONE",
+    "players": 2156
+   },
+   {
+    "universe": 16680835,
+    "place": 21532277,
+    "name": "Notoriety: A PAYDAY\u00ae Experience",
+    "players": 1613
+   },
+   {
+    "universe": 3730079862,
+    "place": 10165583746,
+    "name": "Examination",
+    "players": 1834
+   },
+   {
+    "universe": 10774393358,
+    "place": 95671619445816,
+    "name": "[\ud83e\udddf] OUTBREAK",
+    "players": 1564
+   },
+   {
+    "universe": 6035872082,
+    "place": 17625359962,
+    "name": "RIVALS",
+    "players": 126720
+   },
+   {
+    "universe": 10773416193,
+    "place": 78884249003161,
+    "name": "[\ud83d\udee1\ufe0fCLANS] Voxel Wars",
+    "players": 21261
+   },
+   {
+    "universe": 9534705677,
+    "place": 122446657157717,
+    "name": "[\ud83e\udd83BLACKFRIDAY] Sniper Arena",
+    "players": 6163
+   },
+   {
+    "universe": 5995470825,
+    "place": 17516596118,
+    "name": "[\u2744\ufe0fPLUS DAYS] Hypershot",
+    "players": 13797
+   },
+   {
+    "universe": 4750561026,
+    "place": 13687899540,
+    "name": "Cold War",
+    "players": 3502
+   },
+   {
+    "universe": 4342047058,
+    "place": 12334109280,
+    "name": "[UPDATE] Guts & Blackpowder",
+    "players": 9932
+   },
+   {
+    "universe": 9294074907,
+    "place": 90568084448279,
+    "name": "[FPS] One Tap",
+    "players": 14889
+   },
+   {
+    "universe": 10767975875,
+    "place": 76740361051685,
+    "name": "[\ud83d\udd25UPD] Tiny Snipers",
+    "players": 2507
+   },
+   {
+    "universe": 9641502068,
+    "place": 112731528776884,
+    "name": "KNIFE DUELS",
+    "players": 6770
+   }
+  ]
+ },
+ {
+  "id": "trending-in-action",
+  "title": "Trending in Action",
+  "info": "Top Action experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 3508322461,
+    "place": 9391468976,
+    "name": "Jujutsu Shenanigans",
+    "players": 59917
+   },
+   {
+    "universe": 3808081382,
+    "place": 10449761463,
+    "name": "The Strongest Battlegrounds",
+    "players": 45472
+   },
+   {
+    "universe": 10773149360,
+    "place": 73547227876007,
+    "name": "Half Punch",
+    "players": 31219
+   },
+   {
+    "universe": 10774046818,
+    "place": 137591092988284,
+    "name": "[\ud83d\udc51UPDATE] Operation Z-Day",
+    "players": 14404
+   },
+   {
+    "universe": 10777186015,
+    "place": 104293512812895,
+    "name": "Block PVP",
+    "players": 12429
+   },
+   {
+    "universe": 578392296,
+    "place": 1458767429,
+    "name": "ABA",
+    "players": 7450
+   },
+   {
+    "universe": 3347009580,
+    "place": 8839087061,
+    "name": "[PATCH 2] fight in a town",
+    "players": 6208
+   },
+   {
+    "universe": 10777464027,
+    "place": 86120014865160,
+    "name": "[Data Fix] Jujutsu Ragdoll Sandbox",
+    "players": 5168
+   },
+   {
+    "universe": 10771544071,
+    "place": 123701727018513,
+    "name": "Ragdoll Wars!",
+    "players": 8096
+   },
+   {
+    "universe": 4568630521,
+    "place": 13076380114,
+    "name": "[ONE MAN ARMY] Heroes Battlegrounds",
+    "players": 3087
+   },
+   {
+    "universe": 4730278139,
+    "place": 13621938427,
+    "name": "[PS+] untitled boxing game\ud83e\udd4a",
+    "players": 5911
+   },
+   {
+    "universe": 7483817043,
+    "place": 111858918922920,
+    "name": "[UPD] JoJo Shenanigans",
+    "players": 2495
+   },
+   {
+    "universe": 10771524063,
+    "place": 129347988554907,
+    "name": "Shadow Legends [Beta]",
+    "players": 8916
+   },
+   {
+    "universe": 10773749924,
+    "place": 138940214958285,
+    "name": "\u2694\ufe0f Block Tower",
+    "players": 4572
+   },
+   {
+    "universe": 10772119043,
+    "place": 132631375778013,
+    "name": "Zero Line [FPV DRONE KAMIKAZE]",
+    "players": 1385
+   },
+   {
+    "universe": 4348829796,
+    "place": 12355337193,
+    "name": "MVSD | Murderers VS Sheriffs Duels",
+    "players": 8635
+   },
+   {
+    "universe": 10768198348,
+    "place": 84640130995225,
+    "name": "Kalye [BETA]",
+    "players": 7639
+   },
+   {
+    "universe": 10777373795,
+    "place": 124995436231494,
+    "name": "Type Any Superpower!",
+    "players": 2102
+   },
+   {
+    "universe": 10777522599,
+    "place": 130651619661025,
+    "name": "Ragdoll MMA Club \ud83e\udd4a",
+    "players": 11232
+   },
+   {
+    "universe": 10776955857,
+    "place": 99178169007202,
+    "name": "[UPD 1.7] Chess Battlegrounds",
+    "players": 1344
+   },
+   {
+    "universe": 10769363002,
+    "place": 114734437066467,
+    "name": "[\u26e9\ufe0fUPD] Mog: Ascension",
+    "players": 1414
+   },
+   {
+    "universe": 9051406594,
+    "place": 94217045453265,
+    "name": "[\ud83d\udee1\ufe0fCLANS] Dueling Grounds \u2694\ufe0f",
+    "players": 3919
+   },
+   {
+    "universe": 10777546554,
+    "place": 123238318158798,
+    "name": "[SEASON 1] Killstreak FFA",
+    "players": 5155
+   },
+   {
+    "universe": 10775473753,
+    "place": 131553473495083,
+    "name": "SQUARE UP",
+    "players": 1569
+   }
+  ]
+ },
+ {
+  "id": "trending-in-adventure",
+  "title": "Trending in Adventure",
+  "info": "Top Adventure experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 7018190066,
+    "place": 116495829188952,
+    "name": "Dead Rails",
+    "players": 15948
+   },
+   {
+    "universe": 9885372266,
+    "place": 82797688803922,
+    "name": "[UPD] Unseen Liminality",
+    "players": 4322
+   },
+   {
+    "universe": 5650396773,
+    "place": 16389395869,
+    "name": "a dusty trip [\ud83e\ude96SEASON]",
+    "players": 11402
+   },
+   {
+    "universe": 10777507700,
+    "place": 90546584351923,
+    "name": "[Update]\ud83d\udd0dCSAT Proctor: Finding AI Devices",
+    "players": 4569
+   },
+   {
+    "universe": 9796898051,
+    "place": 101906032112547,
+    "name": "Drill to Earth\u2019s Core \ud83c\udf0e",
+    "players": 9900
+   },
+   {
+    "universe": 10776737377,
+    "place": 72746078378649,
+    "name": "Ruby Says! [HORROR]",
+    "players": 1381
+   },
+   {
+    "universe": 972475338,
+    "place": 2693023319,
+    "name": "\ud83d\udea9Expedition Antarctica",
+    "players": 1541
+   },
+   {
+    "universe": 10643993738,
+    "place": 89544555099898,
+    "name": "Motel Maniac [HORROR]",
+    "players": 690
+   },
+   {
+    "universe": 10768025830,
+    "place": 124172969655058,
+    "name": "Oregon Trail \ud83d\udc0a [new!]",
+    "players": 798
+   },
+   {
+    "universe": 8237105425,
+    "place": 96775630583143,
+    "name": "A Broken Dream",
+    "players": 681
+   },
+   {
+    "universe": 5056259915,
+    "place": 14662419251,
+    "name": "[\u2728] Desert Bus",
+    "players": 601
+   },
+   {
+    "universe": 10774769300,
+    "place": 92700843475315,
+    "name": "[\ud83c\udfde\ufe0f UPDATE] River Hunter",
+    "players": 15663
+   },
+   {
+    "universe": 10701680071,
+    "place": 94629611849859,
+    "name": "SUNYI [HORROR]",
+    "players": 765
+   },
+   {
+    "universe": 1318971886,
+    "place": 3851622790,
+    "name": "Break In (Story)",
+    "players": 1591
+   },
+   {
+    "universe": 10770569040,
+    "place": 75647077727300,
+    "name": "ISLA [Chapter 1.3]",
+    "players": 2293
+   },
+   {
+    "universe": 10770985295,
+    "place": 107439332165200,
+    "name": "Backrooms Legacy",
+    "players": 203
+   },
+   {
+    "universe": 10777975337,
+    "place": 89144409092527,
+    "name": "Cross Country \ud83d\ude97 [Road Trip]",
+    "players": 3784
+   },
+   {
+    "universe": 10771871836,
+    "place": 100453542816833,
+    "name": "\ud83d\udcf8 Say Cheese! [STORY]",
+    "players": 468
+   },
+   {
+    "universe": 4807308814,
+    "place": 13864661000,
+    "name": "Break In 2 (Story)",
+    "players": 1424
+   },
+   {
+    "universe": 6413074235,
+    "place": 18934709778,
+    "name": "A Long Road - BETA",
+    "players": 825
+   },
+   {
+    "universe": 10539411000,
+    "place": 92637789841354,
+    "name": "\ud83c\udf42[\u2744\ufe0f] Clean all the Leaves",
+    "players": 1740
+   },
+   {
+    "universe": 5254920366,
+    "place": 15240723287,
+    "name": "Secret Staycation",
+    "players": 4105
+   },
+   {
+    "universe": 10226701629,
+    "place": 109881277752094,
+    "name": "Clean The Library \ud83d\udcd6",
+    "players": 831
+   },
+   {
+    "universe": 6417564879,
+    "place": 18948446518,
+    "name": "Mr.Mix",
+    "players": 1448
+   }
+  ]
+ },
+ {
+  "id": "trending-in-entertainment",
+  "title": "Trending in Entertainment",
+  "info": "Top Entertainment experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 10772125433,
+    "place": 95247567343484,
+    "name": "Universal Piano Hub [Practice!]",
+    "players": 356
+   },
+   {
+    "universe": 9221949930,
+    "place": 92056615686999,
+    "name": "I WANNA RUN AWAY!",
+    "players": 1320
+   },
+   {
+    "universe": 8292068736,
+    "place": 95047916580305,
+    "name": "[Game Awards] The Block",
+    "players": 371
+   },
+   {
+    "universe": 10175155684,
+    "place": 121297490325652,
+    "name": "[AVATAR CREATOR] Mrouse's Animations",
+    "players": 801
+   },
+   {
+    "universe": 10766845655,
+    "place": 101999883467300,
+    "name": "Piano Rhythm Tiles",
+    "players": 1329
+   },
+   {
+    "universe": 9671745030,
+    "place": 77301670644441,
+    "name": "\ud83c\udf84[RUN RABBIT] Luuynix's Animations",
+    "players": 816
+   },
+   {
+    "universe": 3349588628,
+    "place": 8848607186,
+    "name": "Digital Piano \ud83c\udfb9",
+    "players": 146
+   },
+   {
+    "universe": 1953956112,
+    "place": 5593470048,
+    "name": "Visual Pianos \ud83c\udfb9",
+    "players": 207
+   },
+   {
+    "universe": 10148419081,
+    "place": 71278628540517,
+    "name": "Magic Piano",
+    "players": 431
+   },
+   {
+    "universe": 10777388673,
+    "place": 125689794884268,
+    "name": "[BATTLE OF THE BANDS!] Marching Band Simulator",
+    "players": 126
+   },
+   {
+    "universe": 10764813522,
+    "place": 88168154579045,
+    "name": "[MIAMI] KATSEYE: WILDWORLD TOUR",
+    "players": 689
+   },
+   {
+    "universe": 10010371086,
+    "place": 73684979946677,
+    "name": "\ud83d\udc41\ufe0fInvincible Edit Test",
+    "players": 243
+   },
+   {
+    "universe": 10561309674,
+    "place": 74794684871990,
+    "name": "R6 Animations",
+    "players": 302
+   },
+   {
+    "universe": 7687524641,
+    "place": 72019577565540,
+    "name": "Movie Maker 4\ud83c\udfac[WINTER UPDATE!]",
+    "players": 404
+   },
+   {
+    "universe": 10770986932,
+    "place": 75519564638540,
+    "name": "Animate It! \ud83c\udfac",
+    "players": 679
+   },
+   {
+    "universe": 6502321499,
+    "place": 91005568012348,
+    "name": "Marching Band: Rehearsal Site\ud83c\udfba",
+    "players": 489
+   },
+   {
+    "universe": 10774955833,
+    "place": 94819462143504,
+    "name": "Story Creator",
+    "players": 132
+   },
+   {
+    "universe": 6889096819,
+    "place": 129172085363202,
+    "name": "Literally SPRUNKI \ud83c\udfb6",
+    "players": 733
+   },
+   {
+    "universe": 9714678655,
+    "place": 116291403834144,
+    "name": "Watch cursed peppa movies",
+    "players": 453
+   },
+   {
+    "universe": 6921771391,
+    "place": 106881704311130,
+    "name": "VIEWFINDER but in roblox",
+    "players": 268
+   },
+   {
+    "universe": 6625910847,
+    "place": 140588718649817,
+    "name": "Starving Pianists \ud83c\udfb9",
+    "players": 134
+   },
+   {
+    "universe": 9529425601,
+    "place": 119619117864730,
+    "name": "[\ud83c\udf84] Pinoy Karaoke \ud83c\uddf5\ud83c\udded Karaoke Duels",
+    "players": 1066
+   },
+   {
+    "universe": 2938948258,
+    "place": 7564300794,
+    "name": "Piano Music Sheet Practice",
+    "players": 87
+   },
+   {
+    "universe": 10771159260,
+    "place": 115175190808402,
+    "name": "[\ud83c\udf84] Dig Deep \u26cf\ufe0f [UNLIMITED]",
+    "players": 1290
+   }
+  ]
+ },
+ {
+  "id": "trending-in-obby-and-platformer",
+  "title": "Trending in Obby & Platformer",
+  "info": "Top Obby and Platformer experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 10261324687,
+    "place": 114939399233307,
+    "name": "We Drive [2-5 Player Obby]",
+    "players": 1514
+   },
+   {
+    "universe": 10774795801,
+    "place": 80263474558659,
+    "name": "obby but you get tinier every stage",
+    "players": 4857
+   },
+   {
+    "universe": 10774640812,
+    "place": 86133912102064,
+    "name": "[WORLD 2!] Fart Together",
+    "players": 795
+   },
+   {
+    "universe": 10774734238,
+    "place": 128583746271484,
+    "name": "Geometry Dash 2.2",
+    "players": 2588
+   },
+   {
+    "universe": 10774761774,
+    "place": 73535452172577,
+    "name": "Relaxing Nature Obby",
+    "players": 2224
+   },
+   {
+    "universe": 10772242017,
+    "place": 135137110089229,
+    "name": "Dangerous Roads Car Driving\ud83d\ude97",
+    "players": 1239
+   },
+   {
+    "universe": 10776969215,
+    "place": 120181630261523,
+    "name": "Climb Scary Santa Tower",
+    "players": 2689
+   },
+   {
+    "universe": 10773502882,
+    "place": 133309434067088,
+    "name": "[W7] Ride a Bike Downhill!",
+    "players": 641
+   },
+   {
+    "universe": 7877723741,
+    "place": 80607040330429,
+    "name": "[VERSUS] Dash World",
+    "players": 1338
+   },
+   {
+    "universe": 5385674359,
+    "place": 15598056478,
+    "name": "Beat Bounce",
+    "players": 1158
+   },
+   {
+    "universe": 10334932478,
+    "place": 131716794339541,
+    "name": "Climb Keyboard Dumpling Tower \ud83e\udd5f Cute Squishy ASMR",
+    "players": 8296
+   },
+   {
+    "universe": 3264581003,
+    "place": 8562822414,
+    "name": "Eternal Towers of Hell",
+    "players": 514
+   },
+   {
+    "universe": 597286316,
+    "place": 1523801080,
+    "name": "A Simple Obby?",
+    "players": 993
+   },
+   {
+    "universe": 10061124506,
+    "place": 140424985545402,
+    "name": "Drive A Bus",
+    "players": 1834
+   },
+   {
+    "universe": 10764221401,
+    "place": 117043200777029,
+    "name": "TROLL Fly & Carry Tower",
+    "players": 3204
+   },
+   {
+    "universe": 703124385,
+    "place": 1962086868,
+    "name": "Tower of Hell",
+    "players": 17023
+   },
+   {
+    "universe": 10769075057,
+    "place": 127211126316775,
+    "name": "Bibi & Didi Obby \ud83d\udc3c\ud83d\udc3b [1-2-3 Player]",
+    "players": 4120
+   },
+   {
+    "universe": 3310460039,
+    "place": 8712817601,
+    "name": "\ud83d\udea8BARRY'S PRISON RUN! (OBBY)",
+    "players": 12137
+   },
+   {
+    "universe": 10774141738,
+    "place": 81321308940826,
+    "name": "Drive a Bed Downhill!",
+    "players": 2320
+   },
+   {
+    "universe": 10415694629,
+    "place": 81734857983173,
+    "name": "Carry the Glass Together! [2 Player Obby]",
+    "players": 1128
+   },
+   {
+    "universe": 9592387369,
+    "place": 123847390309161,
+    "name": "Spiral Difficulty Chart Obby",
+    "players": 2673
+   },
+   {
+    "universe": 10308844888,
+    "place": 85624479560888,
+    "name": "Board Of Hell",
+    "players": 5520
+   },
+   {
+    "universe": 4850044287,
+    "place": 13999660589,
+    "name": "Together [Party Game]",
+    "players": 1448
+   },
+   {
+    "universe": 7729422550,
+    "place": 133466274094328,
+    "name": "obby but you get smaller every stage",
+    "players": 1683
+   }
+  ]
+ },
+ {
+  "id": "trending-in-party-and-casual",
+  "title": "Trending in Party & Casual",
+  "info": "Top Party and Casual experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 7628118889,
+    "place": 80898524797320,
+    "name": "Draw Me! \ud83c\udfa8",
+    "players": 27042
+   },
+   {
+    "universe": 10772740216,
+    "place": 79899177267858,
+    "name": "[\ud83c\udf84] Hide & Block\u26cf\ufe0f",
+    "players": 13552
+   },
+   {
+    "universe": 10771015863,
+    "place": 99847426326381,
+    "name": "Bro Vs Bro [1-6 Players]\ud83c\udf84",
+    "players": 2081
+   },
+   {
+    "universe": 10772423220,
+    "place": 115006898156370,
+    "name": "[\ud83c\udf84] Fake a Player",
+    "players": 7199
+   },
+   {
+    "universe": 10774657974,
+    "place": 99066225512279,
+    "name": "Name Them All",
+    "players": 8556
+   },
+   {
+    "universe": 10770063377,
+    "place": 117090975481234,
+    "name": "Guess The Anime [\ud83e\udd13PRO SERVERS + CONTENT]",
+    "players": 1561
+   },
+   {
+    "universe": 7008097940,
+    "place": 99567941238278,
+    "name": "[\ud83d\udeaa] Ink Game",
+    "players": 5313
+   },
+   {
+    "universe": 10771111717,
+    "place": 80711496727566,
+    "name": "Button Battles",
+    "players": 4149
+   },
+   {
+    "universe": 10769892805,
+    "place": 113133870727762,
+    "name": "Hide In Drawings \ud83c\udfa8",
+    "players": 2978
+   },
+   {
+    "universe": 1709917610,
+    "place": 4972273297,
+    "name": "Regretevator [ ELEVATOR SIMULATOR ]",
+    "players": 1358
+   },
+   {
+    "universe": 10766113998,
+    "place": 73655399103477,
+    "name": "[Christmas\ud83c\udf85] Draw My Prompt! \ud83c\udfa8",
+    "players": 1923
+   },
+   {
+    "universe": 10776133770,
+    "place": 73510616462829,
+    "name": "[\ud83d\udcc4] Fold The Paper",
+    "players": 1065
+   },
+   {
+    "universe": 110181652,
+    "place": 277751860,
+    "name": "Epic Minigames \u2728",
+    "players": 876
+   },
+   {
+    "universe": 10773273661,
+    "place": 132984977120899,
+    "name": "[\ud83c\udf85]Guess Flag or SLAP!",
+    "players": 265
+   },
+   {
+    "universe": 2729513759,
+    "place": 7074772062,
+    "name": "Speed Draw!",
+    "players": 8682
+   },
+   {
+    "universe": 10777081203,
+    "place": 140125813642517,
+    "name": "\ud83d\udca7Pour a Perfect Glass",
+    "players": 1675
+   },
+   {
+    "universe": 10777078363,
+    "place": 121458626573153,
+    "name": "Don't Repeat Eachother",
+    "players": 937
+   },
+   {
+    "universe": 9714537627,
+    "place": 79454007962937,
+    "name": "\ud83e\udd41 AI Judge",
+    "players": 998
+   },
+   {
+    "universe": 2936053166,
+    "place": 7554888362,
+    "name": "[\u2744\ufe0f] Squid Game X",
+    "players": 9711
+   },
+   {
+    "universe": 10775377114,
+    "place": 140059366102425,
+    "name": "[TEAM] Tumble Dash",
+    "players": 1833
+   },
+   {
+    "universe": 10685282333,
+    "place": 96510596525082,
+    "name": "Ball VS Ball [Fusion Mode]",
+    "players": 5109
+   },
+   {
+    "universe": 4049246711,
+    "place": 11379739543,
+    "name": "Timebomb Duels [Alpha]",
+    "players": 11675
+   },
+   {
+    "universe": 10765526558,
+    "place": 84823811089106,
+    "name": "[100+ GAMES] 1v1 Minigame Duel",
+    "players": 2057
+   },
+   {
+    "universe": 6899325466,
+    "place": 118868556321211,
+    "name": "Hyper Draw! \ud83c\udfa8",
+    "players": 3708
+   }
+  ]
+ },
+ {
+  "id": "trending-in-puzzle",
+  "title": "Trending in Puzzle",
+  "info": "Top Puzzle experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 10770449429,
+    "place": 128759181646981,
+    "name": "Puzzle Game [350+]",
+    "players": 5084
+   },
+   {
+    "universe": 10421901778,
+    "place": 140576663170542,
+    "name": "[MUSEUM] Clean Everything",
+    "players": 4520
+   },
+   {
+    "universe": 10380743712,
+    "place": 98981291156378,
+    "name": "\ud83c\udf83BASTA/STOP NEW!\ud83d\udca1",
+    "players": 274
+   },
+   {
+    "universe": 4170977322,
+    "place": 11782774748,
+    "name": "IQ Test \ud83e\udde0",
+    "players": 2840
+   },
+   {
+    "universe": 9871049410,
+    "place": 121208024528653,
+    "name": "Connect the Words \ud83d\udcac",
+    "players": 1088
+   },
+   {
+    "universe": 9948575164,
+    "place": 120841752776030,
+    "name": "[\ud83c\udf84] Merge Shop",
+    "players": 1077
+   },
+   {
+    "universe": 10753487407,
+    "place": 93467044568807,
+    "name": "[UPD]\ud83d\ude48\ud83d\ude4a\ud83d\ude49 BOMBANANA!",
+    "players": 287
+   },
+   {
+    "universe": 10778659040,
+    "place": 73228667647696,
+    "name": "Think Fast! Word Duel",
+    "players": 2299
+   },
+   {
+    "universe": 10176966628,
+    "place": 81556645008577,
+    "name": "[AGONY] UNFAMILIAR\ud83d\udeaa",
+    "players": 252
+   },
+   {
+    "universe": 10771126583,
+    "place": 137623539769370,
+    "name": "Cube Mix Up",
+    "players": 1615
+   },
+   {
+    "universe": 8851542818,
+    "place": 131572543049913,
+    "name": "[\u2744\ufe0f\ud83e\udd86] Detective Duck",
+    "players": 339
+   },
+   {
+    "universe": 6113928308,
+    "place": 17844293708,
+    "name": "\ud83d\udd11Project: Escape Room [MULTIPLAYER]",
+    "players": 328
+   },
+   {
+    "universe": 7983308985,
+    "place": 129866685202296,
+    "name": "Last Letter \ud83d\udcac",
+    "players": 225
+   },
+   {
+    "universe": 10765625118,
+    "place": 127836473568791,
+    "name": "THE CONE",
+    "players": 179
+   },
+   {
+    "universe": 10769259605,
+    "place": 104488514364885,
+    "name": "[\ud83e\udd5aBOSSES] Solve The Cube",
+    "players": 1704
+   },
+   {
+    "universe": 10741019315,
+    "place": 86037158772703,
+    "name": "[\ud83e\udde3] Slime Drop: Squishy Merge",
+    "players": 256
+   },
+   {
+    "universe": 10416475193,
+    "place": 104259439179020,
+    "name": "[UPDATE \ud83c\udf85] HUNTRESS",
+    "players": 127
+   },
+   {
+    "universe": 10773082965,
+    "place": 126700219837221,
+    "name": "Thai Letters Battle",
+    "players": 1539
+   },
+   {
+    "universe": 9934748045,
+    "place": 74966223370173,
+    "name": "[\u2744\ufe0f] pop and drop",
+    "players": 287
+   },
+   {
+    "universe": 10699057921,
+    "place": 109584643077945,
+    "name": "[\ud83c\udf41] WikiRace!",
+    "players": 161
+   },
+   {
+    "universe": 10628006421,
+    "place": 139705352041000,
+    "name": "[\ud83e\udde0] Catdoku",
+    "players": 183
+   },
+   {
+    "universe": 9865931248,
+    "place": 124369430681784,
+    "name": "Word Hunt\ud83d\udd0d",
+    "players": 357
+   },
+   {
+    "universe": 10767952419,
+    "place": 74081624200567,
+    "name": "\ud83c\udf3d Clean a Farm!",
+    "players": 523
+   },
+   {
+    "universe": 10767704852,
+    "place": 131016067532670,
+    "name": "One A Day \ud83e\udde9 100+ Daily Puzzles",
+    "players": 880
+   }
+  ]
+ },
+ {
+  "id": "trending-in-roleplay-and-avatar-sim",
+  "title": "Trending in Roleplay & Avatar Sim",
+  "info": "Top Roleplay and Avatar Sim experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 383310974,
+    "place": 920587237,
+    "name": "[DAY 6 \ud83c\udf81] Adopt Me!",
+    "players": 1004015
+   },
+   {
+    "universe": 1686885941,
+    "place": 4924922222,
+    "name": "Brookhaven \ud83c\udfe1RP",
+    "players": 276512
+   },
+   {
+    "universe": 371263894,
+    "place": 891852901,
+    "name": "Greenville RP (\u2728VOLKSWAGEN!)",
+    "players": 4113
+   },
+   {
+    "universe": 10323282681,
+    "place": 88188124447968,
+    "name": "[\u26c4] Roburbia [WINTER UPDATE]",
+    "players": 25715
+   },
+   {
+    "universe": 10774112978,
+    "place": 107890611652175,
+    "name": "[\ud83d\udde3\ufe0fTALKS BACK] Raise a Baby \ud83c\udf7c Family RP",
+    "players": 5499
+   },
+   {
+    "universe": 6774320049,
+    "place": 122485613019196,
+    "name": "Dubai \ud83c\udfe1 RP [WINTER! \u2744\ufe0f]",
+    "players": 10721
+   },
+   {
+    "universe": 10772471673,
+    "place": 91422368408587,
+    "name": "Slay or Nay \ud83d\udc85 AI Fashion Judges",
+    "players": 14719
+   },
+   {
+    "universe": 47545,
+    "place": 192800,
+    "name": "\ud83c\udf55Work at a Pizza Place",
+    "players": 2149
+   },
+   {
+    "universe": 7274244096,
+    "place": 135717153770519,
+    "name": "Toilet World Roleplay 2",
+    "players": 5340
+   },
+   {
+    "universe": 10765927544,
+    "place": 125350055595066,
+    "name": "\u2744\ufe0f Zarechensk RP [\u0417\u0418\u041c\u0410]",
+    "players": 1882
+   },
+   {
+    "universe": 5203828273,
+    "place": 15101393044,
+    "name": "Dress To Impress \u2b50",
+    "players": 32565
+   },
+   {
+    "universe": 88070565,
+    "place": 185655149,
+    "name": "[\u2744\ufe0f] Welcome to Bloxburg",
+    "players": 8069
+   },
+   {
+    "universe": 10771881861,
+    "place": 108901361810209,
+    "name": "[KANGAROO\ud83e\udd98] FERAL \ud83d\udc3a Animal Survival",
+    "players": 10137
+   },
+   {
+    "universe": 1831550657,
+    "place": 5233782396,
+    "name": "\ud83e\udd96 Creatures of Sonaria \u2728 Survive Kaiju Animals",
+    "players": 18699
+   },
+   {
+    "universe": 9855761734,
+    "place": 136020512003847,
+    "name": "[\ud83c\udfe0MANSIONS] San Diego Roleplay",
+    "players": 7539
+   },
+   {
+    "universe": 3240075297,
+    "place": 8481844229,
+    "name": "Berry Avenue \ud83c\udfe0 RP",
+    "players": 21686
+   },
+   {
+    "universe": 2992873140,
+    "place": 7711635737,
+    "name": "Emergency Hamburg",
+    "players": 5275
+   },
+   {
+    "universe": 321778215,
+    "place": 735030788,
+    "name": "Royale \ud83d\udd25\u2744\ufe0f High",
+    "players": 3232
+   },
+   {
+    "universe": 10222476236,
+    "place": 97577741629233,
+    "name": "\ud83c\udf80 Catalog Avatar Runway",
+    "players": 10630
+   },
+   {
+    "universe": 4839802560,
+    "place": 13967668166,
+    "name": "LifeTogether \ud83c\udfe0 RP",
+    "players": 17408
+   },
+   {
+    "universe": 9978329815,
+    "place": 74188431054457,
+    "name": "Mukbang Game [Testing]\ud83c\udf72\ud83c\udf56!",
+    "players": 17769
+   },
+   {
+    "universe": 903807016,
+    "place": 2534724415,
+    "name": "Emergency Response: Liberty County",
+    "players": 1250
+   },
+   {
+    "universe": 6749060816,
+    "place": 132352755769957,
+    "name": "[UPD] Asylum Life \ud83d\udd0a",
+    "players": 3256
+   },
+   {
+    "universe": 10767537135,
+    "place": 138636753681976,
+    "name": "Evermore High \ud83e\udda2",
+    "players": 3676
+   }
+  ]
+ },
+ {
+  "id": "trending-in-shopping",
+  "title": "Trending in Shopping",
+  "info": "Top Shopping experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 2711375305,
+    "place": 7041939546,
+    "name": "Catalog Avatar Creator",
+    "players": 37570
+   },
+   {
+    "universe": 7554119808,
+    "place": 75387700043737,
+    "name": "\ud83d\udecd\ufe0f My Avatar!",
+    "players": 11540
+   },
+   {
+    "universe": 747065879,
+    "place": 2134735070,
+    "name": "\ud83d\uded2 [WITH ME] ANIMATICA! Catalog Tester",
+    "players": 796
+   },
+   {
+    "universe": 2065706268,
+    "place": 5814304937,
+    "name": "Outfit Loader Testing Place",
+    "players": 198
+   },
+   {
+    "universe": 10512287705,
+    "place": 70906113455141,
+    "name": "FitCheck [BETA]",
+    "players": 629
+   },
+   {
+    "universe": 10066618669,
+    "place": 96707166754980,
+    "name": "Catalog Avatar Builder",
+    "players": 1026
+   },
+   {
+    "universe": 9076692567,
+    "place": 112114621008524,
+    "name": "[CATALOG\ud83d\udecd\ufe0f] UGC Creator \ud83c\udfa8",
+    "players": 209
+   },
+   {
+    "universe": 10769529021,
+    "place": 91691849979430,
+    "name": "\ud83d\udc08 Furry Avatar Creator [CATS]",
+    "players": 70
+   },
+   {
+    "universe": 10589881655,
+    "place": 124239460312806,
+    "name": "SELL YOUR OUTFIT",
+    "players": 409
+   },
+   {
+    "universe": 7000924848,
+    "place": 109751495795601,
+    "name": "Free Items",
+    "players": 390
+   },
+   {
+    "universe": 10188861194,
+    "place": 86145498709536,
+    "name": "\ud83d\udecd\ufe0f Catalog Avatar Outfits",
+    "players": 1902
+   },
+   {
+    "universe": 9098253051,
+    "place": 81505130631572,
+    "name": "FACEPAINTING! UGC CREATOR \ud83d\udd8c\ufe0f",
+    "players": 166
+   },
+   {
+    "universe": 9459951439,
+    "place": 73136526659195,
+    "name": "\ud83d\udecd\ufe0f Tiramisu Outfit Catalog",
+    "players": 178
+   },
+   {
+    "universe": 10774086451,
+    "place": 80837916134789,
+    "name": "\u2728 Byteonix Avatar Editor",
+    "players": 1341
+   },
+   {
+    "universe": 9753458401,
+    "place": 116502367082500,
+    "name": "StyleMe",
+    "players": 158
+   },
+   {
+    "universe": 10751153610,
+    "place": 81387538570957,
+    "name": "Larp Shopping\ud83c\udf84 \ud83d\udecd\ufe0f",
+    "players": 48
+   },
+   {
+    "universe": 10267638347,
+    "place": 94292962063277,
+    "name": "\ud83d\udecd\ufe0f Avatar Catalog",
+    "players": 1626
+   },
+   {
+    "universe": 9796643263,
+    "place": 77187847593796,
+    "name": "Avatar Maker",
+    "players": 464
+   },
+   {
+    "universe": 2652888345,
+    "place": 6934310111,
+    "name": "Avatar Simulator",
+    "players": 1458
+   },
+   {
+    "universe": 10660026001,
+    "place": 125191381984984,
+    "name": "\ud83d\udd7a Catalog Emote Tester",
+    "players": 147
+   },
+   {
+    "universe": 1651278324,
+    "place": 4857298151,
+    "name": "[\u26bd] Free Items Game!",
+    "players": 84
+   },
+   {
+    "universe": 10765174195,
+    "place": 115910853212591,
+    "name": "Catalog Avatar Engine",
+    "players": 657
+   },
+   {
+    "universe": 9848302960,
+    "place": 84573964061106,
+    "name": "[TGA] Free Items",
+    "players": 85
+   },
+   {
+    "universe": 10774730622,
+    "place": 132304756312405,
+    "name": "[500+ Outfits] Vanta Duo",
+    "players": 14
+   }
+  ]
+ },
+ {
+  "id": "trending-in-simulation",
+  "title": "Trending in Simulation",
+  "info": "Top Simulation experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 10776692342,
+    "place": 134649509355224,
+    "name": "Snipe For Animals",
+    "players": 173285
+   },
+   {
+    "universe": 5750914919,
+    "place": 16732694052,
+    "name": "Fisch \u2744\ufe0f [NORTHSTAR CRASH]",
+    "players": 79708
+   },
+   {
+    "universe": 7709344486,
+    "place": 109983668079237,
+    "name": "Steal a Brainrot",
+    "players": 55224
+   },
+   {
+    "universe": 10777337522,
+    "place": 81268852194868,
+    "name": "[\ud83c\udf0e] Crash Engine",
+    "players": 27711
+   },
+   {
+    "universe": 601130232,
+    "place": 1537690962,
+    "name": "Bee Swarm Simulator",
+    "players": 59018
+   },
+   {
+    "universe": 5361032378,
+    "place": 15532962292,
+    "name": "[PLUS DAYS]Sol's RNG x Ado",
+    "players": 53761
+   },
+   {
+    "universe": 10775691788,
+    "place": 128516664027669,
+    "name": "Throw An Egg Into Space",
+    "players": 58994
+   },
+   {
+    "universe": 10775685374,
+    "place": 120472670995857,
+    "name": "Realistic Plane Crashing [UPD 4]",
+    "players": 5631
+   },
+   {
+    "universe": 10777339959,
+    "place": 132267442422228,
+    "name": "\ud83c\udf33 Build Outdoor Houses!",
+    "players": 11721
+   },
+   {
+    "universe": 3317771874,
+    "place": 8737899170,
+    "name": "\ud83c\udf81 [FREE GIFT] Pet Simulator 99! \ud83c\udf89",
+    "players": 231998
+   },
+   {
+    "universe": 9469309118,
+    "place": 113450637321433,
+    "name": "Build a Bakery \ud83e\udd50",
+    "players": 27183
+   },
+   {
+    "universe": 10776408857,
+    "place": 120413462077800,
+    "name": "Steal with Spider Arms\ud83d\udd77\ufe0f",
+    "players": 31144
+   },
+   {
+    "universe": 10776505075,
+    "place": 125668991074299,
+    "name": "Build an AI",
+    "players": 14017
+   },
+   {
+    "universe": 10776249452,
+    "place": 87976997054785,
+    "name": "Lifeguard Sim\ud83c\udf0a",
+    "players": 14929
+   },
+   {
+    "universe": 1526814825,
+    "place": 4639625707,
+    "name": "[NEW MAP] War Tycoon",
+    "players": 6595
+   },
+   {
+    "universe": 10774994970,
+    "place": 80557686191437,
+    "name": "Backyard Power Tycoon",
+    "players": 5298
+   },
+   {
+    "universe": 10778887318,
+    "place": 86643068378208,
+    "name": "Realistic Bike Crashes",
+    "players": 12791
+   },
+   {
+    "universe": 10173311467,
+    "place": 137228775845999,
+    "name": "Ghost Driver",
+    "players": 5282
+   },
+   {
+    "universe": 1769712451,
+    "place": 5104202731,
+    "name": "[REVAMP!] Southwest Florida",
+    "players": 4772
+   },
+   {
+    "universe": 10772618682,
+    "place": 74239662143166,
+    "name": "[\u2744\ufe0fSEASON 1 ] BMX LIFE",
+    "players": 4517
+   },
+   {
+    "universe": 10775296835,
+    "place": 91619100760084,
+    "name": "[W5\ud83c\udf0d] +1 Heat a Knife",
+    "players": 7299
+   },
+   {
+    "universe": 10776162764,
+    "place": 91173480534811,
+    "name": "Realistic Ragdoll Traps",
+    "players": 34776
+   },
+   {
+    "universe": 10774087375,
+    "place": 87056435925124,
+    "name": "[UPD] Realistic Climbing Game: Testing",
+    "players": 8707
+   },
+   {
+    "universe": 10769630190,
+    "place": 93453899201090,
+    "name": "[UPD3] Create Swords!",
+    "players": 4356
+   }
+  ]
+ },
+ {
+  "id": "trending-in-strategy",
+  "title": "Trending in Strategy",
+  "info": "Top Strategy experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 4778845442,
+    "place": 13775256536,
+    "name": "[\ud83c\udf84XMAS] Toilet Tower Defense",
+    "players": 68384
+   },
+   {
+    "universe": 10773907070,
+    "place": 130878180532794,
+    "name": "RoChess!",
+    "players": 6806
+   },
+   {
+    "universe": 1176784616,
+    "place": 3260590327,
+    "name": "Tower Defense Simulator",
+    "players": 12036
+   },
+   {
+    "universe": 10773837893,
+    "place": 93365009198479,
+    "name": "Play Chess!",
+    "players": 2781
+   },
+   {
+    "universe": 5844593548,
+    "place": 17046374415,
+    "name": "Anime Reborn [\ud83d\udd25RELEASE]",
+    "players": 12047
+   },
+   {
+    "universe": 10772125781,
+    "place": 80248474551314,
+    "name": "Take Over The World! \u2694\ufe0f",
+    "players": 2484
+   },
+   {
+    "universe": 4938220315,
+    "place": 14279693118,
+    "name": "Skibi Defense: OVERHAUL",
+    "players": 3604
+   },
+   {
+    "universe": 10768553908,
+    "place": 80120745517483,
+    "name": "Countryball Conquest WW2 [PUPPETS]",
+    "players": 2197
+   },
+   {
+    "universe": 10775514530,
+    "place": 99228700827400,
+    "name": "Chess Battle",
+    "players": 1254
+   },
+   {
+    "universe": 9480281767,
+    "place": 133585162751824,
+    "name": "Monopoly",
+    "players": 939
+   },
+   {
+    "universe": 10771877027,
+    "place": 78656041389908,
+    "name": "[\ud83d\udcfaNEW] Toilet Masters Tower Defense",
+    "players": 3927
+   },
+   {
+    "universe": 7685678300,
+    "place": 124389216346675,
+    "name": "Control Europe",
+    "players": 1148
+   },
+   {
+    "universe": 10599505531,
+    "place": 85776559327018,
+    "name": "Game Of Life",
+    "players": 550
+   },
+   {
+    "universe": 1531130248,
+    "place": 4646477729,
+    "name": "Tower Heroes [UPD] \ud83c\udf84",
+    "players": 1017
+   },
+   {
+    "universe": 7660436108,
+    "place": 107573139811370,
+    "name": "[\ud83e\ude78UPD 11\ud83d\udc79] Anime Crusaders X",
+    "players": 81313
+   },
+   {
+    "universe": 3183403065,
+    "place": 8304191830,
+    "name": "[\ud83e\ude77UPD 21.5\u26e9\ufe0f] Anime Adventures",
+    "players": 71839
+   },
+   {
+    "universe": 10768172922,
+    "place": 137151641329864,
+    "name": "RoWorld [World PvP]",
+    "players": 6409
+   },
+   {
+    "universe": 10773277140,
+    "place": 89083628291452,
+    "name": "Chess Duels",
+    "players": 1979
+   },
+   {
+    "universe": 10762636904,
+    "place": 132929771812494,
+    "name": "[\ud83c\udfc6UPD+\ud83d\udcb0X2] Cameraman Tower Defense",
+    "players": 12855
+   },
+   {
+    "universe": 4983034985,
+    "place": 14422394494,
+    "name": "Conquer The World WW2 [\u2693Navy ]",
+    "players": 5433
+   },
+   {
+    "universe": 5580972377,
+    "place": 16154918775,
+    "name": "\ud83d\udca5 BUCKSHOT",
+    "players": 1335
+   },
+   {
+    "universe": 3541611379,
+    "place": 9503261072,
+    "name": "[PLUS DAYS] Tower Defense X: BETA",
+    "players": 2271
+   },
+   {
+    "universe": 10771317358,
+    "place": 101836755911726,
+    "name": "Zombies vs. Plants",
+    "players": 1394
+   },
+   {
+    "universe": 10773908876,
+    "place": 127218464212704,
+    "name": "Conquer the Galaxy",
+    "players": 533
+   }
+  ]
+ },
+ {
+  "id": "trending-in-survival",
+  "title": "Trending in Survival",
+  "info": "Top Survival experiences with the largest relative increase in daily active users over the past week.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 66654135,
+    "place": 142823291,
+    "name": "Murder Mystery 2",
+    "players": 92363
+   },
+   {
+    "universe": 10777305926,
+    "place": 78203199643918,
+    "name": "untitled monkey game",
+    "players": 27054
+   },
+   {
+    "universe": 10774254581,
+    "place": 104950695908342,
+    "name": "[\ud83d\ude87] Find The Anomaly",
+    "players": 14635
+   },
+   {
+    "universe": 10778750266,
+    "place": 71816964379167,
+    "name": "[CHAPTER 2] Jupiter Incident: 2011",
+    "players": 9296
+   },
+   {
+    "universe": 10773311103,
+    "place": 105124493334322,
+    "name": "[\ud83d\udcdd] Cheat During The Test",
+    "players": 9356
+   },
+   {
+    "universe": 10774725421,
+    "place": 98272441761103,
+    "name": "\ud83c\udf0e In This World",
+    "players": 13859
+   },
+   {
+    "universe": 10773898062,
+    "place": 123104944483519,
+    "name": "DON'T TRUST YOUR FRIENDS [SKINWALKER]",
+    "players": 6214
+   },
+   {
+    "universe": 10770473856,
+    "place": 94118575561931,
+    "name": "BIG BAD WOLF [HORROR]",
+    "players": 2402
+   },
+   {
+    "universe": 65241,
+    "place": 189707,
+    "name": "Natural Disaster Survival",
+    "players": 5455
+   },
+   {
+    "universe": 10777358288,
+    "place": 77631663237227,
+    "name": "[\ud83d\udd25] Bite By Daylight",
+    "players": 3363
+   },
+   {
+    "universe": 10778709503,
+    "place": 117715242418080,
+    "name": "The Hob\ud83c\udf84",
+    "players": 1667
+   },
+   {
+    "universe": 7209131331,
+    "place": 72238253016204,
+    "name": "[\ud83d\udc51 NEW MODES] Arena of Survival",
+    "players": 924
+   },
+   {
+    "universe": 10773741560,
+    "place": 72106829458460,
+    "name": "The Survival Games  [WINTER MAP\u2744\ufe0f]",
+    "players": 1352
+   },
+   {
+    "universe": 10764208570,
+    "place": 100860415498291,
+    "name": "[UPDATE] MM2 of The Monsters",
+    "players": 11158
+   },
+   {
+    "universe": 2294168059,
+    "place": 6243699076,
+    "name": "[\u2603\ufe0f] The Mimic",
+    "players": 2280
+   },
+   {
+    "universe": 10775092853,
+    "place": 125688046049749,
+    "name": "PRIMAL: Evolved (BETA 1.01)",
+    "players": 3020
+   },
+   {
+    "universe": 10768585514,
+    "place": 133429828096108,
+    "name": "Pixel Zombie Arena\ud83e\udddf",
+    "players": 4800
+   },
+   {
+    "universe": 1516533665,
+    "place": 4623386862,
+    "name": "Piggy [REWORK UPDATE]",
+    "players": 2197
+   },
+   {
+    "universe": 10773557013,
+    "place": 105477723680912,
+    "name": "Proof: Cryptid Cam",
+    "players": 1571
+   },
+   {
+    "universe": 10770195930,
+    "place": 81874565347370,
+    "name": "[\u2744\ufe0f] Midnight Shopping",
+    "players": 4328
+   },
+   {
+    "universe": 7326934954,
+    "place": 79546208627805,
+    "name": "99 Nights in the Forest \ud83d\udd26",
+    "players": 143544
+   },
+   {
+    "universe": 3647333358,
+    "place": 9872472334,
+    "name": "Evade",
+    "players": 42587
+   },
+   {
+    "universe": 6331902150,
+    "place": 18687417158,
+    "name": "Forsaken",
+    "players": 28522
+   },
+   {
+    "universe": 5569032992,
+    "place": 16116270224,
+    "name": "\ud83c\udf3b Dandy's World [1.0]",
+    "players": 42578
+   }
+  ]
+ },
+ {
+  "id": "learning-and-explore",
+  "title": "Learn & Explore",
+  "info": "Experiences with learning elements that inspire your creativity and critical thinking.",
+  "treatment": "Carousel",
+  "games": [
+   {
+    "universe": 455701239,
+    "place": 1101660398,
+    "name": "Atlantic Hurricane Simulator \ud83c\udf00",
+    "players": 1
+   },
+   {
+    "universe": 210851291,
+    "place": 537413528,
+    "name": "Build A Boat For Treasure",
+    "players": 8248
+   },
+   {
+    "universe": 3951147015,
+    "place": 10959918411,
+    "name": "Studio Lite",
+    "players": 806
+   },
+   {
+    "universe": 5354625397,
+    "place": 15516236993,
+    "name": "Mini Cities 2",
+    "players": 91
+   },
+   {
+    "universe": 3801657309,
+    "place": 10425361163,
+    "name": "CurioCity",
+    "players": 7
+   },
+   {
+    "universe": 3627275994,
+    "place": 9802068147,
+    "name": "Museum Tycoon\ud83c\udfdb\ufe0f",
+    "players": 33
+   },
+   {
+    "universe": 1217298587,
+    "place": 3408507762,
+    "name": "Click the Flag \ud83c\udf0d",
+    "players": 22
+   },
+   {
+    "universe": 4408288935,
+    "place": 12550651382,
+    "name": "Ecos: La Brea",
+    "players": 444
+   },
+   {
+    "universe": 6711224984,
+    "place": 126934081192584,
+    "name": "[UPDATE!] Robot World - featuring Salvage Safari!",
+    "players": 0
+   },
+   {
+    "universe": 2308115211,
+    "place": 6266940721,
+    "name": "StockRise: Stock Simulator",
+    "players": 0
+   },
+   {
+    "universe": 5988568657,
+    "place": 17496780975,
+    "name": "Care Bears: Caring Quest",
+    "players": 19
+   },
+   {
+    "universe": 6938969105,
+    "place": 123243055683524,
+    "name": "Where Am I? \ud83d\uddfa\ufe0f [Alpha]",
+    "players": 10
+   },
+   {
+    "universe": 7091388561,
+    "place": 127707120843339,
+    "name": "Math Murder",
+    "players": 274
+   },
+   {
+    "universe": 4034530348,
+    "place": 11328835705,
+    "name": "Word Search!",
+    "players": 15
+   },
+   {
+    "universe": 2463274810,
+    "place": 6557769953,
+    "name": "Scripting School",
+    "players": 3
+   },
+   {
+    "universe": 953622098,
+    "place": 2653064683,
+    "name": "Word Bomb",
+    "players": 51
+   },
+   {
+    "universe": 5042430067,
+    "place": 14618179455,
+    "name": "Build a Rocket VS Mark Rober",
+    "players": 14
+   },
+   {
+    "universe": 114070244,
+    "place": 294790062,
+    "name": "Roblox Titanic",
+    "players": 159
+   },
+   {
+    "universe": 4380922749,
+    "place": 12458468699,
+    "name": "The Trolley Game",
+    "players": 2
+   },
+   {
+    "universe": 5091615162,
+    "place": 14773138733,
+    "name": "Backpack Adventure: Find the Animals \ud83d\udc3b",
+    "players": 1
+   },
+   {
+    "universe": 537069295,
+    "place": 1334669864,
+    "name": "Lua Learning",
+    "players": 1
+   },
+   {
+    "universe": 9762578530,
+    "place": 73503837134305,
+    "name": "Color Catch",
+    "players": 22
+   },
+   {
+    "universe": 3929033413,
+    "place": 10888259502,
+    "name": "Piano Rooms",
+    "players": 6
+   },
+   {
+    "universe": 6015491985,
+    "place": 17571821642,
+    "name": "Math Tower Race",
+    "players": 2906
+   }
+  ]
+ }
+]

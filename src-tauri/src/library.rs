@@ -12,10 +12,11 @@
 
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
 
+use crate::discovery::{Budget, Cache, Class};
 use crate::error::{FailureCode, LaunchError};
 
 const SCHEMA: u32 = 1;
@@ -43,6 +44,10 @@ pub struct Played {
     /// unreachable, which is exactly when somebody opens a library.
     #[serde(default)]
     pub name: Option<String>,
+    /// Filled in on read, never stored: an icon is a link that expires, and a stale link
+    /// in a log is worse than no icon at all.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub icon: Option<String>,
     /// "normal", "private", "server": the mode this launch actually used.
     #[serde(default)]
     pub mode: String,
@@ -63,6 +68,105 @@ impl Default for Log {
             schema: SCHEMA,
             entries: Vec::new(),
         }
+    }
+}
+
+/// Where a place becomes a name, without a session.
+///
+/// A launch started from a tile knows the game's name; one started from a link, an invite
+/// or a prefilled destination does not, and those entries read `Place 189707` forever. Two
+/// anonymous calls fix that: a place maps to its universe, and a universe carries a name.
+/// Both answers are kept for a day, so the second Home of the day costs nothing.
+const PLACE_TO_UNIVERSE: &str = "https://apis.roblox.com/universes/v1/places";
+const GAMES: &str = "https://games.roblox.com/v1/games";
+
+/// How many unresolved entries one read will chase. Home draws four of them, and a page
+/// that waits on eight requests to say what it played last is worse than a bare id.
+const CHASE: usize = 4;
+
+/// A name worth showing. Roblox answers a dead universe with `[TITLE UNAVAILABLE]`, which
+/// is not a name and must not be cached as one.
+fn worth_showing(name: &str) -> bool {
+    let name = name.trim();
+    !name.is_empty() && !name.starts_with('[')
+}
+
+fn named(entry: &Played) -> bool {
+    entry.name.as_deref().map(worth_showing).unwrap_or(false)
+}
+
+fn json(cache: &Cache, budget: &Budget, url: &str) -> Option<serde_json::Value> {
+    let key = format!("name:{url}");
+    let body = match cache.get(&key) {
+        Some(body) => body,
+        None => {
+            budget.spend(Class::Games).ok()?;
+            let answer = crate::http::get(url).ok()?;
+            if !answer.ok() {
+                return None;
+            }
+            cache.put(&key, &answer.body, Duration::from_secs(24 * 60 * 60));
+            answer.body
+        }
+    };
+    serde_json::from_str(&body).ok()
+}
+
+fn resolve(cache: &Cache, budget: &Budget, place: u64) -> Option<(u64, String)> {
+    let universe = json(
+        cache,
+        budget,
+        &format!("{PLACE_TO_UNIVERSE}/{place}/universe"),
+    )?;
+    let universe = universe.get("universeId")?.as_u64()?;
+
+    let games = json(cache, budget, &format!("{GAMES}?universeIds={universe}"))?;
+    let name = games.get("data")?.get(0)?.get("name")?.as_str()?;
+    if !worth_showing(name) {
+        return None;
+    }
+    Some((universe, name.trim().to_string()))
+}
+
+/// The log as the window should read it: every entry with the name it is owed.
+///
+/// Nothing is written back. A read that rewrites the file is a read that can lose it, and
+/// the two answers behind a name are cached anyway, so the cost is paid once either way.
+pub fn enrich(cache: &Cache, budget: &Budget, log: Log) -> Log {
+    let mut entries = log.entries;
+    let mut chased = 0usize;
+
+    for entry in entries.iter_mut() {
+        if named(entry) {
+            continue;
+        }
+        if chased >= CHASE {
+            break;
+        }
+        chased += 1;
+        if let Some((universe, name)) = resolve(cache, budget, entry.place) {
+            entry.universe = entry.universe.or(Some(universe));
+            entry.name = Some(name);
+        }
+    }
+
+    // One icon call for every universe that has a name now. Icons are what make a resume
+    // row scannable, and the service takes a hundred ids at a time, so this costs one
+    // request for the whole list rather than one per row.
+    let ids: Vec<u64> = entries.iter().filter_map(|entry| entry.universe).collect();
+    if !ids.is_empty() {
+        if let Ok(map) = crate::discovery::icons(budget, cache, &ids) {
+            for entry in entries.iter_mut() {
+                if let Some(url) = entry.universe.and_then(|universe| map.get(&universe)) {
+                    entry.icon = Some(url.clone());
+                }
+            }
+        }
+    }
+
+    Log {
+        schema: log.schema,
+        entries,
     }
 }
 
@@ -148,6 +252,7 @@ mod tests {
             place,
             universe: Some(place + 1),
             name: Some(name.to_string()),
+            icon: None,
             mode: "normal".to_string(),
             account: Some(7),
         }
@@ -179,6 +284,27 @@ mod tests {
         assert_eq!(log.entries.len(), CAP);
         assert_eq!(log.entries[0].place, CAP as u64 + 4);
         let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_placeholder_is_not_a_name_but_a_real_one_is() {
+        // Roblox answers a dead universe with a bracketed placeholder. Storing it would
+        // put "[TITLE UNAVAILABLE]" on the page and keep it there for a day.
+        assert!(!worth_showing("[TITLE UNAVAILABLE]"));
+        assert!(!worth_showing("   "));
+        assert!(worth_showing("Natural Disaster Survival"));
+
+        let unnamed = Played {
+            name: None,
+            ..entry(1, "x")
+        };
+        let placeholder = Played {
+            name: Some("[DESCRIPTION UNAVAILABLE]".into()),
+            ..entry(2, "y")
+        };
+        assert!(!named(&unnamed));
+        assert!(!named(&placeholder));
+        assert!(named(&entry(3, "Blox Fruits")));
     }
 
     #[test]

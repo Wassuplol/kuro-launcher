@@ -57,6 +57,19 @@ export const PAGE_SHORTCUT: Partial<Record<Page, string>> = {
   versions: "8",
 };
 
+/**
+ * The sidebar, in the order a person meets it.
+ *
+ * Three groups rather than one list of ten: what you browse, what you start, and the
+ * machine's own plumbing. A flat list of ten pages is what the old rail was, and it made
+ * Accounts look like a peer of Home.
+ */
+export const NAV: { label: string; pages: readonly Page[] }[] = [
+  { label: "Discover", pages: ["home", "search", "library"] },
+  { label: "Play", pages: ["stage", "launch", "friends"] },
+  { label: "System", pages: ["sessions", "accounts", "flags", "versions"] },
+];
+
 export function pageFromHash(hash: string): Page {
   const name = hash.replace(/^#\/?/, "").split("?")[0] ?? "";
   const known: readonly string[] = [...PAGES, ...DETAIL_PAGES];

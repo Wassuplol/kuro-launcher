@@ -52,7 +52,7 @@ export function FriendsScreen() {
   return (
     <PageFrame
       title="Friends"
-      subtitle="Who is on, what they are in, and the same server they are in. The list needs an account; presence does not."
+      subtitle="Who is on, and the server they are in"
       aside={
         roster ? (
           <button

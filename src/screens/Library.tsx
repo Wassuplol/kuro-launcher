@@ -79,7 +79,7 @@ export function LibraryScreen() {
     <PageFrame
       wide
       title="Library"
-      subtitle="The games you starred on Roblox, and the ones you launched from here. A tile prepares a launch; nothing starts until you say so."
+      subtitle="Your stars, and what this machine launched"
       aside={
         chosen ? (
           <button

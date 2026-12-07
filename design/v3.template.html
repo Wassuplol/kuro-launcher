@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KURO v3 — the shell and Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#0B0D12; --panel:#12141A; --raised:#1A1D25; --chrome:#0D1017;
+  --body:#E8EAF0; --muted:#A8B0C4; --dim:#7E879B;
+  --gold:#E7C169; --gold-hover:#F0CD7C; --deep:#B8873C; --success:#8FD9B6;
+  --line:rgb(255 255 255/.08); --line-soft:rgb(255 255 255/.05);
+  --micro:120ms; --enter:180ms; --lift:200ms; --settle:260ms;
+  --ease:cubic-bezier(.2,.8,.2,1); --out:cubic-bezier(.2,.7,.3,1);
+  --side:220px; --top:52px; --bar:44px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--page);color:var(--body);
+  font-family:"Inter Variable",Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"cv05" 1,"cv11" 1;
+  overflow:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:default}
+img{display:block}
+.num{font-variant-numeric:tabular-nums}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.app{display:grid;grid-template-rows:var(--top) minmax(0,1fr);height:100vh}
+.app.collapsed{--side:64px}
+
+/* ---------- top bar ---------- */
+.top{display:grid;grid-template-columns:var(--side) minmax(0,1fr) auto;align-items:center;
+     background:var(--chrome);border-bottom:1px solid var(--line-soft);height:var(--top)}
+.brand{display:flex;align-items:center;gap:8px;height:100%;padding:0 12px;border-right:1px solid var(--line-soft)}
+.iconbtn{display:grid;place-items:center;width:26px;height:26px;border-radius:5px;color:var(--dim);
+         transition:background var(--micro) var(--ease),color var(--micro) var(--ease)}
+.iconbtn:hover{background:rgb(255 255 255/.05);color:var(--body)}
+.wordmark{display:flex;align-items:baseline;gap:6px;font-size:12.5px;font-weight:600;letter-spacing:.26em;color:var(--body)}
+.wordmark i{width:5px;height:5px;border-radius:1px;background:rgb(231 193 105/.7);transform:translateY(-1px)}
+.app.collapsed .wordmark{display:none}
+.app.collapsed .brand{padding:0;justify-content:center;gap:0}
+.app.collapsed .brand .iconbtn{display:none}
+.app.collapsed .brand::after{content:"";width:14px;height:14px;border-radius:4px;background:var(--gold);opacity:.85}
+
+.find{display:flex;align-items:center;gap:9px;height:30px;margin:0 16px 0 20px;max-width:430px;
+      padding:0 10px;border:1px solid var(--line);border-radius:7px;background:rgb(255 255 255/.03);
+      color:var(--dim);font-size:12.5px;transition:border-color var(--micro) var(--ease),background var(--micro) var(--ease)}
+.find:hover{border-color:rgb(255 255 255/.14);background:rgb(255 255 255/.045)}
+.find kbd{margin-left:auto;font:inherit;font-size:10px;letter-spacing:.04em;color:var(--dim);
+          border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.winc{display:flex;height:100%;align-items:stretch}
+.winc button{width:46px;display:grid;place-items:center;color:var(--muted);transition:background var(--micro) var(--ease),color var(--micro) var(--ease)}
+.winc button:hover{background:rgb(255 255 255/.06);color:var(--body)}
+.winc button.close:hover{background:#C42B1C;color:#fff}
+.winc svg{width:11px;height:11px;stroke-width:1.3}
+
+/* ---------- body ---------- */
+.body{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:0}
+.side{display:flex;flex-direction:column;min-height:0;overflow-y:auto;overflow-x:hidden;
+      background:var(--chrome);border-right:1px solid var(--line-soft);padding:6px 12px 10px}
+.side::-webkit-scrollbar{width:0}
+.glabel{margin:18px 0 6px;padding:0 9px;font-size:9.5px;font-weight:600;letter-spacing:.16em;
+        text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.group:first-child .glabel{margin-top:8px}
+.ni{position:relative;display:flex;align-items:center;gap:10px;height:30px;padding:0 9px;border-radius:6px;
+    color:var(--muted);font-size:12.5px;white-space:nowrap;
+    transition:background var(--micro) var(--ease),color var(--micro) var(--ease)}
+.ni svg{width:15px;height:15px;color:var(--dim);transition:color var(--micro) var(--ease)}
+.ni:hover{background:rgb(255 255 255/.04);color:var(--body)}
+.ni:hover svg{color:var(--muted)}
+.ni.on{background:rgb(255 255 255/.06);color:var(--body)}
+.ni.on svg{color:var(--gold)}
+.ni.on::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:2px;border-radius:2px;background:var(--gold)}
+.app.collapsed .ni{justify-content:center;padding:0}
+.app.collapsed .ni span{display:none}
+.app.collapsed .glabel{height:1px;margin:12px 6px 10px;padding:0;background:var(--line);color:transparent;overflow:hidden;letter-spacing:0}
+.sfoot{margin-top:auto;padding-top:8px}
+.acct{display:flex;align-items:center;gap:9px;width:100%;padding:6px 8px;border-radius:7px;margin-bottom:4px;
+      transition:background var(--micro) var(--ease)}
+.acct:hover{background:rgb(255 255 255/.045)}
+.av{width:26px;height:26px;border-radius:6px;overflow:hidden;background:var(--raised);box-shadow:inset 0 0 0 1px var(--line);flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+.acct .who{min-width:0;text-align:left}
+.acct .who b{display:block;font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct .who i{display:block;font-size:10.5px;font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums}
+.app.collapsed .acct{justify-content:center;padding:6px 0}
+.app.collapsed .acct .who{display:none}
+
+/* ---------- main ---------- */
+.main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.main::before{content:"";position:absolute;inset:-120px -10% auto;height:460px;pointer-events:none;
+  background:radial-gradient(760px 380px at 42% 0%,rgb(231 193 105/.055),transparent 68%)}
+.bar{position:relative;z-index:2;display:flex;align-items:center;gap:12px;height:var(--bar);flex:none;padding:0 24px}
+.bar h1{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.bar .sub{min-width:0;font-size:11.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .acts{margin-left:auto;display:flex;gap:6px;align-items:center;flex:none}
+.bar::after{content:"";position:absolute;left:24px;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,rgb(255 255 255/.09),rgb(255 255 255/.045) 55%,transparent)}
+
+.scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 24px 72px;scrollbar-gutter:stable}
+.scroll::-webkit-scrollbar{width:10px}
+.scroll::-webkit-scrollbar-thumb{background:#262b35;background-clip:content-box;border:3px solid transparent;border-radius:999px}
+.scroll::-webkit-scrollbar-thumb:hover{background:#343a47;background-clip:content-box}
+.col{width:100%}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:6px;
+     font-size:12px;font-weight:500;border:1px solid transparent;
+     transition:background var(--micro) var(--ease),color var(--micro) var(--ease),border-color var(--micro) var(--ease)}
+.btn svg{width:13px;height:13px}
+.btn.gold{background:var(--gold);color:#0B0D12;font-weight:600}
+.btn.gold:hover{background:var(--gold-hover)}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.btn.ghost:hover{border-color:rgb(255 255 255/.2);color:var(--body)}
+.btn.quiet{color:var(--dim);padding:0 8px}
+.btn.quiet:hover{background:rgb(255 255 255/.05);color:var(--body)}
+
+/* ---------- spotlight ---------- */
+.spot{position:relative;height:214px;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+      background:var(--panel);isolation:isolate;margin-top:4px}
+.spot .bg{position:absolute;inset:0;z-index:-1}
+.spot .bg img{width:100%;height:100%;object-fit:cover;filter:blur(34px) saturate(1.45) brightness(.52);transform:scale(1.3)}
+.spot .bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(96deg,var(--page) 18%,rgb(11 13 18/.74) 52%,rgb(11 13 18/.22) 100%),
+             linear-gradient(0deg,rgb(11 13 18/.55),transparent 46%)}
+.spot .in{position:relative;height:100%;display:flex;align-items:center;gap:22px;padding:0 26px}
+.spot .art{width:150px;height:150px;border-radius:12px;overflow:hidden;flex:none;
+  box-shadow:0 20px 48px -20px rgb(0 0 0/.95),inset 0 0 0 1px rgb(255 255 255/.1)}
+.spot .art img{width:100%;height:100%;object-fit:cover}
+.spot .txt{min-width:0}
+.spot h2{margin:0;font-size:31px;line-height:1.06;font-weight:600;letter-spacing:-.024em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:34ch}
+.spot .meta{display:flex;align-items:center;gap:9px;margin-top:9px;font-size:12px;color:var(--muted);min-width:0}
+.spot .meta .dot{width:3px;height:3px;border-radius:50%;background:rgb(255 255 255/.22);flex:none}
+.spot .meta .live{display:inline-flex;align-items:center;gap:5px;color:var(--body);font-variant-numeric:tabular-nums}
+.spot .meta .live b{width:5px;height:5px;border-radius:50%;background:var(--success);
+  box-shadow:0 0 8px rgb(143 217 182/.6);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.spot .acts{display:flex;gap:7px;margin-top:16px}
+.spot .rank{position:absolute;top:16px;right:20px;font-size:9.5px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--dim)}
+
+/* ---------- keep playing ---------- */
+.surface{border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel) 72%,transparent);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.04)}
+.keep{margin-top:16px;padding:12px 14px 10px}
+.khead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.khead h2{margin:0;font-size:12px;font-weight:600;color:var(--body);letter-spacing:.01em}
+.khead .go{margin-left:auto;font-size:11px;color:var(--dim)}
+.khead .go:hover{color:var(--body)}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.krow{display:flex;align-items:center;gap:9px;height:38px;padding:0 6px;border-radius:6px;width:100%;
+  transition:background var(--micro) var(--ease)}
+.krow:hover{background:rgb(255 255 255/.045)}
+.krow .ka{width:24px;height:24px;border-radius:5px;overflow:hidden;flex:none;box-shadow:inset 0 0 0 1px var(--line)}
+.krow .kn{font-size:12px;color:var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.krow .km{margin-left:auto;font-size:10.5px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ---------- groups and shelves ---------- */
+.grp{margin-top:34px}
+.grp:first-of-type{margin-top:30px}
+.grp .ghead{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.grp .ghead h2{margin:0;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.grp .ghead p{margin:0;font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shelf{margin-top:22px;scroll-margin-top:6px}
+.shead{display:flex;align-items:baseline;gap:10px}
+.shead h3{margin:0;font-size:13px;font-weight:600;color:var(--body);white-space:nowrap}
+.shead .info{min-width:0;font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shead .all{margin-left:auto;font-size:11px;color:var(--dim);padding:0 2px;white-space:nowrap;
+  opacity:0;transition:opacity var(--micro) var(--ease),color var(--micro) var(--ease)}
+.shelf:hover .all,.shead .all:focus-visible{opacity:1}
+.shead .all:hover{color:var(--body)}
+.track{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;margin-top:9px;padding-bottom:2px;
+  scroll-snap-type:x proximity;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.tile{width:158px;flex:none;scroll-snap-align:start;text-align:left}
+.tile .art{position:relative;display:block;width:158px;height:158px;border-radius:8px;overflow:hidden;
+  background:var(--raised);box-shadow:inset 0 0 0 1px var(--line);
+  transition:transform var(--lift) var(--ease),box-shadow var(--lift) var(--ease)}
+.tile .art img{width:100%;height:100%;object-fit:cover}
+.tile:hover .art{transform:translateY(-2px);box-shadow:0 14px 26px -16px rgb(0 0 0/.9),inset 0 0 0 1px rgb(231 193 105/.4)}
+.tile .go{position:absolute;top:7px;right:7px;display:grid;place-items:center;width:24px;height:24px;
+  border-radius:5px;background:rgb(11 13 18/.82);color:var(--body);opacity:0;
+  box-shadow:inset 0 0 0 1px rgb(255 255 255/.14);transition:opacity var(--micro) var(--ease)}
+.tile:hover .go{opacity:1}
+.tile .go svg{width:12px;height:12px}
+.tile .nm{display:block;margin-top:7px;font-size:12px;line-height:1.35;color:var(--body);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .pl{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--dim);
+  font-variant-numeric:tabular-nums;margin-top:1px}
+.tile .pl i{width:3px;height:3px;border-radius:50%;background:rgb(143 217 182/.75)}
+.tile .pl.none i{background:rgb(255 255 255/.2)}
+
+
+/* A chart position drawn on the art: only where the position means something. */
+.tile.ranked .art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(200deg,transparent 42%,rgb(8 10 14/.72))}
+.tile.ranked .rk{position:absolute;left:8px;bottom:5px;z-index:2;font-size:33px;line-height:1;
+  font-weight:700;letter-spacing:-.05em;color:rgb(255 255 255/.9);text-shadow:0 2px 12px rgb(0 0 0/.95)}
+.tile.ranked .go{z-index:3}
+
+/* ---------- rail ---------- */
+.grid{display:grid;grid-template-columns:minmax(0,1fr)}
+.rail{display:none}
+@media(min-width:1400px){
+  .grid{grid-template-columns:minmax(0,1fr) 236px;gap:28px;align-items:start}
+  .rail{display:block;position:sticky;top:0;padding-top:2px}
+}
+.rail .ghead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.rail .ghead h2{margin:0;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.rail .ghead span{font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.grow{position:relative;display:flex;align-items:center;height:25px;padding:0 8px;border-radius:5px;width:100%;
+  color:var(--muted);font-size:11.5px;transition:background var(--micro) var(--ease),color var(--micro) var(--ease)}
+.grow span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grow .c{margin-left:auto;font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;padding-left:8px}
+.grow:hover{background:rgb(255 255 255/.04);color:var(--body)}
+.grow.on{color:var(--body)}
+.grow.on::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--gold)}
+.grow.on .c{color:var(--muted)}
+.rnote{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line-soft);font-size:10.5px;line-height:1.6;color:var(--dim)}
+
+/* ---------- game page ---------- */
+.ghero{display:flex;gap:24px;align-items:flex-start;padding-top:6px}
+.ghero .art{width:196px;height:196px;border-radius:12px;overflow:hidden;flex:none;
+  box-shadow:0 24px 54px -24px rgb(0 0 0/.95),inset 0 0 0 1px rgb(255 255 255/.1)}
+.ghero .art img{width:100%;height:100%;object-fit:cover}
+.ghero h2{margin:0;font-size:32px;line-height:1.08;font-weight:600;letter-spacing:-.024em}
+.ghero .by{margin-top:6px;font-size:12.5px;color:var(--muted)}
+.ghero .acts{display:flex;gap:7px;margin-top:18px}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:22px;border-top:1px solid var(--line-soft);padding-top:14px}
+.stat{padding:0 26px;border-left:1px solid var(--line-soft)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat dt{font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0}
+.stat dd{margin:3px 0 0;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.stat dd small{font-size:11px;color:var(--dim);font-weight:400}
+.tabs{display:flex;gap:24px;margin-top:26px;border-bottom:1px solid var(--line-soft)}
+.tab{padding-bottom:9px;font-size:12.5px;color:var(--muted);border-bottom:1.5px solid transparent;margin-bottom:-1px;
+  transition:color var(--micro) var(--ease),border-color var(--micro) var(--ease)}
+.tab:hover{color:var(--body)}
+.tab.on{color:var(--body);border-color:var(--gold)}
+.prose{margin-top:16px;max-width:74ch;font-size:12.5px;line-height:1.62;color:rgb(232 234 240/.9);white-space:pre-line}
+.prose-meta{display:flex;gap:16px;margin-top:14px;font-size:11px;color:var(--dim)}
+
+/* ---------- prototype switcher ---------- */
+.switch{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:2px;
+  padding:3px;border-radius:8px;background:rgb(8 10 14/.9);border:1px solid var(--line);
+  box-shadow:0 12px 30px -12px #000;backdrop-filter:blur(8px)}
+.switch b{font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:0 8px}
+.switch button{height:22px;padding:0 9px;border-radius:5px;font-size:11px;color:var(--muted)}
+.switch button:hover{color:var(--body)}
+.switch button.on{background:rgb(255 255 255/.08);color:var(--body)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="brand">
+      <button class="iconbtn" id="collapse" title="Collapse the sidebar (Ctrl B)"><svg data-i="panel-left"></svg></button>
+      <span class="wordmark">KURO<i></i></span>
+    </div>
+    <div style="display:flex;min-width:0">
+      <button class="find">
+        <svg data-i="search" style="width:14px;height:14px"></svg>
+        <span>Search games, people, places</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+    <div class="winc">
+      <button title="Minimise"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+      <button title="Maximise"><svg viewBox="0 0 12 12"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1"/></svg></button>
+      <button class="close" title="Close"><svg viewBox="0 0 12 12"><path d="M2.4 2.4l7.2 7.2M9.6 2.4l-7.2 7.2"/></svg></button>
+    </div>
+  </header>
+
+  <div class="body">
+    <nav class="side" aria-label="Main">
+      <div class="group">
+        <p class="glabel">Discover</p>
+        <button class="ni on"><svg data-i="home"></svg><span>Home</span></button>
+        <button class="ni"><svg data-i="search"></svg><span>Search</span></button>
+        <button class="ni"><svg data-i="bookmark"></svg><span>Library</span></button>
+      </div>
+      <div class="group">
+        <p class="glabel">Play</p>
+        <button class="ni"><svg data-i="users-round"></svg><span>Stage</span></button>
+        <button class="ni"><svg data-i="play"></svg><span>Launch</span></button>
+        <button class="ni"><svg data-i="users"></svg><span>Friends</span></button>
+      </div>
+      <div class="group">
+        <p class="glabel">System</p>
+        <button class="ni"><svg data-i="history"></svg><span>Sessions</span></button>
+        <button class="ni"><svg data-i="circle-user-round"></svg><span>Accounts</span></button>
+        <button class="ni"><svg data-i="sliders-horizontal"></svg><span>Flags</span></button>
+        <button class="ni"><svg data-i="package-check"></svg><span>Versions</span></button>
+      </div>
+
+      <div class="sfoot">
+        <button class="acct">
+          <span class="av"><img src="__AVATAR__" alt=""></span>
+          <span class="who"><b>Memo</b><i>R$ 1,284</i></span>
+        </button>
+        <button class="ni"><svg data-i="message-square"></svg><span>Assistant</span></button>
+        <button class="ni"><svg data-i="settings"></svg><span>Settings</span></button>
+      </div>
+    </nav>
+
+    <main class="main">
+
+      <!-- ============ HOME ============ -->
+      <div id="view-home">
+        <div class="bar">
+          <h1>Home</h1>
+          <p class="sub">Roblox's own catalogue, read without a session</p>
+          <div class="acts"><button class="btn ghost"><svg data-i="refresh-cw"></svg>Refresh</button></div>
+        </div>
+        <div class="scroll">
+          <div class="col">
+            <div class="grid">
+              <div class="flow" id="home-flow"></div>
+              <aside class="rail" data-pin="genres" id="home-rail"></aside>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ GAME ============ -->
+      <div id="view-game" hidden>
+        <div class="bar">
+          <h1>Game</h1>
+          <div class="acts">
+            <button class="btn quiet"><svg data-i="arrow-left"></svg>Back to Home</button>
+          </div>
+        </div>
+        <div class="scroll">
+          <div class="col" id="game-body"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="switch">
+  <b>v3</b>
+  <button data-view="home" class="on">Home 1440</button>
+  <button data-view="game">Game</button>
+  <button data-view="narrow">Home 1180</button>
+</div>
+
+<script>
+const ICONS = __ICONS__;
+const SHELVES = __SHELVES__;
+const ICON = __ICONMAP__;
+
+for (const node of document.querySelectorAll("svg[data-i]")) {
+  const inner = ICONS[node.dataset.i];
+  node.setAttribute("viewBox", "0 0 24 24");
+  if (inner) node.innerHTML = inner;
+}
+
+const fmt = (n) => n >= 1000000 ? (n/1000000).toFixed(n >= 10000000 ? 0 : 1) + "M"
+              : n >= 1000 ? (n/1000).toFixed(n >= 10000 ? 0 : 1) + "k" : String(n);
+
+const icon = (universe) => ICON[String(universe)] || "";
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+
+/* ---------- one tile ---------- */
+function tile(game, rank) {
+  const t = el("button", "tile" + (rank ? " ranked" : ""));
+  t.title = "Open " + game.name;
+  t.innerHTML = `
+    <span class="art"><img loading="lazy" src="${icon(game.universe)}" alt="">
+      ${rank ? `<span class="rk">${rank}</span>` : ""}
+      <span class="go"><svg viewBox="0 0 24 24">${ICONS.play}</svg></span></span>
+    <span class="nm">${game.name}</span>
+    <span class="pl ${game.players ? "" : "none"}"><i></i>${game.players ? fmt(game.players) + " playing" : "nobody playing"}</span>`;
+  return t;
+}
+
+const title = (s) => s.title.replace(/^Trending in /, "");
+
+function shelf(s, games, ranked) {
+  const box = el("section", "shelf");
+  box.id = "shelf-" + s.id;
+  box.dataset.shelf = s.id;
+  box.innerHTML = `<div class="shead">
+      <h3>${title(s)}</h3>
+      ${s.info ? `<span class="info">${s.info}</span>` : ""}
+      <button class="all">Show all</button>
+    </div>`;
+  const track = el("div", "track");
+  games.forEach((g, i) => track.append(tile(g, ranked ? i + 1 : 0)));
+  box.append(track);
+  return box;
+}
+
+/* ---------- the page ---------- */
+const charts = SHELVES.filter((s) => !s.id.startsWith("trending-in-") && s.id !== "learning-and-explore");
+const genres = SHELVES.filter((s) => s.id.startsWith("trending-in-"));
+const music  = charts.filter((s) => s.id.includes("music"));
+const ranks  = charts.filter((s) => !s.id.includes("music"));
+const learning = SHELVES.filter((s) => s.id === "learning-and-explore");
+
+const spotlight = SHELVES[0].games[0];
+const flow = document.getElementById("home-flow");
+
+/* spotlight */
+const spot = el("section", "spot");
+spot.innerHTML = `
+  <div class="bg"><img src="${icon(spotlight.universe)}" alt=""></div>
+  <div class="in">
+    <div class="art"><img src="${icon(spotlight.universe)}" alt=""></div>
+    <div class="txt">
+      <h2>${spotlight.name}</h2>
+      <div class="meta">
+        <span class="live"><b></b>${spotlight.players.toLocaleString()} playing</span>
+        <span class="dot"></span><span>#1 in Top Trending</span>
+        <span class="dot"></span><span>Free</span>
+      </div>
+      <div class="acts">
+        <button class="btn gold"><svg viewBox="0 0 24 24">${ICONS.play}</svg>Play</button>
+        <button class="btn ghost">Game page</button>
+      </div>
+    </div>
+  </div>
+`;
+flow.append(spot);
+
+/* keep playing, from this machine */
+const keep = el("section", "surface keep");
+const recent = SHELVES[2].games.slice(0, 4);
+keep.innerHTML = `<div class="khead"><h2>Keep playing</h2><button class="go">Library</button></div><div class="kgrid"></div>`;
+const kbox = keep.querySelector(".kgrid");
+recent.forEach((g, i) => {
+  const r = el("button", "krow");
+  r.innerHTML = `<span class="ka"><img src="${icon(g.universe)}" alt=""></span>
+    <span class="kn">${g.name}</span><span class="km">${["2h ago","yesterday","2 days ago","last week"][i]}</span>`;
+  kbox.append(r);
+});
+flow.append(keep);
+
+/* groups */
+function group(label, note, list) {
+  const box = el("section", "grp");
+  box.innerHTML = `<div class="ghead"><h2>${label}</h2>${note ? `<p>${note}</p>` : ""}</div>`;
+  return box;
+}
+
+const gCharts = group("Charts", "Roblox's own rankings, read anonymously", ranks);
+for (const s of ranks) {
+  const games = s.id === "top-trending" ? s.games.filter((g) => g.universe !== spotlight.universe) : s.games;
+  gCharts.append(shelf(s, games, s.id === "top-playing-now"));
+}
+flow.append(gCharts);
+
+if (music.length) {
+  const gMusic = group("Music", "", music);
+  for (const s of music) gMusic.append(shelf(s, s.games));
+  flow.append(gMusic);
+}
+
+const gGenre = group("By genre", `${genres.length} rows, one per chart page Roblox publishes`, genres);
+for (const s of genres) gGenre.append(shelf(s, s.games));
+flow.append(gGenre);
+
+if (learning.length) {
+  const gLearn = group("Also here", "", learning);
+  for (const s of learning) gLearn.append(shelf(s, s.games));
+  flow.append(gLearn);
+}
+
+/* rail */
+const rail = document.getElementById("home-rail");
+const total = SHELVES.reduce((n, s) => n + s.games.length, 0);
+rail.innerHTML = `<div class="ghead"><h2>By genre</h2><span>${genres.length}</span></div>`;
+const all = el("button", "grow on");
+all.innerHTML = `<span>Everything</span><span class="c">${SHELVES.length} shelves</span>`;
+rail.append(all);
+for (const s of genres) {
+  const row = el("button", "grow");
+  const players = s.games.reduce((n, g) => n + g.players, 0);
+  row.innerHTML = `<span>${title(s)}</span><span class="c">${fmt(players)}</span>`;
+  row.onclick = () => document.getElementById("shelf-" + s.id)
+    ?.scrollIntoView({ block: "start", behavior: "smooth" });
+  rail.append(row);
+}
+rail.append(el("p", "rnote", `${SHELVES.length} shelves, ${total} games, read two minutes ago. No ads anywhere: a sponsored tile is dropped before it reaches this page.`));
+
+/* ---------- game page ---------- */
+const game = document.getElementById("game-body");
+const detail = SHELVES[0].games[0];
+game.innerHTML = `
+  <div class="ghero">
+    <div class="art"><img src="${icon(detail.universe)}" alt=""></div>
+    <div style="min-width:0">
+      <h2>${detail.name}</h2>
+      <p class="by">by Marde Studios · Free</p>
+      <div class="acts">
+        <button class="btn gold"><svg viewBox="0 0 24 24">${ICONS.play}</svg>Play</button>
+        <button class="btn ghost">Open on roblox.com</button>
+      </div>
+    </div>
+  </div>
+  <dl class="stats">
+    <div class="stat"><dt>Playing</dt><dd>${detail.players.toLocaleString()}</dd></div>
+    <div class="stat"><dt>Visits</dt><dd>59,140,133</dd></div>
+    <div class="stat"><dt>Rating</dt><dd>96% <small>of 86,881</small></dd></div>
+    <div class="stat"><dt>Max players</dt><dd>6</dd></div>
+    <div class="stat"><dt>Access</dt><dd>Free</dd></div>
+  </dl>
+  <div class="tabs"><button class="tab on">About</button><button class="tab">Servers</button><button class="tab">Badges</button></div>
+  <p class="prose">Welcome to Snipe for Animals!
+
+Snipe an animal from as far as you can. Keep them in your pen to earn money, buy better guns to catch rarer animals, and train on the dummy stands to push your range further.
+
+New areas open as your range grows, and the animals in them are worth more. The far ones are worth the walk.</p>
+  <div class="prose-meta"><span>Simulation</span><span>updated 2026-12-06</span><span>read just now</span></div>`;
+
+/* ---------- states ---------- */
+const app = document.getElementById("app");
+const views = { home: "view-home", game: "view-game", narrow: "view-home" };
+function show(name) {
+  for (const [key, id] of Object.entries(views)) document.getElementById(id).hidden = key !== name;
+  document.querySelectorAll(".switch button").forEach((b) => b.classList.toggle("on", b.dataset.view === name));
+  app.style.width = name === "narrow" ? "1180px" : "";
+  app.style.height = name === "narrow" ? "760px" : "";
+  app.style.margin = name === "narrow" ? "0 auto" : "";
+  app.style.borderRight = name === "narrow" ? "1px solid var(--line)" : "";
+  document.querySelector(".ni.on")?.scrollIntoView({ block: "nearest" });
+}
+document.querySelectorAll(".switch button").forEach((b) => b.onclick = () => show(b.dataset.view));
+document.getElementById("collapse").onclick = () => app.classList.toggle("collapsed");
+addEventListener("keydown", (e) => {
+  if (e.key === "\\") app.classList.toggle("collapsed");
+  if (e.key === "1") show("home");
+  if (e.key === "2") show("game");
+});
+
+/* the rail lights the genre you are looking at */
+const seen = new Map();
+const observer = new IntersectionObserver((entries) => {
+  for (const entry of entries) seen.set(entry.target.dataset.shelf, entry.isIntersecting);
+  const rows = [...document.querySelectorAll("[data-shelf]")];
+  const active = rows.find((r) => seen.get(r.dataset.shelf));
+  document.querySelectorAll(".grow").forEach((row, index) => {
+    row.classList.toggle("on", index > 0 && genres[index - 1]?.id === active?.dataset.shelf);
+  });
+}, { root: document.querySelector("#view-home .scroll"), rootMargin: "0px 0px -62% 0px", threshold: 0 });
+document.querySelectorAll("[data-shelf]").forEach((s) => observer.observe(s));
+</script>
+</body>
+</html>

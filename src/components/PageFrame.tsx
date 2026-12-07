@@ -1,13 +1,18 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
-import { cn } from "../lib/cn";
-
 /**
  * The chrome for a page that lives in the main area.
  *
- * Drawers are for things you open while looking at something else: settings,
- * the palette. A tool with its own job gets this instead, so the rail can take
- * you to it and the window keeps the whole width for the work.
+ * A page used to open with a 26 px title and a paragraph explaining itself, which is the
+ * shape of a settings tool: every screen introduced itself before showing anything. A
+ * client does the opposite. The sidebar already says where you are, so the page spends one
+ * 44 px line on its name and its own controls and then gets out of the way. The sentence
+ * that used to sit under every title now lives where it is actually needed: in empty
+ * states, in errors, and in the surfaces that would otherwise be unexplained.
+ *
+ * Drawers are for things you open while looking at something else: settings, the palette.
+ * A tool with its own job gets this instead, so the sidebar can take you to it and the
+ * window keeps the whole width for the work.
  */
 export function PageFrame({
   title,
@@ -41,48 +46,29 @@ export function PageFrame({
 
   return (
     <div className="flex h-full flex-col">
-      <header
-        className={cn(
-          "relative shrink-0 pt-7 pb-5 pl-8",
-          // The page scroller reserves a scrollbar gutter, so the header has to
-          // reserve the same one or the centred column lands five pixels off.
-          wide ? "pr-8" : "pr-[42px]",
-        )}
-      >
-        <div className={wide ? "" : "mx-auto w-full max-w-[820px]"}>
-          <div className="flex items-start justify-between gap-6">
-            <div className="min-w-0">
-              <h1 className="text-[26px] leading-[1.1] font-semibold tracking-[-0.022em] text-body">
-                {title}
-              </h1>
-              {subtitle ? (
-                <p className="mt-2 max-w-[62ch] text-[12.5px] leading-[1.6] text-muted">
-                  {subtitle}
-                </p>
-              ) : null}
-            </div>
-            {aside ? <div className="shrink-0 pt-1">{aside}</div> : null}
-          </div>
-        </div>
-        {/* A rule that fades out instead of a border that runs edge to edge: the
-            page then has no box around it, which is the whole point of the veil. */}
+      <header className="relative z-[2] flex h-[var(--bar)] shrink-0 items-center gap-3 px-6">
+        <h1 className="shrink-0 text-[15px] leading-none font-semibold tracking-[-0.01em] whitespace-nowrap text-body">
+          {title}
+        </h1>
+        {subtitle ? (
+          <p className="min-w-0 truncate text-[11.5px] text-[var(--dim)]">{subtitle}</p>
+        ) : null}
+        {aside ? <div className="ml-auto flex shrink-0 items-center gap-1.5">{aside}</div> : null}
+        {/* A rule that fades out instead of a border that runs edge to edge: the page then
+            has no box around it, which is the whole point of the veil. */}
         <span
           aria-hidden
-          className={cn(
-            "absolute bottom-0 h-px bg-gradient-to-r from-white/10 via-white/5 to-transparent",
-            wide ? "inset-x-8" : "left-1/2 w-full max-w-[820px] -translate-x-1/2",
-          )}
+          className="absolute inset-x-6 bottom-0 h-px bg-gradient-to-r from-white/10 via-white/[0.045] to-transparent"
         />
       </header>
 
-      {/* Anchor off: a feed that fills in after mount would otherwise drag the
-          viewport down as thumbnails arrive, which reads as the page scrolling
-          itself. */}
+      {/* Anchor off: a feed that fills in after mount would otherwise drag the viewport
+          down as thumbnails arrive, which reads as the page scrolling itself. */}
       <div
         ref={scroller}
-        className="min-h-0 flex-1 overflow-y-auto px-8 pb-16 [overflow-anchor:none] [scrollbar-gutter:stable]"
+        className="min-h-0 flex-1 overflow-y-auto px-6 pb-16 [overflow-anchor:none] [scrollbar-gutter:stable]"
       >
-        <div className={wide ? "w-full" : "mx-auto w-full max-w-[820px]"}>{children}</div>
+        <div className={wide ? "w-full" : "mx-auto w-full max-w-[880px]"}>{children}</div>
       </div>
 
       {footer ? <div className="relative shrink-0">{footer}</div> : null}

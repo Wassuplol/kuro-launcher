@@ -1773,8 +1773,18 @@ async fn library_favorites(
 
 /// What this machine launched, newest first.
 #[tauri::command]
-fn library_recent(state: State<'_, AppState>) -> library::Log {
-    library::load(&state.data_root)
+async fn library_recent(state: State<'_, AppState>) -> Result<library::Log, LaunchError> {
+    let budget = state.budget.clone();
+    let cache = state.cache.clone();
+    let root = state.data_root.clone();
+    // The read is cheap; the names behind it are two anonymous calls per place, made once
+    // and cached for a day. Off the main thread, because an entry with no name must never
+    // be able to stall the window.
+    tauri::async_runtime::spawn_blocking(move || {
+        library::enrich(&cache, &budget, library::load(&root))
+    })
+    .await
+    .map_err(|e| worker_failed(format!("The play log was not read: {e}")))
 }
 
 /// Records a launch that actually started. Called after `launch_start` answers,

@@ -11,10 +11,10 @@ import { useShell } from "../store/shell";
 /**
  * One game: what it is, then the servers it is actually running.
  *
- * The server list is the most expensive call on Roblox's whole surface at three a
- * minute, so it is behind a tab and never fetched on mount. A server row hands the
- * launch page a `roblox://…&gameInstanceId=` string, which is the only way to land
- * in the exact server anybody picked.
+ * The server list is the most expensive call on Roblox's whole surface at three a minute,
+ * so it is behind a tab and never fetched on mount. A server row hands the launch page a
+ * `roblox://…&gameInstanceId=` string, which is the only way to land in the exact server
+ * anybody picked.
  */
 export function GameScreen() {
   const target = useShell((state) => state.game);
@@ -43,7 +43,7 @@ export function GameScreen() {
 
   if (!target) {
     return (
-      <PageFrame title="Game" subtitle="Nothing is open.">
+      <PageFrame title="Game" subtitle="Nothing is open">
         <div className="mt-5 rounded-card border border-white/8 bg-panel px-4 py-6 text-center">
           <div className="text-[13px] text-body">Pick a game first</div>
           <div className="mt-1 text-[11.5px] text-muted">
@@ -68,83 +68,95 @@ export function GameScreen() {
   return (
     <PageFrame
       wide
-      title={name}
+      title="Game"
       subtitle={detail ? `by ${detail.creator || "an unknown creator"}` : "Reading it from Roblox."}
       aside={
         <button
           type="button"
           onClick={() => go("home")}
-          className="ui flex h-8 items-center gap-1.5 rounded-control border border-white/10 px-2.5 text-[11.5px] text-muted hover:text-body"
+          className="ui flex h-7 items-center gap-1.5 rounded-control px-2 text-[11.5px] text-[var(--dim)] hover:bg-white/5 hover:text-body"
         >
-          <ArrowLeft size={13} strokeWidth={1.6} />
+          <ArrowLeft size={12} strokeWidth={1.8} />
           Home
         </button>
       }
     >
       {problem ? (
-        <div className="mt-5 rounded-card border border-danger/35 bg-danger-fill/10 px-4 py-3">
+        <div className="mt-4 rounded-card border border-danger/35 bg-danger-fill/10 px-4 py-3">
           <div className="text-[12.5px] text-danger">{problem.message}</div>
           {problem.detail ? <div className="mt-1 text-[11.5px] text-muted">{problem.detail}</div> : null}
         </div>
       ) : null}
 
-      <div className="mt-5 flex flex-wrap items-start gap-5">
-        <div className="h-[168px] w-[168px] shrink-0 overflow-hidden rounded-card bg-raised ring-1 ring-white/8">
+      <div className="flex flex-wrap items-start gap-6 pt-1">
+        <div className="h-[188px] w-[188px] shrink-0 overflow-hidden rounded-[12px] bg-raised shadow-[0_24px_54px_-24px_rgba(0,0,0,0.95)] ring-1 ring-white/10">
           {detail?.icon ? (
             <img src={detail.icon} alt="" className="h-full w-full object-cover" />
           ) : null}
         </div>
 
-        <div className="min-w-[260px] flex-1">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-[280px] flex-1">
+          <h2 className="text-[32px] leading-[1.08] font-semibold tracking-[-0.024em] text-body">
+            {name}
+          </h2>
+
+          <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[12.5px] text-muted">
+            <span>by {detail?.creator || "an unknown creator"}</span>
+            <span aria-hidden className="h-[3px] w-[3px] rounded-full bg-white/20" />
+            {/* A paid game says so before the Play button, not after the client opens. */}
+            <span className={detail?.price ? "text-gold" : undefined}>
+              {detail == null ? "…" : detail.price ? `${detail.price} Robux to play` : "Free"}
+            </span>
+            {detail?.genre ? (
+              <>
+                <span aria-hidden className="h-[3px] w-[3px] rounded-full bg-white/20" />
+                <span>{detail.genre}</span>
+              </>
+            ) : null}
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => prefill(String(target.place))}
-              className="ui flex h-9 items-center gap-1.5 rounded-control bg-gold px-3.5 text-[12.5px] font-semibold text-page hover:bg-gold-hover"
+              className="ui flex h-[30px] items-center gap-1.5 rounded-control bg-gold px-3 text-[12px] font-semibold text-page hover:bg-gold-hover"
             >
-              <Play size={14} strokeWidth={2} />
-              Prepare a launch
+              <Play size={13} strokeWidth={2.2} />
+              Play
             </button>
             <button
               type="button"
-              onClick={() =>
-                void api.openSite(`https://www.roblox.com/games/${target.place}`)
-              }
-              className="ui flex h-9 items-center gap-1.5 rounded-control border border-white/10 px-3 text-[12px] text-muted hover:text-body"
+              onClick={() => void api.openSite(`https://www.roblox.com/games/${target.place}`)}
+              className="ui flex h-[30px] items-center gap-1.5 rounded-control border border-white/10 px-3 text-[12px] text-muted hover:border-white/20 hover:text-body"
             >
-              <ExternalLink size={13} strokeWidth={1.6} />
+              <ExternalLink size={12} strokeWidth={1.7} />
               Open on roblox.com
             </button>
+            {loading ? (
+              <span className="ml-1 text-[11px] text-[var(--dim)]">Reading</span>
+            ) : null}
           </div>
-
-          <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[12px] sm:grid-cols-4">
-            <Fact label="Playing" value={detail ? detail.players.toLocaleString() : "…"} />
-            {/* A paid game says so before the Play button, not after the client opens. */}
-            <Fact
-              label="Access"
-              value={
-                detail == null
-                  ? "…"
-                  : detail.price
-                    ? `${detail.price} Robux to play`
-                    : "Free"
-              }
-            />
-            <Fact label="Visits" value={detail ? detail.visits.toLocaleString() : "…"} />
-            <Fact
-              label="Rating"
-              value={ratio === null ? "no votes" : `${ratio}% from ${total.toLocaleString()}`}
-            />
-            <Fact label="Max players" value={detail ? String(detail.maxPlayers) : "…"} />
-          </dl>
         </div>
       </div>
 
-      <div className="mt-6 flex items-center gap-1.5">
-        {([
-          ["about", "About"],
-          ["servers", "Servers"],
-        ] as const).map(([value, label]) => (
+      <dl className="mt-6 flex flex-wrap border-t border-white/6 pt-3.5">
+        <Fact label="Playing" value={detail ? detail.players.toLocaleString() : "…"} />
+        <Fact label="Visits" value={detail ? detail.visits.toLocaleString() : "…"} />
+        <Fact
+          label="Rating"
+          value={ratio === null ? (detail ? "no votes" : "…") : `${ratio}%`}
+          note={ratio === null ? undefined : `of ${total.toLocaleString()}`}
+        />
+        <Fact label="Max players" value={detail ? String(detail.maxPlayers) : "…"} />
+      </dl>
+
+      <div className="mt-6 flex gap-6 border-b border-white/6">
+        {(
+          [
+            ["about", "About"],
+            ["servers", "Servers"],
+          ] as const
+        ).map(([value, label]) => (
           <button
             key={value}
             type="button"
@@ -156,25 +168,23 @@ export function GameScreen() {
             }}
             aria-pressed={tab === value}
             className={cn(
-              "ui h-7 rounded-control border px-2.5 text-[11.5px]",
+              "ui -mb-px border-b-[1.5px] pb-2 text-[12.5px]",
               tab === value
-                ? "border-gold/50 bg-gold/10 text-gold"
-                : "border-white/10 text-muted hover:text-body",
+                ? "border-gold text-body"
+                : "border-transparent text-muted hover:text-body",
             )}
           >
             {label}
           </button>
         ))}
-        {loading ? <span className="ml-2 text-[11px] text-muted">Reading</span> : null}
       </div>
 
       {tab === "about" ? (
-        <section className="mt-3 rounded-card border border-white/8 bg-page/50 px-4 py-3.5">
-          <p className="whitespace-pre-line text-[12.5px] leading-[1.6] text-body/90">
+        <section className="mt-4 max-w-[74ch]">
+          <p className="whitespace-pre-line text-[12.5px] leading-[1.62] text-body/90">
             {detail?.description?.trim() || "This game has no description."}
           </p>
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-white/6 pt-2.5 text-[11px] text-muted">
-            {detail?.genre ? <span>{detail.genre}</span> : null}
+          <div className="mt-3.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--dim)]">
             {detail?.updated ? <span>updated {detail.updated.slice(0, 10)}</span> : null}
             {detail ? <span>{ago(detail.fetched)}</span> : null}
           </div>
@@ -182,17 +192,17 @@ export function GameScreen() {
       ) : null}
 
       {tab === "servers" ? (
-        <section className="mt-3 overflow-hidden rounded-card border border-white/8 bg-page/50">
+        <section className="mt-4 overflow-hidden rounded-[12px] border border-white/8 bg-panel/70">
           <div className="flex items-baseline justify-between gap-3 border-b border-white/6 px-3.5 py-2.5">
             <span className="text-[11px] text-muted">
-              Public servers, lowest ping first. Roblox allows three of these a minute, so this
-              is asked for once and kept for two.
+              Public servers, lowest ping first. Roblox allows three of these a minute, so
+              this is asked for once and kept for two.
             </span>
             <button
               type="button"
               onClick={() => void loadServers(detail?.place ?? target.place, true)}
               disabled={serversLoading}
-              className="ui h-6 rounded-control border border-white/10 px-2 text-[11px] text-muted hover:text-body disabled:opacity-40"
+              className="ui h-6 shrink-0 rounded-control border border-white/10 px-2 text-[11px] text-muted hover:text-body disabled:opacity-40"
             >
               {serversLoading ? "Reading" : "Ask again"}
             </button>
@@ -245,11 +255,16 @@ export function GameScreen() {
   );
 }
 
-function Fact({ label, value }: { label: string; value: string }) {
+function Fact({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div>
-      <dt className="text-[10.5px] tracking-[0.06em] text-muted uppercase">{label}</dt>
-      <dd className="num mt-0.5 text-[13px] text-body">{value}</dd>
+    <div className="border-l border-white/6 px-6 first:border-l-0 first:pl-0">
+      <dt className="text-[9.5px] font-semibold tracking-[0.14em] text-[var(--dim)] uppercase">
+        {label}
+      </dt>
+      <dd className="num mt-0.5 text-[14px] font-medium text-body">
+        {value}
+        {note ? <span className="ml-1.5 text-[11px] font-normal text-[var(--dim)]">{note}</span> : null}
+      </dd>
     </div>
   );
 }

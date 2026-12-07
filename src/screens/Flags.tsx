@@ -5,7 +5,7 @@ export function FlagsScreen() {
   return (
     <PageFrame
       title="Flags"
-      subtitle="Roblox's own flags, in named profiles, resolved per flag across account, game and global, and written where the client reads them."
+      subtitle="Named flag profiles, resolved per account, game and global"
     >
       <FlagsBody />
     </PageFrame>

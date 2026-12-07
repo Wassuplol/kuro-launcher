@@ -5,7 +5,7 @@ export function VersionsScreen() {
   return (
     <PageFrame
       title="Versions"
-      subtitle="Which clients are on this machine, which one Roblox is serving, and how to get a missing one without guessing at a hash."
+      subtitle="The clients on this machine, and what Roblox is serving"
     >
       <VersionsBody />
     </PageFrame>

@@ -414,7 +414,7 @@ export function StageScreen() {
       wide
       footer={everyPad.length > 0 ? bar : null}
       title="Stage"
-      subtitle="Every account on this machine, standing on its own pad. A lit pad runs when you press Launch, and every lit pad lands in the same server."
+      subtitle="Every account on this machine, one pad each"
       aside={
         <div className="flex items-center gap-1.5">
           <span className="flex h-6 items-center gap-1.5 rounded-control border border-white/10 px-2 text-[11px] text-muted">

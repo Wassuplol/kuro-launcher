@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const win = getCurrentWindow();
 
 const button =
-  "ui flex h-11 w-[46px] items-center justify-center text-muted hover:bg-white/6 hover:text-body";
+  "ui flex h-full w-[46px] items-center justify-center text-muted hover:bg-white/6 hover:text-body";
 
 export function WindowControls() {
   const [maximized, setMaximized] = useState(false);

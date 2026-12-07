@@ -48,8 +48,11 @@
      5.11:1 on a panel, so a hint can be quiet without failing the floor. */
   --dim: #7e879b;
 
-  --rail: 64px;
-  --header: 44px;
+  /* The shell's three measurements: the sidebar, the title bar, the page bar. */
+  --side: 220px;
+  --side-narrow: 64px;
+  --top: 52px;
+  --bar: 44px;
   --row: 40px;
 
   --micro: 120ms;
@@ -155,9 +158,40 @@
     pointer-events: none;
     background: radial-gradient(
       720px 380px at 50% 0%,
-      rgb(231 193 105 / 0.07),
+      rgb(231 193 105 / 0.05),
       transparent 68%
     );
+  }
+
+  /* The spotlight's scrim: the game's own art, blurred into the page, with the page
+     painted back over it so the name stays readable whatever the icon happens to be. */
+  .spotlight-scrim {
+    background:
+      linear-gradient(96deg, var(--page) 18%, rgb(11 13 18 / 0.74) 52%, rgb(11 13 18 / 0.22) 100%),
+      linear-gradient(0deg, rgb(11 13 18 / 0.55), transparent 46%);
+  }
+
+  /* The spotlight has to survive a 500 px window as well as a 2000 px one. Its own width,
+     not the window's, decides: the sidebar may be open, collapsed, or a drawer. */
+  .spotlight {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 580px) {
+    .spot-art {
+      width: 104px;
+      height: 104px;
+    }
+
+    .spot-name {
+      font-size: 22px;
+    }
+
+    /* The live count is the first thing that can go: the tile behind this band carries
+       the same number, and two of them on one screen is not twice the information. */
+    .spot-meta {
+      display: none;
+    }
   }
 
   /* A glyph that is live gets the same light a pad gets. */

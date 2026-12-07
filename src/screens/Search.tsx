@@ -64,7 +64,7 @@ export function SearchScreen() {
     <PageFrame
       wide
       title="Search"
-      subtitle="Games and people, from Roblox's own index. A search is a request, not a keystroke: four of them fit in a minute."
+      subtitle="Games and people, from Roblox's own index"
     >
       <div className="mt-5 rounded-card border border-white/8 bg-page/50 p-3.5">
         <div className="flex flex-wrap items-center gap-2">

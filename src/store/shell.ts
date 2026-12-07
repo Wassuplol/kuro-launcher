@@ -31,6 +31,9 @@ type ShellState = {
   onboardingOpen: boolean;
   /** The assistant dock is a column beside the page, not an overlay. */
   assistantOpen: boolean;
+  /** Whether the sidebar is showing its labels or only its glyphs. */
+  sideOpen: boolean;
+  toggleSide: () => void;
 
   boot: () => Promise<void>;
   go: (page: Page) => void;
@@ -55,6 +58,24 @@ type ShellState = {
   update: (mutate: (draft: Settings) => void) => Promise<void>;
 };
 
+/**
+ * The sidebar's width is a preference, not a session fact.
+ *
+ * Somebody who plays on a 1080p panel and wants the room back should not have to close it
+ * again on every start, and somebody who docked it once should not have to find the glyph
+ * in the corner every time. It is stored here rather than in settings.json because it is
+ * not a launch preference: nothing in Rust needs to know how wide the window's furniture is.
+ */
+const SIDE_KEY = "kuro.sidebar";
+
+function rememberedSide(): boolean {
+  try {
+    return window.localStorage.getItem(SIDE_KEY) !== "closed";
+  } catch {
+    return true;
+  }
+}
+
 export const useShell = create<ShellState>()((set, get) => ({
   ready: false,
   info: null,
@@ -70,6 +91,7 @@ export const useShell = create<ShellState>()((set, get) => ({
   settingsOpen: false,
   onboardingOpen: false,
   assistantOpen: false,
+  sideOpen: rememberedSide(),
 
   boot: async () => {
     try {
@@ -146,6 +168,17 @@ export const useShell = create<ShellState>()((set, get) => ({
     reflect("user");
     set({ user, page: "user", paletteOpen: false, settingsOpen: false });
   },
+
+  toggleSide: () =>
+    set((state) => {
+      const sideOpen = !state.sideOpen;
+      try {
+        window.localStorage.setItem(SIDE_KEY, sideOpen ? "open" : "closed");
+      } catch {
+        // A webview with storage turned off keeps the toggle for this session only.
+      }
+      return { sideOpen };
+    }),
 
   openPalette: () => set({ paletteOpen: true }),
   closePalette: () => set({ paletteOpen: false }),

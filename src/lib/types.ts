@@ -580,6 +580,8 @@ export type Played = {
   place: number;
   universe?: number | null;
   name?: string | null;
+  /** Filled in by the read, never stored: a thumbnail for the resume row. */
+  icon?: string | null;
   mode: string;
   account?: number | null;
 };
