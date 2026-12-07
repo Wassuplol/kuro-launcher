@@ -713,6 +713,49 @@ pub fn stage(budget: &Budget, cache: &Cache, cookie: Option<&str>, seats: &[Seat
     }
 }
 
+/// Presence for one user, with or without a session.
+///
+/// The endpoint accepts exactly one id anonymously, which is what lets a stranger's
+/// profile say whether they are in a game without this app holding anybody's cookie. A
+/// refused call is an offline pad with a note elsewhere, never an error that blanks a page.
+pub fn presence_one(budget: &Budget, cookie: Option<&str>, user: u64) -> Presence {
+    let payload = serde_json::json!({ "userIds": [user] });
+    let cookie_header = cookie.map(|cookie| format!(".ROBLOSECURITY={cookie}"));
+    let mut headers: Vec<(&str, &str)> = vec![("Content-Type", "application/json")];
+    if let Some(value) = &cookie_header {
+        headers.push(("Cookie", value));
+    }
+
+    if budget.spend(Class::Presence).is_err() {
+        return status(None);
+    }
+    let Ok(answer) = http::post_json(PRESENCE, &payload.to_string(), &headers) else {
+        return status(None);
+    };
+    if !answer.ok() {
+        return status(None);
+    }
+    let parsed: RawPresences = match serde_json::from_str(&answer.body) {
+        Ok(parsed) => parsed,
+        Err(_) => return status(None),
+    };
+    let found = parsed.user_presences.iter().find(|row| row.user_id == user);
+    status(found)
+}
+
+/// The full figure and the face for a set of ids, one call each.
+pub fn pictures(
+    budget: &Budget,
+    cache: &Cache,
+    ids: &[u64],
+) -> BTreeMap<u64, (Option<String>, Option<String>)> {
+    let figures = bodies(budget, cache, ids);
+    let faces = headshots(budget, cache, ids);
+    ids.iter()
+        .map(|id| (*id, (figures.get(id).cloned(), faces.get(id).cloned())))
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

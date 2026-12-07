@@ -4,7 +4,6 @@ import { BadgeCheck, RefreshCw, Search } from "lucide-react";
 import { EmptyState } from "../components/EmptyState";
 import { PageFrame } from "../components/PageFrame";
 import { ago } from "../lib/format";
-import { api } from "../lib/ipc";
 import { useShell } from "../store/shell";
 import { useSocial } from "../store/social";
 
@@ -27,6 +26,7 @@ export function FriendsScreen() {
   const load = useSocial((state) => state.load);
 
   const prefill = useShell((state) => state.prefill);
+  const openUser = useShell((state) => state.openUser);
   const go = useShell((state) => state.go);
 
   const [query, setQuery] = useState("");
@@ -181,9 +181,9 @@ export function FriendsScreen() {
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
-                        onClick={() => void api.openSite(`https://www.roblox.com/users/${friend.user}/profile`)}
+                        onClick={() => openUser(friend.user)}
                         className="truncate text-[12.5px] text-body hover:text-gold"
-                        title={`Open ${friend.display} on roblox.com`}
+                        title={`Open ${friend.display}'s profile`}
                       >
                         {friend.display}
                       </button>

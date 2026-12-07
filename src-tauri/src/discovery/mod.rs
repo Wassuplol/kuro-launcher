@@ -52,6 +52,9 @@ fn now() -> u64 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Class {
     Feed,
+    /// The shelf catalogue behind Home and the charts. Measured 2026-12-07:
+    /// `x-ratelimit-limit: 120, 120;w=60`, and it answers without a session.
+    Explore,
     Search,
     Games,
     Servers,
@@ -67,6 +70,7 @@ impl Class {
     fn per_minute(self) -> usize {
         match self {
             Class::Feed => 30,
+            Class::Explore => 120,
             Class::Search => 4,
             Class::Games => 60,
             // Measured: the public server list is the most expensive call on the
@@ -90,6 +94,7 @@ impl Class {
     fn name(self) -> &'static str {
         match self {
             Class::Feed => "the home feed",
+            Class::Explore => "the shelf catalogue",
             Class::Search => "search",
             Class::Games => "game details",
             Class::Servers => "the server list",
@@ -496,6 +501,204 @@ fn network_error(e: LaunchError) -> LaunchError {
     .with_action("Retry")
 }
 
+/// The shelf catalogue: Home and every chart page, in one paginated list.
+///
+/// Measured 2026-12-07. It answers with **no session at all**, and unlike the home feed it
+/// needs no hydration call: each entry already carries the name, the player count, the
+/// votes and the maturity label. Twenty-seven shelves across five pages, seventeen of them
+/// the genre charts the website puts on its own chart pages.
+const EXPLORE: &str = "https://apis.roblox.com/explore-api/v1/get-sorts";
+
+/// How much of a shelf is kept. Roblox renders about this many before it asks for more,
+/// and a hundred icons per row would spend the thumbnail budget on tiles nobody scrolls to.
+const PER_SHELF: usize = 24;
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ShelfRow {
+    pub id: String,
+    pub title: String,
+    /// The sentence Roblox writes about the shelf, when it writes one.
+    pub info: Option<String>,
+    pub treatment: String,
+    pub games: Vec<GameCard>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Explore {
+    pub shelves: Vec<ShelfRow>,
+    /// The token for the next page of shelves, or `None` on the last one.
+    pub next: Option<String>,
+    pub fetched: u64,
+    pub cached: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawCatalogue {
+    #[serde(default)]
+    sorts: Vec<RawShelf>,
+    #[serde(default)]
+    next_sorts_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawShelf {
+    #[serde(default)]
+    sort_id: String,
+    #[serde(default)]
+    sort_display_name: String,
+    #[serde(default)]
+    treatment_type: String,
+    #[serde(default)]
+    topic_layout_data: Option<RawShelfTopic>,
+    /// `filters_v5` carries a filter list instead of games, and has no title.
+    #[serde(default)]
+    games: Vec<RawShelfCard>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawShelfTopic {
+    #[serde(default)]
+    info_text: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawShelfCard {
+    universe_id: u64,
+    #[serde(default)]
+    root_place_id: Option<u64>,
+    #[serde(default)]
+    name: String,
+    #[serde(default)]
+    player_count: u64,
+    #[serde(default)]
+    is_sponsored: bool,
+    #[serde(default)]
+    native_ad_data: String,
+}
+
+/// One page of the shelf catalogue, with icons, and no sponsored rows.
+///
+/// A sponsored entry is dropped rather than drawn: this window has no ad slot, and a paid
+/// tile that looks like a chart position is the one thing the website does that this app
+/// will not. The rows keep their order, so the shelf still means what it says.
+pub fn explore(
+    budget: &Budget,
+    cache: &Cache,
+    cursor: Option<&str>,
+) -> Result<Explore, LaunchError> {
+    let key = format!("explore:{}", cursor.unwrap_or("first"));
+    let cached = cache.get(&key).is_some();
+    let body = match cache.get(&key) {
+        Some(body) => body,
+        None => {
+            budget.spend(Class::Explore)?;
+            let mut url = format!("{EXPLORE}?sessionId={}", uuid_like());
+            if let Some(cursor) = cursor {
+                url.push_str("&sortsPageToken=");
+                url.push_str(&urlencode(cursor));
+            }
+            let answer = http::get(&url).map_err(network_error)?;
+            if !answer.ok() {
+                return Err(LaunchError::new(
+                    FailureCode::Network,
+                    format!("The shelf catalogue answered {}.", answer.status),
+                )
+                .with_action("Retry"));
+            }
+            // Three minutes: the charts move in hours, and every page of the catalogue
+            // costs one of the hundred and twenty calls a minute it allows.
+            cache.put(&key, &answer.body, Duration::from_secs(180));
+            answer.body
+        }
+    };
+
+    let raw: RawCatalogue = serde_json::from_str(&body).map_err(|e| {
+        LaunchError::new(
+            FailureCode::Internal,
+            format!("The shelf catalogue was not the shape it documents: {e}."),
+        )
+    })?;
+
+    let mut shelves: Vec<ShelfRow> = Vec::new();
+    let mut wanted: Vec<u64> = Vec::new();
+    let mut sponsored = 0usize;
+
+    for sort in raw.sorts {
+        if sort.games.is_empty() {
+            // `filters_v5` and the music shelves: a filter list, or no games yet.
+            continue;
+        }
+        let mut games = Vec::new();
+        for card in sort.games {
+            if card.is_sponsored || !card.native_ad_data.trim().is_empty() {
+                sponsored += 1;
+                continue;
+            }
+            if games.len() >= PER_SHELF {
+                break;
+            }
+            if !wanted.contains(&card.universe_id) {
+                wanted.push(card.universe_id);
+            }
+            games.push(GameCard {
+                universe: card.universe_id,
+                place: card.root_place_id.unwrap_or(card.universe_id),
+                name: card.name,
+                players: card.player_count,
+                // The catalogue does not carry a creator name. The game page reads it.
+                creator: String::new(),
+                icon: None,
+                price: None,
+            });
+        }
+        if games.is_empty() {
+            continue;
+        }
+        shelves.push(ShelfRow {
+            id: sort.sort_id,
+            title: sort.sort_display_name,
+            info: sort
+                .topic_layout_data
+                .and_then(|topic| topic.info_text)
+                .filter(|text| !text.trim().is_empty()),
+            treatment: sort.treatment_type,
+            games,
+        });
+    }
+
+    let images = icons(budget, cache, &wanted).unwrap_or_default();
+    for shelf in &mut shelves {
+        for card in &mut shelf.games {
+            card.icon = images.get(&card.universe).cloned();
+        }
+    }
+
+    Ok(Explore {
+        next: raw.next_sorts_page_token.filter(|token| !token.is_empty()),
+        fetched: now(),
+        cached,
+        note: (sponsored > 0).then(|| {
+            format!(
+                "{sponsored} sponsored {} left out of these shelves.",
+                if sponsored == 1 {
+                    "tile was"
+                } else {
+                    "tiles were"
+                },
+            )
+        }),
+        shelves,
+    })
+}
+
 /// The feed, hydrated: sections of game cards with names and icons.
 pub fn home(budget: &Budget, cache: &Cache, cookie: Option<&str>) -> Result<Feed, LaunchError> {
     let Some(cookie) = cookie else {
@@ -689,7 +892,7 @@ fn detail_of(game: &RawGame) -> Detail {
 }
 
 /// Icons are cheap (1500 a minute), so they are not cached per section, only per id.
-fn icons(
+pub(crate) fn icons(
     budget: &Budget,
     cache: &Cache,
     ids: &[u64],
@@ -708,27 +911,41 @@ fn icons(
         return Ok(out);
     }
 
-    budget.spend(Class::Thumbs)?;
-    let url = format!(
-        "{ICONS}{}&size=150x150&format=Png&isCircular=false",
-        missing
-            .iter()
-            .map(u64::to_string)
-            .collect::<Vec<_>>()
-            .join(",")
-    );
-    let answer = http::get(&url)?;
-    if !answer.ok() {
-        // A missing icon is not a failed page: the tile draws without it and the
-        // grid keeps its shape.
-        return Ok(out);
+    // A hundred ids per call: the service refuses more, and one shelf stack can easily
+    // want several hundred. Chunking is what keeps a full catalogue page from being a
+    // single malformed URL.
+    for chunk in missing.chunks(PER_CALL_ICONS) {
+        budget.spend(Class::Thumbs)?;
+        let url = format!(
+            "{ICONS}{}&size=150x150&format=Png&isCircular=false",
+            chunk
+                .iter()
+                .map(u64::to_string)
+                .collect::<Vec<_>>()
+                .join(",")
+        );
+        let Ok(answer) = http::get(&url) else {
+            break;
+        };
+        if !answer.ok() {
+            // A missing icon is not a failed page: the tile draws without it and the
+            // grid keeps its shape.
+            break;
+        }
+        icons_into(&answer.body, cache, &mut out);
     }
-    let parsed: RawThumbs = serde_json::from_str(&answer.body).map_err(|e| {
-        LaunchError::new(
-            FailureCode::Internal,
-            format!("The icon answer was not the documented shape: {e}."),
-        )
-    })?;
+
+    Ok(out)
+}
+
+/// How many ids one icon call takes. Measured: 100 are accepted, and four of a hundred
+/// can come back empty for games whose icon was never rendered.
+const PER_CALL_ICONS: usize = 100;
+
+fn icons_into(body: &str, cache: &Cache, out: &mut BTreeMap<u64, String>) {
+    let Ok(parsed) = serde_json::from_str::<RawThumbs>(body) else {
+        return;
+    };
     for thumb in parsed.data {
         if thumb.image_url.is_empty() {
             continue;
@@ -740,7 +957,6 @@ fn icons(
         );
         out.insert(thumb.target_id, thumb.image_url);
     }
-    Ok(out)
 }
 
 /// Games and people for one query. One call, because the budget is four a minute.

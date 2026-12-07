@@ -38,6 +38,7 @@ import { LibraryScreen } from "../screens/Library";
 import { SearchScreen } from "../screens/Search";
 import { SessionsScreen } from "../screens/Sessions";
 import { StageScreen } from "../screens/Stage";
+import { UserScreen } from "../screens/User";
 import { VersionsScreen } from "../screens/Versions";
 
 const win = getCurrentWindow();
@@ -68,6 +69,7 @@ const TOOLS: { page: Page; label: string; icon: typeof Home; shortcut: string }[
 const SCREENS: Record<Page, ComponentType> = {
   home: HomeScreen,
   stage: StageScreen,
+  user: UserScreen,
   search: SearchScreen,
   library: LibraryScreen,
   sessions: SessionsScreen,

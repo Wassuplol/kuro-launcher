@@ -12,6 +12,7 @@ pub mod ledger;
 pub mod library;
 pub mod links;
 pub mod presence;
+mod profile;
 pub mod profiles;
 pub mod receipts;
 pub mod settings;
@@ -1644,9 +1645,28 @@ fn flags_revert(state: State<'_, AppState>) -> Result<Option<String>, LaunchErro
     flags::apply::revert(&state.data_root)
 }
 
+/// One page of the shelf catalogue behind Home and the charts.
+///
+/// No session: this endpoint answers anonymously, which is why the shelf stack can draw
+/// before anyone signs in.
+#[tauri::command]
+async fn discovery_explore(
+    state: State<'_, AppState>,
+    cursor: Option<String>,
+) -> Result<discovery::Explore, LaunchError> {
+    let budget = state.budget.clone();
+    let cache = state.cache.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        discovery::explore(&budget, &cache, cursor.as_deref())
+    })
+    .await
+    .map_err(|e| worker_failed(format!("The shelf catalogue was not read: {e}")))?
+}
+
 /// The home feed, hydrated into cards the grid can draw.
 ///
-/// Needs the session, because Roblox builds this feed for a signed-in account.
+/// Needs the session, because Roblox builds this feed for a signed-in account. The
+/// catalogue above does not, which is why Home no longer starts here.
 #[tauri::command]
 async fn discovery_home(state: State<'_, AppState>) -> Result<discovery::Feed, LaunchError> {
     let root = state.data_root.clone();
@@ -2071,6 +2091,36 @@ async fn stage_launch(
         shared: accounts.len() > 1,
         pads,
     })
+}
+
+// ---- a player's profile ----
+
+/// One account's page: who they are, who they are with, and what they made.
+///
+/// The session is optional here, and it buys presence for a user an anonymous caller
+/// cannot see. Everything else on the page is public, which is the point: a stranger's
+/// profile opens before anybody signs in.
+#[tauri::command]
+async fn user_profile(
+    state: State<'_, AppState>,
+    user: u64,
+) -> Result<profile::Profile, LaunchError> {
+    let root = state.data_root.clone();
+    let chosen = identity::load(&root).ok().and_then(|store| {
+        store
+            .default
+            .or_else(|| store.accounts.first().map(|account| account.user_id))
+    });
+    let cookie = chosen.and_then(|account| identity::cookie_for(&root, account).ok());
+
+    let budget = state.budget.clone();
+    let cache = state.cache.clone();
+
+    tauri::async_runtime::spawn_blocking(move || {
+        profile::profile(&budget, &cache, cookie.as_deref(), user)
+    })
+    .await
+    .map_err(|e| worker_failed(format!("The profile was not read: {e}")))?
 }
 
 // ---- the assistant ----
@@ -2660,6 +2710,7 @@ pub fn run() {
             strip_open,
             strip_close,
             discovery_home,
+            discovery_explore,
             discovery_search,
             discovery_game,
             discovery_servers,
@@ -2673,6 +2724,7 @@ pub fn run() {
             receipts_names,
             receipts_open,
             friends_roster,
+            user_profile,
             stage_view,
             stage_places,
             stage_launch,

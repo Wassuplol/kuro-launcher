@@ -2,37 +2,60 @@ import { toast } from "sonner";
 import { create } from "zustand";
 
 import { api, CommandError, detailOf } from "../lib/ipc";
-import type { DiscoveryFeed, GameDetail, GameServers } from "../lib/types";
+import type { GameDetail, GameServers, ShelfRow } from "../lib/types";
 
 /**
- * The home feed.
+ * The shelf catalogue, and the game detail it opens into.
  *
- * One load per app run unless the person asks again: the feed is 250 KB and a
- * hydration call per fifty ids, and the answer only changes every few minutes.
- * A failure is kept as words on the page, because a launcher that silently shows
- * an empty shelf is indistinguishable from one with nothing to show.
+ * Two very different budgets meet in this one store. The catalogue allows a hundred and
+ * twenty calls a minute and answers without a session, so a page of shelves is cheap and
+ * is kept for three minutes. The server list allows three, so it stays behind a tab and
+ * is never fetched on mount. They live together because opening a game and then reaching
+ * its servers is one gesture, and two stores would mean two failure states for it.
+ *
+ * A failure is kept as words on the page: a launcher that silently shows an empty shelf
+ * is indistinguishable from one with nothing to show.
  */
+type Problem = { message: string; detail?: string };
+
+/** The first page's request, so two callers share one answer instead of one empty return. */
+let inflight: Promise<void> | null = null;
+
 type DiscoveryState = {
-  feed: DiscoveryFeed | null;
+  shelves: ShelfRow[];
+  next: string | null;
   loading: boolean;
-  problem: { message: string; detail?: string } | null;
+  problem: Problem | null;
+  fetched: number;
+  cached: boolean;
+  note: string | null;
+  /** First page, or the next one. `force` re-reads from the top. */
   load: (force?: boolean) => Promise<void>;
+  loadMore: (quiet?: boolean) => Promise<void>;
+  /** Every remaining page, in order, without blocking the first paint. */
+  loadRest: () => Promise<void>;
+  streaming: boolean;
 
   detail: GameDetail | null;
   detailLoading: boolean;
-  detailProblem: { message: string; detail?: string } | null;
+  detailProblem: Problem | null;
   loadGame: (universe: number) => Promise<void>;
 
   servers: GameServers | null;
   serversLoading: boolean;
-  serversProblem: { message: string; detail?: string } | null;
+  serversProblem: Problem | null;
   loadServers: (place: number, force?: boolean) => Promise<void>;
 };
 
 export const useDiscovery = create<DiscoveryState>()((set, get) => ({
-  feed: null,
+  shelves: [],
+  next: null,
   loading: false,
   problem: null,
+  fetched: 0,
+  cached: false,
+  note: null,
+  streaming: false,
   detail: null,
   detailLoading: false,
   detailProblem: null,
@@ -41,22 +64,89 @@ export const useDiscovery = create<DiscoveryState>()((set, get) => ({
   serversProblem: null,
 
   load: async (force = false) => {
-    if (get().loading) return;
-    if (get().feed && !force) return;
+    // A second caller waits for the answer instead of being handed nothing. Returning
+    // early on an in-flight load is what let the background stream start before the first
+    // page existed, so the catalogue stopped at five shelves and looked complete.
+    if (inflight && !force) return inflight;
+    if (get().shelves.length > 0 && !force) return;
 
-    set({ loading: true });
+    const run = (async () => {
+      set({ loading: true });
+      try {
+        const page = await api.discoveryExplore(null);
+        set({
+          shelves: page.shelves,
+          next: page.next,
+          fetched: page.fetched,
+          cached: page.cached,
+          note: page.note ?? null,
+          loading: false,
+          problem: null,
+        });
+      } catch (value) {
+        const failure = value instanceof CommandError ? value : null;
+        const problem = {
+          message: failure?.message ?? "The shelf catalogue could not be read.",
+          detail: failure ? detailOf(failure.code, failure.action) : undefined,
+        };
+        set({ loading: false, problem });
+        if (failure) toast.error(failure.message, { description: detailOf(failure.code, failure.action) });
+      }
+    })();
+
+    inflight = run;
     try {
-      const feed = await api.discoveryHome();
-      set({ feed, loading: false, problem: null });
+      await run;
+    } finally {
+      inflight = null;
+    }
+  },
+
+  loadMore: async (quiet = false) => {
+    const token = get().next;
+    if (!token || (!quiet && get().loading)) return;
+
+    set(quiet ? { problem: null } : { loading: true, problem: null });
+    try {
+      const page = await api.discoveryExplore(token);
+      // A shelf that appears twice is one shelf: the catalogue can repeat a row across
+      // pages when the charts shift between the two calls.
+      const seen = new Set(get().shelves.map((shelf) => shelf.id));
+      set((state) => ({
+        shelves: [...state.shelves, ...page.shelves.filter((shelf) => !seen.has(shelf.id))],
+        next: page.next,
+        fetched: page.fetched,
+        loading: quiet ? state.loading : false,
+      }));
     } catch (value) {
       const failure = value instanceof CommandError ? value : null;
-      const problem = {
-        message: failure?.message ?? "The home feed could not be read.",
-        detail: failure ? detailOf(failure.code, failure.action) : undefined,
-      };
-      set({ loading: false, problem });
-      if (failure) toast.error(failure.message, { description: detailOf(failure.code, failure.action) });
+      set({
+        loading: false,
+        problem: {
+          message: failure?.message ?? "The next shelves could not be read.",
+          detail: failure ? detailOf(failure.code, failure.action) : undefined,
+        },
+      });
     }
+  },
+
+  /**
+   * The rest of the catalogue, four pages of it, in the background.
+   *
+   * The genre rows are on the third page, so a page that only reads the first would show
+   * five shelves and a genre bar that never arrives. Each page is one call against a
+   * hundred and twenty a minute, and every one of them is cached for three minutes.
+   */
+  loadRest: async () => {
+    if (get().streaming) return;
+    set({ streaming: true });
+    // Home fires both at mount. Without this the loop reads `next` before the first page
+    // has answered, sees null, and the catalogue quietly stops at five shelves.
+    if (get().shelves.length === 0) await get().load();
+    for (let page = 0; page < 8 && get().next && !get().problem; page += 1) {
+      await get().loadMore(true);
+    }
+    set({ streaming: false });
   },
 
   /** One game. Cheap enough to fetch again when the id changes, never on a timer. */

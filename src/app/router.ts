@@ -15,7 +15,7 @@ export const PAGES = [
  * Pages that need a target rather than a door: a game page is opened from a tile
  * with an id, so it is not in `PAGES` and gets no rail entry and no palette row.
  */
-export const DETAIL_PAGES = ["game"] as const;
+export const DETAIL_PAGES = ["game", "user"] as const;
 
 export type Page = (typeof PAGES)[number] | (typeof DETAIL_PAGES)[number];
 
@@ -31,6 +31,7 @@ export const PAGE_LABEL: Record<Page, string> = {
   flags: "Flags",
   versions: "Versions",
   game: "Game",
+  user: "Profile",
 };
 
 /**

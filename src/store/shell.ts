@@ -24,6 +24,8 @@ type ShellState = {
   pendingAuto: boolean;
   /** The game the detail page is showing, put there by the tile that opened it. */
   game: { universe: number; place: number } | null;
+  /** The account the profile page is showing, put there by the name that opened it. */
+  user: number | null;
   paletteOpen: boolean;
   settingsOpen: boolean;
   onboardingOpen: boolean;
@@ -38,6 +40,8 @@ type ShellState = {
   readLink: () => Promise<void>;
   clearPending: () => void;
   openGame: (universe: number, place: number) => void;
+  /** A name anywhere in the app opens that account's page. */
+  openUser: (user: number) => void;
   openPalette: () => void;
   closePalette: () => void;
   openSettings: () => void;
@@ -61,6 +65,7 @@ export const useShell = create<ShellState>()((set, get) => ({
   pendingAccount: null,
   pendingAuto: false,
   game: null,
+  user: null,
   paletteOpen: false,
   settingsOpen: false,
   onboardingOpen: false,
@@ -135,6 +140,11 @@ export const useShell = create<ShellState>()((set, get) => ({
   openGame: (universe, place) => {
     reflect("game");
     set({ game: { universe, place }, page: "game", paletteOpen: false, settingsOpen: false });
+  },
+
+  openUser: (user) => {
+    reflect("user");
+    set({ user, page: "user", paletteOpen: false, settingsOpen: false });
   },
 
   openPalette: () => set({ paletteOpen: true }),

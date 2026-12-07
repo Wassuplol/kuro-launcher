@@ -38,7 +38,8 @@ folder and run `sha256sum -c SHA256SUMS.txt` before running anything.
 
 | Works | Notes |
 |---|---|
-| **Home** | Roblox's discovery feed, hydrated into tiles: icon, name, players. Six across, live counts |
+| **Home** | Roblox's whole catalogue, and it needs no session: twenty-seven shelves across five pages, being the charts, the seventeen genre rows, the paid row and the music rows. Every card arrives complete (name, players, icon) in the same call, and sponsored tiles are dropped rather than drawn |
+| **Profile** | Any account's page: name, join date, description, friends and followers, the groups they are in with the role held in each, and what they published. Public, so a stranger opens before anybody signs in |
 | **Stage** | One pad per account on this machine, with the avatar Roblox renders for that account right now, lit when it can start and unlit when it is left off. A server can be picked from the place's public list, lowest ping first, and one press starts every lit pad in that exact instance. Two pads need the multi-instance lock, and the page says so before it needs it |
 | **Search** | Games and people from Roblox's index, one deliberate query at a time |
 | **Game page** | Description, visits, rating, max players, and the public server list on a tab |

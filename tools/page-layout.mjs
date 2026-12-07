@@ -125,8 +125,12 @@ const probe = `(() => {
   const column = scroller?.firstElementChild;
   if (!column) return { error: "no content column" };
 
-  const blocks = [...column.children]
+  const pinElement = main.querySelector("[data-pin]");
+
+const blocks = [...column.children]
     .filter((el) => {
+      // Chrome, not content: the one declared pin is checked on its own terms above.
+      if (el === pinElement) return false;
       const style = getComputedStyle(el);
       const box = el.getBoundingClientRect();
       return style.display !== "none" && box.height > 0;
@@ -146,9 +150,20 @@ const probe = `(() => {
   // leaves behind. Absolute is only wrong when the element is a block itself
   // (a direct child of the column), because an icon placed inside a field is
   // ordinary layout.
+  // One declared pin per page is allowed, and it has to say so out loud. The genre rail on
+  // Home is the case: a page twenty-five rows long needs a map that stays reachable, and a
+  // silent sticky is how leftovers used to hide. Anything else pinned under main still
+  // fails this check.
+  const pin = pinElement;
+  const pinIsSound =
+    pin !== null &&
+    getComputedStyle(pin).position === "sticky" &&
+    getComputedStyle(pin).top === "0px";
+
   const pinned = [...main.querySelectorAll("*")]
     .filter((el) => {
       const position = getComputedStyle(el).position;
+      if (el === pin && pinIsSound) return false;
       if (position === "sticky" || position === "fixed") return true;
       return position === "absolute" && el.parentElement === column;
     })

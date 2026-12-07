@@ -491,6 +491,46 @@ export type StagePad = {
   default: boolean;
 };
 
+/** One group, and what this account is inside it. */
+export type ProfileGroup = {
+  id: number;
+  name: string;
+  role: string;
+  members: number;
+  emblem: string | null;
+};
+
+/** One place this account made. */
+export type ProfileCreation = {
+  universe: number;
+  place: number;
+  name: string;
+  visits: number;
+  icon: string | null;
+};
+
+/** One account's page. Everything but badges is public. */
+export type Profile = {
+  user: number;
+  name: string;
+  display: string;
+  description: string;
+  /** ISO 8601, as Roblox wrote it. */
+  created: string;
+  verified: boolean;
+  banned: boolean;
+  friends: number;
+  followers: number;
+  following: number;
+  body: string | null;
+  headshot: string | null;
+  presence: Presence;
+  groups: ProfileGroup[];
+  creations: ProfileCreation[];
+  wearing: number;
+  note?: string;
+};
+
 export type StageView = {
   pads: StagePad[];
   fetched: number;
@@ -558,6 +598,28 @@ export type GameCard = {
   icon: string | null;
   /** Paid access in Robux. Null or absent means free. */
   price?: number | null;
+};
+
+/**
+ * One shelf in the catalogue behind Home and the charts. Unlike a feed section, the cards
+ * arrive complete: the name, the player count and the icon all come from the same call.
+ */
+export type ShelfRow = {
+  id: string;
+  title: string;
+  /** The sentence Roblox writes about the shelf, when it writes one. */
+  info?: string | null;
+  treatment: string;
+  games: GameCard[];
+};
+
+export type Explore = {
+  shelves: ShelfRow[];
+  /** The token for the next page of shelves, or null on the last one. */
+  next: string | null;
+  fetched: number;
+  cached: boolean;
+  note?: string;
 };
 
 export type FeedSection = {

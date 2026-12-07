@@ -34,6 +34,7 @@ import type {
   PlayLog,
   Played,
   PresenceView,
+  Profile,
   PrunePlan,
   PruneResult,
   QuickLoginAttempt,
@@ -41,7 +42,7 @@ import type {
   Receipt,
   Roster,
   Settings,
-  Shelf,
+  Shelf, Explore,
   Squad,
   StagePlace,
   StageView,
@@ -198,6 +199,9 @@ export const api = {
   stripClose: () => call<void>("strip_close"),
 
   discoveryHome: () => call<DiscoveryFeed>("discovery_home"),
+  /** One page of the shelf catalogue. No session needed. */
+  discoveryExplore: (cursor?: string | null) =>
+    call<Explore>("discovery_explore", { cursor: cursor ?? null }),
   discoverySearch: (term: string, people: boolean) =>
     call<DiscoverySearch>("discovery_search", { term, people }),
   discoveryBudget: () => call<[string, number, number][]>("discovery_budget"),
@@ -224,6 +228,9 @@ export const api = {
 
   /** The friend list with names, faces and live presence. Needs an account. */
   friendsRoster: () => call<Roster>("friends_roster"),
+
+  /** One account's page. The session is optional; badges are the only part it buys. */
+  userProfile: (user: number) => call<Profile>("user_profile", { user }),
 
   /** The pads: every account on this machine, its figure, and what it is doing. */
   stageView: () => call<StageView>("stage_view"),
