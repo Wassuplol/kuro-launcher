@@ -1,6 +1,7 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useHotkeys } from "react-hotkeys-hook";
 import {
+  CircleUserRound,
   History,
   Home,
   Library,
@@ -160,14 +161,21 @@ function NavItem({
 }
 
 /**
- * The account this machine would launch as, with the balance on it.
+ * The account this machine would launch as, and the balance on it.
  *
- * The face comes from the profile call the Profile page already makes, so the card costs
- * one request and knows what the rest of the app knows. An unknown balance is a dash,
- * never a zero: the two mean different things and only one of them is true.
+ * Masked by default. The face and the name are somebody's, and a window that is
+ * screenshotted, streamed or handed across a desk should not open by announcing whose it
+ * is. Off, the row says how many accounts are saved and what they are worth, which is the
+ * part that belongs to the window rather than to the person. Settings turns it on, and
+ * nothing is fetched while it is off.
+ *
+ * The face, when it is on, comes from the profile call the Profile page already makes, so
+ * the card costs one request and knows what the rest of the app knows. An unknown balance
+ * is a dash, never a zero: the two mean different things and only one of them is true.
  */
 function AccountCard({ collapsed }: { collapsed: boolean }) {
   const go = useShell((state) => state.go);
+  const showAccounts = useShell((state) => state.showAccounts);
   const [accounts, setAccounts] = useState<AccountView[] | null>(null);
   const [robux, setRobux] = useState<number | null>(null);
   const [face, setFace] = useState<string | null>(null);
@@ -197,7 +205,7 @@ function AccountCard({ collapsed }: { collapsed: boolean }) {
   const userId = account?.userId ?? null;
 
   useEffect(() => {
-    if (userId === null) {
+    if (userId === null || !showAccounts) {
       setFace(null);
       return;
     }
@@ -211,13 +219,29 @@ function AccountCard({ collapsed }: { collapsed: boolean }) {
     return () => {
       alive = false;
     };
-  }, [userId]);
+  }, [userId, showAccounts]);
+
+  const money =
+    robux === null ? "R$ -" : `R$ ${robux.toLocaleString()}`;
+
+  // What the row says when it is not allowed to say who.
+  const count = accounts?.length ?? 0;
+  const title =
+    accounts === null
+      ? "Your accounts"
+      : count === 0
+        ? "Add an account"
+        : showAccounts
+          ? (account?.display ?? "Your accounts")
+          : `${count} ${count === 1 ? "account" : "accounts"}`;
+  const under =
+    accounts === null ? "" : count === 0 ? "No session here" : money;
 
   return (
     <button
       type="button"
       onClick={() => go("accounts")}
-      title={account ? `${account.display} (${account.name})` : "No account yet"}
+      title={showAccounts && account ? `${account.display} (${account.name})` : "Your accounts"}
       className={cn(
         "ui mb-1 flex w-full items-center gap-2.5 rounded-[7px] py-1.5 hover:bg-white/[0.045]",
         collapsed ? "justify-center px-0" : "px-2",
@@ -226,18 +250,18 @@ function AccountCard({ collapsed }: { collapsed: boolean }) {
       <span className="grid h-[26px] w-[26px] shrink-0 place-items-center overflow-hidden rounded-[6px] bg-raised text-[11px] font-semibold text-muted ring-1 ring-white/8">
         {face ? (
           <img src={face} alt="" className="h-full w-full object-cover" />
-        ) : (
+        ) : showAccounts ? (
           (account?.display.slice(0, 1).toUpperCase() ?? "?")
+        ) : (
+          // A person, not a particular person: the row is still an account, it just is
+          // not somebody's.
+          <CircleUserRound size={13} strokeWidth={1.7} className="text-[var(--dim)]" />
         )}
       </span>
       {collapsed ? null : (
         <span className="min-w-0 text-left">
-          <span className="block truncate text-[12px] text-body">
-            {account?.display ?? "Not signed in"}
-          </span>
-          <span className="num block truncate text-[10.5px] text-[var(--dim)]">
-            {account ? (robux === null ? "R$ -" : `R$ ${robux.toLocaleString()}`) : "Add an account"}
-          </span>
+          <span className="block truncate text-[12px] text-body">{title}</span>
+          <span className="num block truncate text-[10.5px] text-[var(--dim)]">{under}</span>
         </span>
       )}
     </button>

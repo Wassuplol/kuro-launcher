@@ -34,6 +34,13 @@ type ShellState = {
   /** Whether the sidebar is showing its labels or only its glyphs. */
   sideOpen: boolean;
   toggleSide: () => void;
+  /**
+   * Whether the sidebar names the account it would launch as, with the face Roblox
+   * renders for it. Off by default: a window that is screenshotted, streamed or handed
+   * to somebody should not open by announcing whose it is.
+   */
+  showAccounts: boolean;
+  toggleAccounts: () => void;
 
   boot: () => Promise<void>;
   go: (page: Page) => void;
@@ -67,12 +74,22 @@ type ShellState = {
  * not a launch preference: nothing in Rust needs to know how wide the window's furniture is.
  */
 const SIDE_KEY = "kuro.sidebar";
+const ACCOUNTS_KEY = "kuro.accounts";
 
 function rememberedSide(): boolean {
   try {
     return window.localStorage.getItem(SIDE_KEY) !== "closed";
   } catch {
     return true;
+  }
+}
+
+/** Masked unless somebody asks: the safer of the two answers to an unasked question. */
+function rememberedAccounts(): boolean {
+  try {
+    return window.localStorage.getItem(ACCOUNTS_KEY) === "shown";
+  } catch {
+    return false;
   }
 }
 
@@ -92,6 +109,7 @@ export const useShell = create<ShellState>()((set, get) => ({
   onboardingOpen: false,
   assistantOpen: false,
   sideOpen: rememberedSide(),
+  showAccounts: rememberedAccounts(),
 
   boot: async () => {
     try {
@@ -178,6 +196,17 @@ export const useShell = create<ShellState>()((set, get) => ({
         // A webview with storage turned off keeps the toggle for this session only.
       }
       return { sideOpen };
+    }),
+
+  toggleAccounts: () =>
+    set((state) => {
+      const showAccounts = !state.showAccounts;
+      try {
+        window.localStorage.setItem(ACCOUNTS_KEY, showAccounts ? "shown" : "hidden");
+      } catch {
+        // A webview with storage turned off keeps the choice for this session only.
+      }
+      return { showAccounts };
     }),
 
   openPalette: () => set({ paletteOpen: true }),

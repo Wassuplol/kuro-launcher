@@ -35,8 +35,19 @@ export function App() {
     // the destination, then hands the window back at the opening scene's size.
     // A read during setup would get the config default instead, because the
     // plugin restores after the window is created.
-    const width = Math.max(window.innerWidth, 920);
-    const height = Math.max(window.innerHeight, 620);
+    // A client is not a dialog: it opens wide enough for six tiles across instead of
+    // restoring a size that leaves the catalogue four to a row. The floor is a share of
+    // the screen rather than a number, so a small panel still gets a window that fits.
+    const avail = {
+      width: window.screen.availWidth || 1920,
+      height: window.screen.availHeight || 1080,
+    };
+    const floor = {
+      width: Math.min(1320, Math.round(avail.width * 0.78)),
+      height: Math.min(820, Math.round(avail.height * 0.82)),
+    };
+    const width = Math.max(window.innerWidth, floor.width);
+    const height = Math.max(window.innerHeight, floor.height);
     setTarget({ width, height });
 
     void api.windowOpen(520, 360).catch(() => undefined);

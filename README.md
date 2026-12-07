@@ -77,10 +77,6 @@ folder and run `sha256sum -c SHA256SUMS.txt` before running anything.
 </p>
 
 <p align="center">
-  <img src="assets/stage.webp" alt="The Stage: one pad per account, the avatar Roblox renders now, and one press that hands every lit pad the same destination" width="100%">
-</p>
-
-<p align="center">
   <img src="assets/game.webp" alt="A game page: the icon at full size, its access and actions, four facts on a ruled strip, and tabs with an underline" width="100%">
 </p>
 

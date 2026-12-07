@@ -36,6 +36,8 @@ export function SettingsPanel() {
   const resetSettings = useShell((state) => state.resetSettings);
   const go = useShell((state) => state.go);
   const bootFailed = useShell((state) => state.bootFailed);
+  const showAccounts = useShell((state) => state.showAccounts);
+  const toggleAccounts = useShell((state) => state.toggleAccounts);
 
   const [link, setLink] = useState<LinkState | null>(null);
   const [linkBusy, setLinkBusy] = useState(false);
@@ -198,7 +200,7 @@ export function SettingsPanel() {
           {settings ? (
             <>
               <Section title="You">
-            <Row label="Name" hint="Shown in the greeting on Home.">
+            <Row label="Name" hint="Shown in the intro.">
               <input
                 value={name}
                 maxLength={24}
@@ -212,6 +214,19 @@ export function SettingsPanel() {
                 placeholder="you"
                 aria-label="Your name"
                 className="ui h-8 w-[160px] rounded-control border border-white/10 bg-raised px-2.5 text-[13px] text-body placeholder:text-muted focus:border-gold/60 focus:outline-none"
+              />
+            </Row>
+
+            {/* The one place the window would name somebody. Off by default: a window that
+                is screenshotted or streamed should not announce whose it is. */}
+            <Row
+              label="Show my accounts"
+              hint="Your face and name in the sidebar. Off, the row says how many are saved."
+            >
+              <Toggle
+                label="Show my accounts in the window"
+                checked={showAccounts}
+                onCheckedChange={() => toggleAccounts()}
               />
             </Row>
 

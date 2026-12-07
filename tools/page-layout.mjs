@@ -253,6 +253,30 @@ async function settle() {
   throw new Error("the page never settled");
 }
 
+/**
+ * Waits for the window to stop resizing.
+ *
+ * A reload replays the opening, and the opening grows the window. Geometry read while the
+ * window is still growing is the geometry of a different page: one run measured the game
+ * column at 59-1101 on a window that ended at 244-1286, because the shot was taken during
+ * the growth. `settle()` waits for the DOM; this waits for the frame it is drawn in.
+ */
+async function settledWindow() {
+  let previous = null;
+  let stable = 0;
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    const size = await evaluate(`innerWidth + "x" + innerHeight`);
+    if (size === previous) {
+      stable += 1;
+      if (stable >= 3) return;
+    } else {
+      previous = size;
+      stable = 0;
+    }
+  }
+}
+
 const label = (page) => LABELS[page] ?? page;
 
 for (const page of PAGES) {
@@ -338,6 +362,7 @@ for (const page of PAGES) {
 // One page is not on the rail: a game is opened from a tile, so it is reached the
 // way a person reaches it, and measured the same way.
 await evaluate(`(() => { location.hash = "#/home"; location.reload(); "ok" })()`);
+await settledWindow();
 await settle();
 // The feed is a network call, so the tiles arrive after the page: wait for one
 // instead of measuring the skeleton and reporting that there is nothing to open.
