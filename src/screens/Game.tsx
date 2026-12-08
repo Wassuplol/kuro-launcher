@@ -121,6 +121,13 @@ export function GameScreen() {
   const total = detail ? detail.upVotes + detail.downVotes : 0;
   const ratio = detail && total > 0 ? Math.round((detail.upVotes / total) * 100) : null;
 
+  // The list says "lowest ping first", so it is sorted here rather than trusted:
+  // Roblox answers in its own order, and a measured run arrived 49, 79, 53, 130. A
+  // server that did not report a ping sorts last instead of first.
+  const ordered = [...(servers?.list ?? [])].sort(
+    (left, right) => (left.ping || Number.POSITIVE_INFINITY) - (right.ping || Number.POSITIVE_INFINITY),
+  );
+
   return (
     <PageFrame
       wide
@@ -333,7 +340,7 @@ export function GameScreen() {
             <div className="px-3.5 py-3 text-[12px] text-danger">{serversProblem.message}</div>
           ) : null}
 
-          {servers?.list.map((server) => (
+          {ordered.map((server) => (
             <div
               key={server.id}
               className="flex items-center justify-between gap-3 border-b border-white/6 px-3.5 py-2.5 last:border-b-0"
