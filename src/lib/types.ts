@@ -669,6 +669,8 @@ export type GameDetail = {
   upVotes: number;
   downVotes: number;
   icon: string | null;
+  /** How many accounts starred it. Null when the count could not be read. */
+  favourites?: number | null;
   fetched: number;
   cached: boolean;
 };
@@ -684,6 +686,51 @@ export type GameServer = {
 export type GameServers = {
   place: number;
   list: GameServer[];
+  fetched: number;
+  cached: boolean;
+};
+
+/** One badge a game hands out, with the icon Roblox renders for it. */
+export type GameBadge = {
+  id: number;
+  name: string;
+  description: string;
+  icon: string | null;
+  /** How many accounts hold it. */
+  awarded: number;
+};
+
+export type GameBadges = {
+  universe: number;
+  list: GameBadge[];
+  /** True when the game has more badges than the twenty-five asked for. */
+  more: boolean;
+  fetched: number;
+  cached: boolean;
+};
+
+/** A private server this account owns for the open game. */
+export type GamePrivateServer = {
+  id: string;
+  name: string | null;
+  owner: string | null;
+  playing: number;
+  maxPlayers: number;
+};
+
+export type GamePrivates = {
+  place: number;
+  /** Roblox's own answer to "does this game offer private servers at all". */
+  enabled: boolean | null;
+  list: GamePrivateServer[];
+  fetched: number;
+  cached: boolean;
+};
+
+/** What Roblox recommends after this game, for the signed-in account. */
+export type GameSimilar = {
+  universe: number;
+  games: GameCard[];
   fetched: number;
   cached: boolean;
 };

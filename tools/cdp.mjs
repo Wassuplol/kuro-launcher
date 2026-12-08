@@ -93,6 +93,53 @@ try {
     const shot = await session.send("Page.captureScreenshot", { format: "png" });
     writeFileSync(target, Buffer.from(shot.data, "base64"));
     console.log(`saved ${target}`);
+  } else if (command === "tall") {
+    // The whole page in one picture: the viewport is stretched to the scroll
+    // container's own height and captured. Height is measured twice, because
+    // widening the viewport reflows the page and the first answer is too short.
+    // For a still frame only — anything fixed would stretch with it.
+    const target = rest[0];
+    const wanted = Number(rest[1] ?? 0);
+    const measure = `(() => {
+      const el = Array.from(document.querySelectorAll('*'))
+        .filter(e => e.scrollHeight > e.clientHeight + 20 && e.clientHeight > 300)
+        .sort((a, b) => b.scrollHeight - a.scrollHeight)[0];
+      return {
+        width: innerWidth,
+        height: Math.min((el ? el.scrollHeight : document.documentElement.scrollHeight) + 8, 4000),
+      };
+    })()`;
+
+    const first = await session.send("Runtime.evaluate", {
+      expression: measure,
+      returnByValue: true,
+    });
+    const width = wanted || first.result.value.width;
+    let height = first.result.value.height;
+
+    for (let pass = 0; pass < 4; pass++) {
+      await session.send("Emulation.setDeviceMetricsOverride", {
+        width,
+        height,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      const again = await session.send("Runtime.evaluate", {
+        expression: measure,
+        returnByValue: true,
+      });
+      if (again.result.value.height <= height) break;
+      height = again.result.value.height;
+    }
+
+    const shot = await session.send("Page.captureScreenshot", {
+      format: "png",
+      captureBeyondViewport: true,
+    });
+    await session.send("Emulation.clearDeviceMetricsOverride");
+    writeFileSync(target, Buffer.from(shot.data, "base64"));
+    console.log(`saved ${target} ${width}x${height}`);
   } else if (command === "type") {
     const [selector, ...words] = rest;
     await session.send("Runtime.evaluate", {

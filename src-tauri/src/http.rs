@@ -107,6 +107,16 @@ pub fn get(url: &str) -> Result<Answer, LaunchError> {
     finish(agent(Duration::from_secs(15)).get(url).call())
 }
 
+/// A GET that carries headers — the session cookie, mostly — and still comes back
+/// as an `Answer`, so callers do not carry ureq's response type around.
+pub fn get_with(url: &str, headers: &[(&str, &str)]) -> Result<Answer, LaunchError> {
+    let mut request = agent(Duration::from_secs(15)).get(url);
+    for (name, value) in headers {
+        request = request.header(*name, *value);
+    }
+    finish(request.call())
+}
+
 /// A GET that keeps the bytes, for images and packages rather than JSON.
 pub fn get_bytes(url: &str) -> Result<(u16, Vec<u8>), LaunchError> {
     let response = agent(Duration::from_secs(20))

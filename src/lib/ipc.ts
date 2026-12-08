@@ -18,7 +18,10 @@ import type {
   FlagStore,
   FlagsView,
   GameDetail,
+  GameBadges,
+  GamePrivates,
   GameServers,
+  GameSimilar,
   GpuPin,
   HandoverState,
   ImportedFlags,
@@ -209,6 +212,13 @@ export const api = {
   /** The sixteen by nine art Roblox renders for a game page. Null when it has none. */
   gameHero: (universe: number) => call<string | null>("game_hero", { universe }),
   discoveryServers: (place: number) => call<GameServers>("discovery_servers", { place }),
+  /** The badges a game hands out. Public, so no session is involved. */
+  discoveryBadges: (universe: number) => call<GameBadges>("discovery_badges", { universe }),
+  /** What Roblox recommends after a game. Filled only for a signed-in account. */
+  discoverySimilar: (universe: number) => call<GameSimilar>("discovery_similar", { universe }),
+  /** The private servers this account owns. Nine calls a minute, so asked once. */
+  discoveryPrivateServers: (universe: number, place: number) =>
+    call<GamePrivates>("discovery_private_servers", { universe, place }),
 
   /** One page of the account's favourites. Public data: no session needed. */
   libraryFavorites: (userId: number, cursor: string | null) =>

@@ -1754,6 +1754,69 @@ async fn discovery_servers(
         .map_err(|e| worker_failed(format!("The server list was not read: {e}")))?
 }
 
+/// The badges under a game's description. Anonymous, so no session is needed and
+/// none is sent.
+#[tauri::command]
+async fn discovery_badges(
+    state: State<'_, AppState>,
+    universe: u64,
+) -> Result<discovery::Badges, LaunchError> {
+    let budget = state.budget.clone();
+    let cache = state.cache.clone();
+    tauri::async_runtime::spawn_blocking(move || discovery::badges(&budget, &cache, universe))
+        .await
+        .map_err(|e| worker_failed(format!("The badge list was not read: {e}")))?
+}
+
+/// What Roblox recommends after a game. Chosen by the account, so the default
+/// account's session is used when there is one.
+#[tauri::command]
+async fn discovery_similar(
+    state: State<'_, AppState>,
+    universe: u64,
+) -> Result<discovery::Similar, LaunchError> {
+    let root = state.data_root.clone();
+    let cookie = identity::load(&root).ok().and_then(|store| {
+        let user = store
+            .default
+            .or_else(|| store.accounts.first().map(|a| a.user_id))?;
+        identity::cookie_for(&root, user).ok()
+    });
+    let budget = state.budget.clone();
+    let cache = state.cache.clone();
+
+    tauri::async_runtime::spawn_blocking(move || {
+        discovery::similar(&budget, &cache, cookie.as_deref(), universe)
+    })
+    .await
+    .map_err(|e| worker_failed(format!("The recommendations were not read: {e}")))?
+}
+
+/// The private servers this account owns for a place, and whether the game offers
+/// them at all. Nine calls a minute, so the page asks once and keeps the answer.
+#[tauri::command]
+async fn discovery_private_servers(
+    state: State<'_, AppState>,
+    universe: u64,
+    place: u64,
+) -> Result<discovery::Privates, LaunchError> {
+    let root = state.data_root.clone();
+    let cookie = identity::load(&root).ok().and_then(|store| {
+        let user = store
+            .default
+            .or_else(|| store.accounts.first().map(|a| a.user_id))?;
+        identity::cookie_for(&root, user).ok()
+    });
+    let budget = state.budget.clone();
+    let cache = state.cache.clone();
+
+    tauri::async_runtime::spawn_blocking(move || {
+        discovery::private_servers(&budget, &cache, cookie.as_deref(), universe, place)
+    })
+    .await
+    .map_err(|e| worker_failed(format!("The private servers were not read: {e}")))?
+}
+
 /// One page of the account's favourites, hydrated into the same cards every other
 /// grid draws. Favourites are public, so this does not need the session.
 #[tauri::command]
@@ -2274,6 +2337,8 @@ fn discovery_budget(state: State<'_, AppState>) -> Vec<(String, usize, usize)> {
         discovery::Class::Search,
         discovery::Class::Games,
         discovery::Class::Servers,
+        discovery::Class::Badges,
+        discovery::Class::Private,
         discovery::Class::Thumbs,
         discovery::Class::Library,
         discovery::Class::Friends,
@@ -2737,6 +2802,9 @@ pub fn run() {
             discovery_search,
             discovery_game,
             discovery_servers,
+            discovery_badges,
+            discovery_similar,
+            discovery_private_servers,
             discovery_budget,
             library_favorites,
             game_hero,

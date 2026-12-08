@@ -23,6 +23,7 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 
 use crate::error::{FailureCode, LaunchError};
 use crate::http;
@@ -55,9 +56,17 @@ pub enum Class {
     /// The shelf catalogue behind Home and the charts. Measured 2026-12-07:
     /// `x-ratelimit-limit: 120, 120;w=60`, and it answers without a session.
     Explore,
+    /// A game's badges and their icons. Measured 2026-12-07 on both hosts:
+    /// `x-ratelimit-limit: 100, 100;w=60`, anonymously. `limit` only accepts
+    /// 10, 25, 50 or 100, so twenty-five is the shape a page can ask for.
+    Badges,
     Search,
     Games,
     Servers,
+    /// The private servers one account owns for a place, and whether the game
+    /// allows them. Measured 2026-12-07 from the 401: `x-ratelimit-limit: 9, 9;w=60`,
+    /// the tightest ceiling in the app, which is why this sits behind its own tab.
+    Private,
     Thumbs,
     Library,
     Friends,
@@ -71,12 +80,14 @@ impl Class {
         match self {
             Class::Feed => 30,
             Class::Explore => 120,
+            Class::Badges => 100,
             Class::Search => 4,
             Class::Games => 60,
             // Measured: the public server list is the most expensive call on the
             // surface, three a minute. A page that fetches it on mount spends the
             // minute before anyone asks for it.
             Class::Servers => 3,
+            Class::Private => 9,
             Class::Thumbs => 500,
             // Measured on `favorite/games`: `x-ratelimit-limit: 200, 200;w=60`.
             Class::Library => 200,
@@ -95,9 +106,11 @@ impl Class {
         match self {
             Class::Feed => "the home feed",
             Class::Explore => "the shelf catalogue",
+            Class::Badges => "badges",
             Class::Search => "search",
             Class::Games => "game details",
             Class::Servers => "the server list",
+            Class::Private => "private servers",
             Class::Thumbs => "thumbnails",
             Class::Library => "your favourites",
             Class::Friends => "your friend list",
@@ -387,7 +400,7 @@ struct Detail {
     price: Option<u64>,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GameCard {
     pub universe: u64,
@@ -447,6 +460,10 @@ pub struct GameDetail {
     pub icon: Option<String>,
     /// Paid access in Robux, when the game has one.
     pub price: Option<u64>,
+    /// Roblox's own count for the star. Anonymous, and absent when the count call
+    /// failed: a zero from a failure must not be printed as a zero the game earned.
+    #[serde(default)]
+    pub favourites: Option<u64>,
     pub fetched: u64,
     pub cached: bool,
 }
@@ -1212,6 +1229,7 @@ pub fn game(
 
     let (up_votes, down_votes) = votes(budget, cache, universe);
     let icons = icons(budget, cache, &[universe]).unwrap_or_default();
+    let favourites = favourites_count(budget, cache, universe);
 
     let detail = GameDetail {
         universe,
@@ -1229,6 +1247,7 @@ pub fn game(
         down_votes,
         icon: icons.get(&universe).cloned(),
         price: raw.price.filter(|price| *price > 0),
+        favourites,
         fetched: now(),
         cached,
     };
@@ -1604,6 +1623,553 @@ pub fn favorites(
     })
 }
 
+// ---- the rest of a game's page ----
+
+/// A game's badges and their icons.
+///
+/// Measured 2026-12-07: `badges.roblox.com/v1/universes/{id}/badges` answers
+/// anonymously at `100, 100;w=60`, and its `limit` accepts only 10, 25, 50 or 100 —
+/// anything else is a 400 naming the allowed values. Twenty-five is one call and
+/// fills a strip; the icons are a second call to the thumbnail host, keyed by badge
+/// id rather than by image id, and the same hundred a minute covers it.
+const BADGES: &str = "https://badges.roblox.com/v1/universes/";
+const BADGE_ICONS: &str = "https://thumbnails.roblox.com/v1/badges/icons?badgeIds=";
+
+/// Recommendations. Measured 2026-12-07: this answers `200` with an empty `games`
+/// array to anyone without a session, which is why the section is never drawn
+/// signed out — an empty row would read as "no games resemble this one".
+const RECOMMEND: &str = "https://games.roblox.com/v1/games/recommendations/game/";
+
+/// The servers one account owns, and whether the game offers them at all.
+const PRIVATE: &str = "https://games.roblox.com/v1/games/";
+const PRIVATE_ON: &str = "https://games.roblox.com/v1/private-servers/enabled-in-universe/";
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GameBadge {
+    pub id: u64,
+    pub name: String,
+    pub description: String,
+    pub icon: Option<String>,
+    pub awarded: u64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Badges {
+    pub universe: u64,
+    pub list: Vec<GameBadge>,
+    /// True when the game has more badges than the strip asked for. A site with a
+    /// page per badge list would page; this page says how many it is showing.
+    pub more: bool,
+    pub fetched: u64,
+    pub cached: bool,
+}
+
+#[derive(Deserialize)]
+struct RawBadges {
+    #[serde(default)]
+    data: Vec<RawBadge>,
+    #[serde(default, rename = "nextPageCursor")]
+    next: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawBadge {
+    id: u64,
+    #[serde(default)]
+    name: String,
+    #[serde(default)]
+    display_name: Option<String>,
+    #[serde(default)]
+    description: Option<String>,
+    #[serde(default)]
+    display_description: Option<String>,
+    #[serde(default)]
+    statistics: Option<RawBadgeStats>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawBadgeStats {
+    #[serde(default)]
+    awarded_count: u64,
+}
+
+/// The badges for one universe, newest first.
+pub fn badges(budget: &Budget, cache: &Cache, universe: u64) -> Result<Badges, LaunchError> {
+    let key = format!("badges:{universe}");
+    let cached = cache.get(&key).is_some();
+
+    if let Some(body) = cache.get(&key) {
+        if let Ok(held) = serde_json::from_str::<Badges>(&body) {
+            return Ok(Badges { cached, ..held });
+        }
+    }
+
+    budget.spend(Class::Badges)?;
+    let url = format!("{BADGES}{universe}/badges?limit=25&sortOrder=Desc&languageCode=en_us");
+    let answer = http::get(&url).map_err(|e| {
+        LaunchError::new(
+            FailureCode::Network,
+            format!("The badge list could not be read: {e}."),
+        )
+        .with_action("Try again")
+    })?;
+    if !answer.ok() {
+        return Err(LaunchError::new(
+            FailureCode::Network,
+            format!(
+                "The badge list answered {}: {}",
+                answer.status,
+                answer.reason()
+            ),
+        )
+        .with_action("Try again"));
+    }
+
+    let parsed: RawBadges = serde_json::from_str(&answer.body).map_err(|e| {
+        LaunchError::new(
+            FailureCode::Internal,
+            format!("The badge list was not the documented shape: {e}."),
+        )
+    })?;
+
+    let ids: Vec<u64> = parsed.data.iter().map(|badge| badge.id).collect();
+    let icons = badge_icons(budget, cache, &ids).unwrap_or_default();
+
+    let list: Vec<GameBadge> = parsed
+        .data
+        .into_iter()
+        .map(|badge| {
+            let name = badge
+                .display_name
+                .filter(|name| !name.trim().is_empty())
+                .unwrap_or(badge.name);
+            let description = badge
+                .display_description
+                .filter(|text| !text.trim().is_empty())
+                .or(badge.description)
+                .unwrap_or_default();
+            let awarded = badge
+                .statistics
+                .map(|statistics| statistics.awarded_count)
+                .unwrap_or(0);
+            GameBadge {
+                icon: icons.get(&badge.id).cloned(),
+                id: badge.id,
+                name,
+                description,
+                awarded,
+            }
+        })
+        .collect();
+
+    let answer = Badges {
+        universe,
+        more: parsed.next.is_some(),
+        list,
+        fetched: now(),
+        cached,
+    };
+    cache.put(
+        &key,
+        &serde_json::to_string(&answer).unwrap_or_default(),
+        Duration::from_secs(300),
+    );
+    Ok(answer)
+}
+
+/// Badge icons, one call for the whole strip, each URL kept for an hour.
+fn badge_icons(
+    budget: &Budget,
+    cache: &Cache,
+    ids: &[u64],
+) -> Result<BTreeMap<u64, String>, LaunchError> {
+    let mut out = BTreeMap::new();
+    let mut missing = Vec::new();
+    for id in ids {
+        match cache.get(&format!("badgeicon:{id}")) {
+            Some(url) => {
+                out.insert(*id, url);
+            }
+            None => missing.push(*id),
+        }
+    }
+    if missing.is_empty() {
+        return Ok(out);
+    }
+
+    for chunk in missing.chunks(GAMES_PER_CALL) {
+        budget.spend(Class::Badges)?;
+        let url = format!(
+            "{BADGE_ICONS}{}&size=150x150&format=Png",
+            chunk
+                .iter()
+                .map(u64::to_string)
+                .collect::<Vec<_>>()
+                .join(",")
+        );
+        let answer = http::get(&url)?;
+        if !answer.ok() {
+            continue;
+        }
+        let Ok(parsed) = serde_json::from_str::<RawThumbs>(&answer.body) else {
+            continue;
+        };
+        for thumb in parsed.data {
+            if thumb.image_url.is_empty() {
+                continue;
+            }
+            cache.put(
+                &format!("badgeicon:{}", thumb.target_id),
+                &thumb.image_url,
+                Duration::from_secs(3600),
+            );
+            out.insert(thumb.target_id, thumb.image_url);
+        }
+    }
+    Ok(out)
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawFavouriteCount {
+    #[serde(default)]
+    favorites_count: u64,
+}
+
+/// How many accounts have starred this game.
+///
+/// Unknown rather than zero when the call fails: "0 favourites" is a statement
+/// about the game, and a failed request is not entitled to make it.
+pub fn favourites_count(budget: &Budget, cache: &Cache, universe: u64) -> Option<u64> {
+    let key = format!("favcount:{universe}");
+    if let Some(body) = cache.get(&key) {
+        return body.parse::<u64>().ok();
+    }
+
+    if budget.spend(Class::Games).is_err() {
+        return None;
+    }
+    let Ok(answer) = http::get(&format!("{PRIVATE}{universe}/favorites/count")) else {
+        return None;
+    };
+    if !answer.ok() {
+        return None;
+    }
+    let parsed: RawFavouriteCount = serde_json::from_str(&answer.body).ok()?;
+    cache.put(
+        &key,
+        &parsed.favorites_count.to_string(),
+        Duration::from_secs(300),
+    );
+    Some(parsed.favorites_count)
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Similar {
+    pub universe: u64,
+    pub games: Vec<GameCard>,
+    pub fetched: u64,
+    pub cached: bool,
+}
+
+/// What Roblox recommends after this game.
+///
+/// The route is `recommendations/game/{universe}` — the one the website itself
+/// calls on a game page. It is answerable without a session but empty without one,
+/// so the list is filled in only for a signed-in account and the page leaves the
+/// section out otherwise. The payload is read for ids alone and hydrated through
+/// the same path as every other grid, so a change in its naming cannot blank the
+/// row: whatever it calls the id, the name comes from `games?universeIds=`.
+pub fn similar(
+    budget: &Budget,
+    cache: &Cache,
+    cookie: Option<&str>,
+    universe: u64,
+) -> Result<Similar, LaunchError> {
+    let key = format!("similar:{universe}");
+    let cached = cache.get(&key).is_some();
+
+    if let Some(body) = cache.get(&key) {
+        if let Ok(held) = serde_json::from_str::<Similar>(&body) {
+            return Ok(Similar { cached, ..held });
+        }
+    }
+
+    let Some(cookie) = cookie else {
+        return Err(LaunchError::new(
+            FailureCode::SessionExpired,
+            "Recommendations are chosen by the signed-in account, and this machine has none.",
+        )
+        .with_action("Add an account"));
+    };
+
+    budget.spend(Class::Games)?;
+    let url = format!("{RECOMMEND}{universe}?maxRows=12");
+    let session = format!(".ROBLOSECURITY={cookie}");
+    let answer = http::get_with(
+        &url,
+        &[("Cookie", session.as_str()), ("Accept", "application/json")],
+    )?;
+    if !answer.ok() {
+        return Err(LaunchError::new(
+            FailureCode::Network,
+            format!(
+                "Roblox's recommendations answered {}: {}",
+                answer.status,
+                answer.reason()
+            ),
+        )
+        .with_action("Try again"));
+    }
+
+    let parsed: Value = serde_json::from_str(&answer.body).unwrap_or(Value::Null);
+    let mut ids: Vec<u64> = Vec::new();
+    for id in parsed
+        .get("games")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default()
+        .iter()
+        .filter_map(|game| number_at(game, &["id", "universeId", "universe_id"]))
+    {
+        if id != universe && !ids.contains(&id) {
+            ids.push(id);
+        }
+    }
+    ids.truncate(12);
+
+    let details = hydrate(budget, cache, &ids, Some(cookie)).unwrap_or_default();
+    let icons = icons(budget, cache, &ids).unwrap_or_default();
+
+    let games: Vec<GameCard> = ids
+        .iter()
+        .map(|id| {
+            let detail = details.get(id);
+            GameCard {
+                universe: *id,
+                place: detail.map(|detail| detail.place).unwrap_or(*id),
+                name: detail.map(|detail| detail.name.clone()).unwrap_or_default(),
+                players: detail.map(|detail| detail.players).unwrap_or(0),
+                creator: detail
+                    .map(|detail| detail.creator.clone())
+                    .unwrap_or_default(),
+                icon: icons.get(id).cloned(),
+                price: detail.and_then(|detail| detail.price),
+            }
+        })
+        .collect();
+
+    let answer = Similar {
+        universe,
+        games,
+        fetched: now(),
+        cached,
+    };
+    cache.put(
+        &key,
+        &serde_json::to_string(&answer).unwrap_or_default(),
+        Duration::from_secs(300),
+    );
+    Ok(answer)
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PrivateServer {
+    pub id: String,
+    pub name: Option<String>,
+    pub owner: Option<String>,
+    pub playing: u64,
+    pub max_players: u64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Privates {
+    pub place: u64,
+    /// Roblox's own answer to "does this game offer private servers at all".
+    /// `None` when the check itself failed, so the page can stay quiet instead of
+    /// saying "this game does not" on the strength of a timeout.
+    pub enabled: Option<bool>,
+    pub list: Vec<PrivateServer>,
+    pub fetched: u64,
+    pub cached: bool,
+}
+
+/// Whether a game offers private servers.
+///
+/// Measured 2026-12-07: anonymous, `{"privateServersEnabled":false}`, and it is a
+/// setting rather than a moving number, so it is kept for an hour. This also saves
+/// the tight nine-a-minute list call for games that do not have the feature.
+fn private_enabled(budget: &Budget, cache: &Cache, universe: u64) -> Option<bool> {
+    let key = format!("pvton:{universe}");
+    if let Some(body) = cache.get(&key) {
+        return body.parse::<bool>().ok();
+    }
+    if budget.spend(Class::Private).is_err() {
+        return None;
+    }
+    let Ok(answer) = http::get(&format!("{PRIVATE_ON}{universe}")) else {
+        return None;
+    };
+    if !answer.ok() {
+        return None;
+    }
+    let parsed: Value = serde_json::from_str(&answer.body).ok()?;
+    let enabled = parsed.get("privateServersEnabled")?.as_bool()?;
+    cache.put(
+        &key,
+        if enabled { "true" } else { "false" },
+        Duration::from_secs(3600),
+    );
+    Some(enabled)
+}
+
+/// The private servers this account owns or can join for a place.
+///
+/// Nine calls a minute, so the answer is cached for two and a game that does not
+/// offer the feature never spends the list call at all. The payload has no
+/// published schema beyond `data`, so it is read leniently: every field except the
+/// id is allowed to be missing, and an id under any of the three names Roblox has
+/// used is enough for a row. A private server can only be joined with the access
+/// code its own page carries, so this list informs; it does not launch.
+pub fn private_servers(
+    budget: &Budget,
+    cache: &Cache,
+    cookie: Option<&str>,
+    universe: u64,
+    place: u64,
+) -> Result<Privates, LaunchError> {
+    let Some(cookie) = cookie else {
+        return Err(LaunchError::new(
+            FailureCode::SessionExpired,
+            "Private servers belong to a signed-in account, and this machine has none.",
+        )
+        .with_action("Add an account"));
+    };
+
+    let key = format!("private:{place}");
+    let cached = cache.get(&key).is_some();
+    if let Some(body) = cache.get(&key) {
+        if let Ok(held) = serde_json::from_str::<Privates>(&body) {
+            return Ok(Privates { cached, ..held });
+        }
+    }
+
+    let enabled = private_enabled(budget, cache, universe);
+    if enabled == Some(false) {
+        let answer = Privates {
+            place,
+            enabled,
+            list: Vec::new(),
+            fetched: now(),
+            cached,
+        };
+        cache.put(
+            &key,
+            &serde_json::to_string(&answer).unwrap_or_default(),
+            Duration::from_secs(120),
+        );
+        return Ok(answer);
+    }
+
+    budget.spend(Class::Private)?;
+    let url = format!("{PRIVATE}{place}/private-servers?limit=10&sortOrder=Desc");
+    let session = format!(".ROBLOSECURITY={cookie}");
+    let answer = http::get_with(
+        &url,
+        &[("Cookie", session.as_str()), ("Accept", "application/json")],
+    )?;
+    if !answer.ok() {
+        return Err(LaunchError::new(
+            FailureCode::Network,
+            format!(
+                "Your private servers answered {}: {}",
+                answer.status,
+                answer.reason()
+            ),
+        )
+        .with_action("Try again"));
+    }
+
+    let parsed: Value = serde_json::from_str(&answer.body).map_err(|e| {
+        LaunchError::new(
+            FailureCode::Internal,
+            format!("The private server list was not JSON: {e}."),
+        )
+    })?;
+    let list: Vec<PrivateServer> = parsed
+        .get("data")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default()
+        .iter()
+        .filter_map(parse_private)
+        .collect();
+
+    let answer = Privates {
+        place,
+        enabled,
+        list,
+        fetched: now(),
+        cached,
+    };
+    cache.put(
+        &key,
+        &serde_json::to_string(&answer).unwrap_or_default(),
+        Duration::from_secs(120),
+    );
+    Ok(answer)
+}
+
+fn parse_private(value: &Value) -> Option<PrivateServer> {
+    let id = text_at(value, &["id", "vipServerId", "serverId"])?;
+    let owner = match value.get("owner") {
+        Some(Value::String(name)) => Some(name.clone()),
+        Some(Value::Object(owner)) => owner
+            .get("name")
+            .and_then(Value::as_str)
+            .map(str::to_string),
+        _ => None,
+    };
+    Some(PrivateServer {
+        id,
+        name: text_at(value, &["name"])
+            .map(|name| name.trim().to_string())
+            .filter(|name| !name.is_empty()),
+        owner,
+        playing: number_at(value, &["playing"]).unwrap_or(0),
+        max_players: number_at(value, &["maxPlayers"]).unwrap_or(0),
+    })
+}
+
+fn text_at(value: &Value, keys: &[&str]) -> Option<String> {
+    for key in keys {
+        match value.get(*key) {
+            Some(Value::String(text)) if !text.trim().is_empty() => return Some(text.clone()),
+            Some(Value::Number(number)) => return Some(number.to_string()),
+            _ => {}
+        }
+    }
+    None
+}
+
+fn number_at(value: &Value, keys: &[&str]) -> Option<u64> {
+    for key in keys {
+        if let Some(Value::Number(number)) = value.get(*key) {
+            if let Some(number) = number.as_u64() {
+                return Some(number);
+            }
+        }
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1696,5 +2262,71 @@ mod tests {
             .collect();
         assert_eq!(flat.len(), 2);
         assert_eq!(flat[0].name, "Tower Defense Simulator");
+    }
+
+    #[test]
+    fn a_badge_prefers_its_display_name_and_keeps_its_award_count() {
+        let body = r#"{"previousPageCursor":null,"nextPageCursor":"abc","data":[
+            {"id":7,"name":"Plain","displayName":"Shown","description":null,"displayDescription":"Won it","iconImageId":9,
+             "statistics":{"pastDayAwardedCount":2,"awardedCount":1234,"winRatePercentage":0.4}}
+        ]}"#;
+        let raw: RawBadges = serde_json::from_str(body).unwrap();
+        assert_eq!(raw.data.len(), 1);
+        assert_eq!(raw.data[0].display_name.as_deref(), Some("Shown"));
+        assert_eq!(raw.data[0].display_description.as_deref(), Some("Won it"));
+        assert_eq!(raw.data[0].statistics.as_ref().unwrap().awarded_count, 1234);
+        assert!(
+            raw.next.is_some(),
+            "a cursor means the strip is not the whole list"
+        );
+    }
+
+    #[test]
+    fn a_private_server_row_survives_whatever_its_id_is_called() {
+        let named: Value = serde_json::from_str(
+            r#"{"id":"a-1","name":"  Base  ","owner":{"name":"Memo"},"playing":3,"maxPlayers":10}"#,
+        )
+        .unwrap();
+        let server = parse_private(&named).unwrap();
+        assert_eq!(server.id, "a-1");
+        assert_eq!(server.name.as_deref(), Some("Base"), "the name is trimmed");
+        assert_eq!(server.owner.as_deref(), Some("Memo"));
+        assert_eq!(server.playing, 3);
+        assert_eq!(server.max_players, 10);
+
+        let numeric: Value =
+            serde_json::from_str(r#"{"vipServerId":9182,"owner":"Someone"}"#).unwrap();
+        let server = parse_private(&numeric).unwrap();
+        assert_eq!(server.id, "9182", "a numeric id still reads");
+        assert_eq!(server.owner.as_deref(), Some("Someone"));
+        assert_eq!(server.name, None, "a server with no name is still a server");
+
+        let headless: Value = serde_json::from_str(r#"{"name":"no id at all"}"#).unwrap();
+        assert!(
+            parse_private(&headless).is_none(),
+            "a row with no id is not a row"
+        );
+    }
+
+    #[test]
+    fn a_recommendation_is_read_under_any_of_its_id_names() {
+        let body: Value = serde_json::from_str(
+            r#"{"games":[{"id":1},{"universeId":2},{"universe_id":3},{"name":"no id"}],"nextPaginationKey":null}"#,
+        )
+        .unwrap();
+        let ids: Vec<u64> = body
+            .get("games")
+            .and_then(Value::as_array)
+            .unwrap()
+            .iter()
+            .filter_map(|game| number_at(game, &["id", "universeId", "universe_id"]))
+            .collect();
+        assert_eq!(ids, vec![1, 2, 3]);
+    }
+
+    #[test]
+    fn a_favourite_count_reads_the_name_roblox_gives_it() {
+        let parsed: RawFavouriteCount = serde_json::from_str(r#"{"favoritesCount":3086}"#).unwrap();
+        assert_eq!(parsed.favorites_count, 3086);
     }
 }

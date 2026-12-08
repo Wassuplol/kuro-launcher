@@ -42,7 +42,7 @@ folder and run `sha256sum -c SHA256SUMS.txt` before running anything.
 | **Profile** | Any account's page: name, join date, description, friends and followers, the groups they are in with the role held in each, and what they published. Public, so a stranger opens before anybody signs in |
 | **Stage** | One pad per account on this machine, with the avatar Roblox renders for that account right now, lit when it can start and unlit when it is left off. A server can be picked from the place's public list, lowest ping first, and one press starts every lit pad in that exact instance. Two pads need the multi-instance lock, and the page says so before it needs it |
 | **Search** | Games and people from Roblox's index, one deliberate query at a time |
-| **Game page** | Description, visits, rating, max players, and the public server list on a tab |
+| **Game page** | The banner Roblox renders for the game, five facts on a ruled strip, the badges it hands out with their award counts, the public servers it is running, the account's private servers where the game offers them, and what Roblox recommends after it |
 | **Library** | The games the account has starred, paged and filterable, and this machine's own record of what it launched |
 | **Sessions** | Every launch this machine still has a log for, read from the client's own file: where it went, how long it lasted, and what it said when it stopped. Roblox's own tray clients are counted on their own line, because they are not launches |
 | **Friends** | The account's friends with live presence, and a Join that lands in the exact server a friend is in |
@@ -77,7 +77,7 @@ folder and run `sha256sum -c SHA256SUMS.txt` before running anything.
 </p>
 
 <p align="center">
-  <img src="assets/game.webp" alt="A game page: a banner of the game's own key art with the icon, its access and actions, four facts on a ruled strip, and tabs with an underline" width="100%">
+  <img src="assets/game.webp" alt="A game page: a banner of the game's own key art with the icon, five facts on a ruled strip, the badges it hands out with their award counts, and the games Roblox recommends after it" width="100%">
 </p>
 
 <p align="center">
@@ -98,7 +98,7 @@ folder and run `sha256sum -c SHA256SUMS.txt` before running anything.
 | Naming a server's region | A public server row carries players, ping and frames, never a region or an address. The address only appears in a join script that needs a ticket, so a map of where servers are would be invented. The ping is measured from this machine, and that is the honest answer |
 | A friend's account as a pad | A pad is an account this machine can start. Putting a friend on one would mean holding their session, which this app will not do, so friends appear as who is on and one press into the server they are in |
 
-## Six things this app had to measure, not assume
+## Seven things this app had to measure, not assume
 
 Roblox's docs are thinner than its behaviour, so the code carries the measurements
 that decided its shape. Each one is a comment beside the constant it produced.
@@ -121,6 +121,17 @@ fifteen hundred. The budget is keyed per endpoint class rather than per host, wh
 is why the search box submits instead of typing, and why the server list is behind
 a tab.
 
+**A game page has four budgets, and one of them is empty without a session.** Badges
+answer anonymously at a hundred calls a minute, but their `limit` accepts only 10, 25,
+50 or 100 — twenty-five is the one call that fills a strip, and their icons are a second
+call keyed by badge id rather than by image id. The favourite count is anonymous at two
+hundred. Recommendations answer `200` with an empty `games` array to anyone signed out,
+so the row exists only for a signed-in account: an empty answer there is not a claim
+about the game. Private servers are nine calls a minute, the tightest ceiling in the
+app, so the page asks whether the game offers them at all first — that check is
+anonymous and answered `false` for every game tried, which is why the section is drawn
+only where there is something to draw.
+
 **A streamed answer is a socket, not a JSON body.** The assistant posts with
 `stream: true`, reads `text/event-stream` line by line and forwards each delta as an
 event while the command is still running, so the pane paints as the model writes. A
@@ -142,7 +153,7 @@ is sent with a call that works without it: the ceiling, not the permission, is w
 the session buys.
 
 <p align="center">
-  <img src="assets/game.webp" alt="A game page: description, visits, rating and the launch handoff" width="100%">
+  <img src="assets/game.webp" alt="A game page: description, visits, rating, favourites, the badges it hands out and the recommended tiles below" width="100%">
 </p>
 
 ## How it is built

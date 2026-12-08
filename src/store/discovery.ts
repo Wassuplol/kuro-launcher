@@ -2,7 +2,14 @@ import { toast } from "sonner";
 import { create } from "zustand";
 
 import { api, CommandError, detailOf } from "../lib/ipc";
-import type { GameDetail, GameServers, ShelfRow } from "../lib/types";
+import type {
+  GameBadges,
+  GameDetail,
+  GamePrivates,
+  GameServers,
+  GameSimilar,
+  ShelfRow,
+} from "../lib/types";
 
 /**
  * The shelf catalogue, and the game detail it opens into.
@@ -45,6 +52,21 @@ type DiscoveryState = {
   serversLoading: boolean;
   serversProblem: Problem | null;
   loadServers: (place: number, force?: boolean) => Promise<void>;
+
+  badges: GameBadges | null;
+  badgesLoading: boolean;
+  badgesProblem: Problem | null;
+  loadBadges: (universe: number, force?: boolean) => Promise<void>;
+
+  privates: GamePrivates | null;
+  privatesLoading: boolean;
+  privatesProblem: Problem | null;
+  loadPrivates: (universe: number, place: number, force?: boolean) => Promise<void>;
+
+  similar: GameSimilar | null;
+  similarLoading: boolean;
+  similarProblem: Problem | null;
+  loadSimilar: (universe: number) => Promise<void>;
 };
 
 export const useDiscovery = create<DiscoveryState>()((set, get) => ({
@@ -62,6 +84,15 @@ export const useDiscovery = create<DiscoveryState>()((set, get) => ({
   servers: null,
   serversLoading: false,
   serversProblem: null,
+  badges: null,
+  badgesLoading: false,
+  badgesProblem: null,
+  privates: null,
+  privatesLoading: false,
+  privatesProblem: null,
+  similar: null,
+  similarLoading: false,
+  similarProblem: null,
 
   load: async (force = false) => {
     // A second caller waits for the answer instead of being handed nothing. Returning
@@ -152,7 +183,18 @@ export const useDiscovery = create<DiscoveryState>()((set, get) => ({
   /** One game. Cheap enough to fetch again when the id changes, never on a timer. */
   loadGame: async (universe) => {
     if (get().detail?.universe === universe) return;
-    set({ detailLoading: true, detailProblem: null, detail: null, servers: null });
+    set({
+      detailLoading: true,
+      detailProblem: null,
+      detail: null,
+      servers: null,
+      badges: null,
+      badgesProblem: null,
+      privates: null,
+      privatesProblem: null,
+      similar: null,
+      similarProblem: null,
+    });
     try {
       set({ detail: await api.discoveryGame(universe), detailLoading: false });
     } catch (value) {
@@ -186,6 +228,78 @@ export const useDiscovery = create<DiscoveryState>()((set, get) => ({
         serversLoading: false,
         serversProblem: {
           message: failure?.message ?? "The server list could not be read.",
+          detail: failure ? detailOf(failure.code, failure.action) : undefined,
+        },
+      });
+    }
+  },
+
+  /**
+   * The badges under the description.
+   *
+   * A hundred calls a minute, so this is one call on mount and five minutes of
+   * cache. A failure is a quiet line, not a toast: a game with a badge problem is
+   * still a game, and the page can say what is missing without interrupting.
+   */
+  loadBadges: async (universe, force = false) => {
+    if (!force && get().badges?.universe === universe && !get().badgesProblem) return;
+    set({ badgesLoading: true, badgesProblem: null });
+    try {
+      set({ badges: await api.discoveryBadges(universe), badgesLoading: false });
+    } catch (value) {
+      const failure = value instanceof CommandError ? value : null;
+      set({
+        badgesLoading: false,
+        badgesProblem: {
+          message: failure?.message ?? "The badges could not be read.",
+          detail: failure ? detailOf(failure.code, failure.action) : undefined,
+        },
+      });
+    }
+  },
+
+  /**
+   * The private servers this account owns. Nine calls a minute, so it is only
+   * asked for when the Servers tab is opened, and never twice for the same place.
+   */
+  loadPrivates: async (universe, place, force = false) => {
+    if (!force && get().privates?.place === place && !get().privatesProblem) return;
+    set({ privatesLoading: true, privatesProblem: null });
+    try {
+      set({
+        privates: await api.discoveryPrivateServers(universe, place),
+        privatesLoading: false,
+      });
+    } catch (value) {
+      const failure = value instanceof CommandError ? value : null;
+      set({
+        privatesLoading: false,
+        privatesProblem: {
+          message: failure?.message ?? "Your private servers could not be read.",
+          detail: failure ? detailOf(failure.code, failure.action) : undefined,
+        },
+      });
+    }
+  },
+
+  /**
+   * What Roblox recommends after this game.
+   *
+   * The route is empty without a session, so the page only calls it for a signed-in
+   * account. A failure here leaves the section out rather than printing an error
+   * under a page that is otherwise complete.
+   */
+  loadSimilar: async (universe) => {
+    if (get().similar?.universe === universe) return;
+    set({ similarLoading: true, similarProblem: null });
+    try {
+      set({ similar: await api.discoverySimilar(universe), similarLoading: false });
+    } catch (value) {
+      const failure = value instanceof CommandError ? value : null;
+      set({
+        similarLoading: false,
+        similarProblem: {
+          message: failure?.message ?? "Recommendations could not be read.",
           detail: failure ? detailOf(failure.code, failure.action) : undefined,
         },
       });

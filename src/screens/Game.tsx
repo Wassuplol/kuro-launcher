@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ExternalLink, Play } from "lucide-react";
 
+import { GameTile, TileGrid } from "../components/GameTile";
 import { PageFrame } from "../components/PageFrame";
 import { cn } from "../lib/cn";
 import { ago } from "../lib/format";
 import { api } from "../lib/ipc";
+import type { GameBadge } from "../lib/types";
+import { useAccounts } from "../store/accounts";
 import { useDiscovery } from "../store/discovery";
 import { useShell } from "../store/shell";
 
@@ -31,12 +34,47 @@ export function GameScreen() {
   const serversProblem = useDiscovery((state) => state.serversProblem);
   const loadServers = useDiscovery((state) => state.loadServers);
 
+  const badges = useDiscovery((state) => state.badges);
+  const badgesProblem = useDiscovery((state) => state.badgesProblem);
+  const loadBadges = useDiscovery((state) => state.loadBadges);
+
+  const similar = useDiscovery((state) => state.similar);
+  const loadSimilar = useDiscovery((state) => state.loadSimilar);
+
+  const privates = useDiscovery((state) => state.privates);
+  const privatesLoading = useDiscovery((state) => state.privatesLoading);
+  const privatesProblem = useDiscovery((state) => state.privatesProblem);
+  const loadPrivates = useDiscovery((state) => state.loadPrivates);
+
+  // Private servers and recommendations both belong to an account, so the page only
+  // asks for them when this machine has one. The website hides the same two surfaces
+  // from a signed-out reader, and an empty row would read as "this game has none".
+  const accounts = useAccounts((state) => state.accounts);
+  const loadAccounts = useAccounts((state) => state.load);
+  const signedIn = (accounts?.length ?? 0) > 0;
+
   const [tab, setTab] = useState<"about" | "servers">("about");
   const [art, setArt] = useState<string | null>(null);
 
   useEffect(() => {
     if (target) void loadGame(target.universe);
   }, [target, loadGame]);
+
+  // Badges are anonymous and cheap: one call on arrival, no tab to open first.
+  useEffect(() => {
+    if (target) void loadBadges(target.universe);
+  }, [target, loadBadges]);
+
+  // The sidebar reads the account list straight from the command, so this store can
+  // still be empty on a page that has never opened Accounts. One local read fills it,
+  // and a page that never needs the session never pays for this twice.
+  useEffect(() => {
+    if (accounts === null) void loadAccounts();
+  }, [accounts, loadAccounts]);
+
+  useEffect(() => {
+    if (target && signedIn) void loadSimilar(target.universe);
+  }, [target, signedIn, loadSimilar]);
 
   useEffect(() => {
     setTab("about");
@@ -180,6 +218,18 @@ export function GameScreen() {
           note={ratio === null ? undefined : `of ${total.toLocaleString()}`}
         />
         <Fact label="Per server" value={detail ? String(detail.maxPlayers) : "…"} />
+        {/* The star's count, read without a session. A dash means the count could not
+            be read, which is not the same statement as zero. */}
+        <Fact
+          label="Favourites"
+          value={
+            detail
+              ? detail.favourites == null
+                ? "—"
+                : detail.favourites.toLocaleString()
+              : "…"
+          }
+        />
       </dl>
 
       <div className="mt-6 flex gap-6 border-b border-white/6">
@@ -196,6 +246,9 @@ export function GameScreen() {
               setTab(value);
               if (value === "servers") {
                 void loadServers(detail?.place ?? target.place);
+                if (signedIn) {
+                  void loadPrivates(target.universe, detail?.place ?? target.place);
+                }
               }
             }}
             aria-pressed={tab === value}
@@ -212,15 +265,51 @@ export function GameScreen() {
       </div>
 
       {tab === "about" ? (
-        <section className="mt-4 max-w-[74ch]">
-          <p className="whitespace-pre-line text-[12.5px] leading-[1.62] text-body/90">
-            {detail?.description?.trim() || "This game has no description."}
-          </p>
-          <div className="mt-3.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--dim)]">
-            {detail?.updated ? <span>updated {detail.updated.slice(0, 10)}</span> : null}
-            {detail ? <span>{ago(detail.fetched)}</span> : null}
-          </div>
-        </section>
+        <>
+          <section className="mt-4 max-w-[74ch]">
+            <p className="whitespace-pre-line text-[12.5px] leading-[1.62] text-body/90">
+              {detail?.description?.trim() || "This game has no description."}
+            </p>
+            <div className="mt-3.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--dim)]">
+              {detail?.updated ? <span>updated {detail.updated.slice(0, 10)}</span> : null}
+              {detail ? <span>{ago(detail.fetched)}</span> : null}
+            </div>
+          </section>
+
+          {/* Badges, as the website draws them: a band of what this game hands out.
+              Twenty-five arrive; twelve are shown, which is two rows and enough for a
+              page whose subject is the game rather than its achievements. */}
+          {badges && badges.list.length > 0 ? (
+            <Band
+              label="Badges"
+              note={`newest first · ${badges.list.length}${badges.more ? "+" : ""}`}
+            >
+              <div className="mt-3.5 grid grid-cols-6 gap-3 max-[760px]:grid-cols-4">
+                {badges.list.slice(0, 12).map((badge) => (
+                  <Badge key={badge.id} badge={badge} />
+                ))}
+              </div>
+            </Band>
+          ) : badgesProblem ? (
+            <p className="mt-4 text-[11px] text-[var(--dim)]">
+              Badges are missing: {badgesProblem.message}
+            </p>
+          ) : null}
+
+          {/* Roblox's recommendations for this account. Absent when the account has
+              none for this game, which is a real answer rather than a fault. */}
+          {similar && similar.games.length > 0 ? (
+            <Band label="Recommended" note="after this one, for your account">
+              <div className="mt-3.5">
+                <TileGrid>
+                  {similar.games.slice(0, 6).map((game) => (
+                    <GameTile key={game.universe} game={game} />
+                  ))}
+                </TileGrid>
+              </div>
+            </Band>
+          ) : null}
+        </>
       ) : null}
 
       {tab === "servers" ? (
@@ -283,6 +372,65 @@ export function GameScreen() {
           ) : null}
         </section>
       ) : null}
+
+      {/* Private servers exist only for games that offer them, which Roblox states
+          anonymously; the website draws no tab for the rest, and neither does this
+          page. A failed check still shows, because "we could not tell" is worth
+          saying and "there are none" is not. */}
+      {tab === "servers" &&
+      signedIn &&
+      (privatesProblem || (privates && (privates.enabled !== false || privates.list.length > 0))) ? (
+        <section className="mt-5 overflow-hidden rounded-[12px] border border-white/8 bg-panel/70">
+          <div className="flex items-baseline justify-between gap-3 border-b border-white/6 px-3.5 py-2.5">
+            <span className="text-[11px] text-muted">
+              Your private servers for this game. Joining one needs the access code only
+              its own page carries, so they open on roblox.com.
+            </span>
+            <button
+              type="button"
+              onClick={() => void api.openSite(`https://www.roblox.com/games/${detail?.place ?? target.place}`)}
+              className="ui h-6 shrink-0 rounded-control border border-white/10 px-2 text-[11px] text-muted hover:text-body"
+            >
+              Open on roblox.com
+            </button>
+          </div>
+
+          {privatesProblem ? (
+            <div className="px-3.5 py-3 text-[12px] text-danger">{privatesProblem.message}</div>
+          ) : null}
+
+          {privates?.list.map((server) => (
+            <div
+              key={server.id}
+              className="flex items-center justify-between gap-3 border-b border-white/6 px-3.5 py-2.5 last:border-b-0"
+            >
+              <div className="min-w-0">
+                <div className="truncate text-[12.5px] text-body">
+                  {server.name ?? "Unnamed server"}
+                </div>
+                <div className="text-[11px] text-muted">
+                  {server.owner ? `owned by ${server.owner}` : "owner unknown"}
+                  {server.maxPlayers > 0
+                    ? ` · ${server.playing}/${server.maxPlayers} players`
+                    : ""}
+                </div>
+              </div>
+            </div>
+          ))}
+
+          {privates && privates.list.length === 0 && !privatesProblem ? (
+            <div className="px-3.5 py-3 text-[12px] text-muted">
+              {privates.enabled === true
+                ? "You do not own a private server for this game."
+                : "Roblox listed no private servers for this game."}
+            </div>
+          ) : null}
+
+          {privatesLoading && !privates ? (
+            <div className="px-3.5 py-3 text-[12px] text-muted">Reading your servers.</div>
+          ) : null}
+        </section>
+      ) : null}
     </PageFrame>
   );
 }
@@ -298,5 +446,54 @@ function Fact({ label, value, note }: { label: string; value: string; note?: str
         {note ? <span className="ml-1.5 text-[11px] font-normal text-[var(--dim)]">{note}</span> : null}
       </dd>
     </div>
+  );
+}
+
+/** A band on the page below the description: a label, a note, a rule that fades. */
+function Band({
+  label,
+  note,
+  children,
+}: {
+  label: string;
+  note?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="mt-8">
+      <div className="flex items-center gap-3">
+        <h2 className="shrink-0 text-[11px] font-semibold tracking-[0.16em] text-muted uppercase">
+          {label}
+        </h2>
+        {note ? <p className="min-w-0 shrink-0 truncate text-[11px] text-[var(--dim)]">{note}</p> : null}
+        <span aria-hidden className="h-px min-w-4 flex-1 bg-gradient-to-r from-white/10 to-transparent" />
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** One badge: the icon Roblox renders, its name, and how many accounts hold it. */
+function Badge({ badge }: { badge: GameBadge }) {
+  return (
+    <figure className="min-w-0" title={badge.description || badge.name}>
+      <div className="relative aspect-square overflow-hidden rounded-[10px] bg-raised shadow-[inset_0_1px_0_rgb(255_255_255/0.06),inset_0_0_0_1px_rgb(255_255_255/0.06)]">
+        {badge.icon ? (
+          <img
+            src={badge.icon}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        ) : null}
+      </div>
+      <figcaption className="mt-1.5 line-clamp-2 text-[11px] leading-[1.3] text-body/90">
+        {badge.name}
+      </figcaption>
+      <div className="num mt-0.5 text-[10px] text-[var(--dim)]">
+        {badge.awarded.toLocaleString()} awarded
+      </div>
+    </figure>
   );
 }
