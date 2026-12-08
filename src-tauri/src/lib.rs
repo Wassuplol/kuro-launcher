@@ -1698,16 +1698,7 @@ async fn discovery_search(
     term: String,
     people: bool,
 ) -> Result<discovery::Search, LaunchError> {
-    let root = state.data_root.clone();
-    let chosen = identity::load(&root).ok().and_then(|store| {
-        store
-            .default
-            .or_else(|| store.accounts.first().map(|a| a.user_id))
-    });
-    let cookie = match chosen {
-        Some(user) => identity::cookie_for(&root, user).ok(),
-        None => None,
-    };
+    let cookie = default_cookie(&state.data_root);
 
     let budget = state.budget.clone();
     let cache = state.cache.clone();
@@ -1718,19 +1709,23 @@ async fn discovery_search(
     .map_err(|e| worker_failed(format!("The search was not answered: {e}")))?
 }
 
+/// The session this machine spends when a call belongs to an account: the default one,
+/// or the first saved. Every signed-in command reads it the same way.
+fn default_cookie(root: &std::path::Path) -> Option<String> {
+    let store = identity::load(root).ok()?;
+    let user = store
+        .default
+        .or_else(|| store.accounts.first().map(|a| a.user_id))?;
+    identity::cookie_for(root, user).ok()
+}
+
 /// One game, for the detail page.
 #[tauri::command]
 async fn discovery_game(
     state: State<'_, AppState>,
     universe: u64,
 ) -> Result<discovery::GameDetail, LaunchError> {
-    let root = state.data_root.clone();
-    let cookie = identity::load(&root).ok().and_then(|store| {
-        let user = store
-            .default
-            .or_else(|| store.accounts.first().map(|a| a.user_id))?;
-        identity::cookie_for(&root, user).ok()
-    });
+    let cookie = default_cookie(&state.data_root);
     let budget = state.budget.clone();
     let cache = state.cache.clone();
 
@@ -1775,13 +1770,7 @@ async fn discovery_similar(
     state: State<'_, AppState>,
     universe: u64,
 ) -> Result<discovery::Similar, LaunchError> {
-    let root = state.data_root.clone();
-    let cookie = identity::load(&root).ok().and_then(|store| {
-        let user = store
-            .default
-            .or_else(|| store.accounts.first().map(|a| a.user_id))?;
-        identity::cookie_for(&root, user).ok()
-    });
+    let cookie = default_cookie(&state.data_root);
     let budget = state.budget.clone();
     let cache = state.cache.clone();
 
@@ -1800,13 +1789,7 @@ async fn discovery_private_servers(
     universe: u64,
     place: u64,
 ) -> Result<discovery::Privates, LaunchError> {
-    let root = state.data_root.clone();
-    let cookie = identity::load(&root).ok().and_then(|store| {
-        let user = store
-            .default
-            .or_else(|| store.accounts.first().map(|a| a.user_id))?;
-        identity::cookie_for(&root, user).ok()
-    });
+    let cookie = default_cookie(&state.data_root);
     let budget = state.budget.clone();
     let cache = state.cache.clone();
 
@@ -1815,6 +1798,42 @@ async fn discovery_private_servers(
     })
     .await
     .map_err(|e| worker_failed(format!("The private servers were not read: {e}")))?
+}
+
+/// Whether this account has starred the game. A read, but a session one.
+#[tauri::command]
+async fn discovery_favourite(
+    state: State<'_, AppState>,
+    universe: u64,
+) -> Result<discovery::Favourite, LaunchError> {
+    let cookie = default_cookie(&state.data_root);
+    let budget = state.budget.clone();
+    let cache = state.cache.clone();
+
+    tauri::async_runtime::spawn_blocking(move || {
+        discovery::favourite_state(&budget, &cache, cookie.as_deref(), universe)
+    })
+    .await
+    .map_err(|e| worker_failed(format!("The star was not read: {e}")))?
+}
+
+/// Set or clear the star. The only write this app makes against an account, and it is
+/// one press away from being undone, so the page states the new value from the answer.
+#[tauri::command]
+async fn discovery_favourite_set(
+    state: State<'_, AppState>,
+    universe: u64,
+    starred: bool,
+) -> Result<discovery::Favourite, LaunchError> {
+    let cookie = default_cookie(&state.data_root);
+    let budget = state.budget.clone();
+    let cache = state.cache.clone();
+
+    tauri::async_runtime::spawn_blocking(move || {
+        discovery::set_favourite(&budget, &cache, cookie.as_deref(), universe, starred)
+    })
+    .await
+    .map_err(|e| worker_failed(format!("The star was not set: {e}")))?
 }
 
 /// One page of the account's favourites, hydrated into the same cards every other
@@ -2805,6 +2824,8 @@ pub fn run() {
             discovery_badges,
             discovery_similar,
             discovery_private_servers,
+            discovery_favourite,
+            discovery_favourite_set,
             discovery_budget,
             library_favorites,
             game_hero,

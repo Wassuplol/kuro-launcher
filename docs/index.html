@@ -9,7 +9,7 @@
       name="description"
       content="A Roblox launcher for Windows. Your accounts stand on pads, one press starts them together in the same server, and the game client is never touched."
     />
-    <link rel="icon" href="assets/avatar.png" />
+    <link rel="icon" href="assets/appicon.png" />
     <style>
       /*
        * The page speaks the app's language: the same palette, the same typeface
@@ -397,6 +397,28 @@
         animation: breathe 7s ease-in-out infinite;
       }
 
+      /* The masked stand-in: a lit disc with a figure mark, no face and no name. It is the
+         product's own masked state, drawn at the size a body would take. */
+      .figure--mask {
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 50% 38%,
+          rgb(231 193 105 / 0.17),
+          rgb(231 193 105 / 0.04) 58%,
+          transparent 72%
+        );
+        box-shadow: inset 0 0 0 1px rgb(231 193 105 / 0.32);
+        color: rgb(231 193 105 / 0.7);
+      }
+
+      .figure--mask svg {
+        width: 42%;
+        height: 42%;
+      }
+
       .who {
         position: absolute;
         left: 50%;
@@ -537,6 +559,10 @@
         display: block;
         width: 100%;
         height: auto;
+        /* A screenshot is drawn at its own width, never stretched past it: at 1700 px of
+           viewport the old bleed shots were upscaled into walls of pixels. */
+        max-width: 1400px;
+        margin-inline: auto;
       }
 
       .shot__note {
@@ -899,15 +925,15 @@
             <div class="pad pad--empty"></div>
             <div class="plus"></div>
             <div class="shadow"></div>
-            <img
-              class="figure"
-              src="assets/avatar.png"
-              alt=""
-              width="420"
-              height="420"
-              loading="eager"
-              decoding="async"
-            />
+            <!-- No render stands here. The site used to show the owner's own avatar, which is
+                 the one thing this project keeps off a page; a pad with a masked mark says the
+                 same thing about the product without publishing anybody's account. -->
+            <div class="figure figure--mask">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8.4" r="3.6"></circle>
+                <path d="M4.8 20.2c0-3.4 3.2-5.8 7.2-5.8s7.2 2.4 7.2 5.8"></path>
+              </svg>
+            </div>
             <div class="who"><b>Your account</b><i>ready</i></div>
             <div class="who who--empty"><b>Open pad</b><i>add an account</i></div>
           </div>
@@ -934,7 +960,7 @@
             </div>
             <div class="part">
               <dt>Stage</dt>
-              <dd>One pad per account, the avatar Roblox renders for it now, and one press that starts them all.</dd>
+              <dd>One pad per account, the avatar Roblox renders for it now, and one press that starts them all. Masked by default: a pad is a number with a mark, and no avatar is fetched.</dd>
             </div>
             <div class="part">
               <dt>Search</dt>
@@ -975,13 +1001,13 @@
         <figure class="shot shot--bleed reveal">
           <img
             src="assets/game.webp"
-            alt="A game page: Roblox's own key art as the banner, five facts on a ruled strip, the badges it hands out with their award counts, and the games it recommends after this one"
+            alt="A game page: Roblox's own key art as the banner, five facts on a ruled strip, and the About and Servers tabs"
             width="1400"
-            height="1708"
+            height="870"
             loading="lazy"
             decoding="async"
           />
-          <figcaption class="shot__note">A game page: the banner, five facts, the badges, and what Roblox recommends next</figcaption>
+          <figcaption class="shot__note">A game page: the banner, five facts, and the tabs</figcaption>
         </figure>
 
       </section>

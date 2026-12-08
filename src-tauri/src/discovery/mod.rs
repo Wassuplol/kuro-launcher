@@ -2127,6 +2127,101 @@ pub fn private_servers(
     Ok(answer)
 }
 
+/// Whether the signed-in account has starred a game, and the switch that changes it.
+///
+/// Measured 2026-12-08: `GET /v1/games/{u}/favorites` answers `401` without a session
+/// and is the documented "was this game marked favorite for the authenticated user";
+/// `POST` on the same route is documented as "favors (or unfavors)" and carries the
+/// answer in its body. `DELETE` on that route does not exist (404), so the toggle is
+/// one POST with `{"isFavorited": bool}` and the CSRF dance `post_json` already runs.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Favourite {
+    pub universe: u64,
+    pub starred: bool,
+}
+
+fn favourite_bool(value: &Value) -> Option<bool> {
+    for key in ["isFavorited", "favorited", "isFavorite"] {
+        if let Some(found) = value.get(key).and_then(Value::as_bool) {
+            return Some(found);
+        }
+    }
+    None
+}
+
+pub fn favourite_state(
+    budget: &Budget,
+    cache: &Cache,
+    cookie: Option<&str>,
+    universe: u64,
+) -> Result<Favourite, LaunchError> {
+    let Some(cookie) = cookie else {
+        return Err(LaunchError::new(
+            FailureCode::SessionExpired,
+            "The star belongs to a signed-in account, and this machine has none.",
+        )
+        .with_action("Add an account"));
+    };
+    let _ = cache;
+
+    budget.spend(Class::Games)?;
+    let session = format!(".ROBLOSECURITY={cookie}");
+    let answer = http::get_with(
+        &format!("{PRIVATE}{universe}/favorites"),
+        &[("Cookie", session.as_str()), ("Accept", "application/json")],
+    )?;
+    if !answer.ok() {
+        return Err(LaunchError::new(
+            FailureCode::Network,
+            format!("The star could not be read: {}", answer.reason()),
+        )
+        .with_action("Try again"));
+    }
+    let parsed: Value = serde_json::from_str(&answer.body).unwrap_or(Value::Null);
+    let starred = favourite_bool(&parsed).ok_or_else(|| {
+        LaunchError::new(
+            FailureCode::Internal,
+            "The favourite state was not the documented shape.",
+        )
+    })?;
+    Ok(Favourite { universe, starred })
+}
+
+pub fn set_favourite(
+    budget: &Budget,
+    cache: &Cache,
+    cookie: Option<&str>,
+    universe: u64,
+    starred: bool,
+) -> Result<Favourite, LaunchError> {
+    let Some(cookie) = cookie else {
+        return Err(LaunchError::new(
+            FailureCode::SessionExpired,
+            "The star belongs to a signed-in account, and this machine has none.",
+        )
+        .with_action("Add an account"));
+    };
+    let _ = cache;
+
+    budget.spend(Class::Games)?;
+    let session = format!(".ROBLOSECURITY={cookie}");
+    let body = serde_json::json!({ "isFavorited": starred });
+    let answer = http::post_json(
+        &format!("{PRIVATE}{universe}/favorites"),
+        &body.to_string(),
+        &[("Cookie", session.as_str()), ("Referer", SITE)],
+    )?;
+    if !answer.ok() {
+        return Err(LaunchError::new(
+            FailureCode::Network,
+            format!("Roblox refused the star: {}", answer.reason()),
+        )
+        .with_action("Try again"));
+    }
+    Ok(Favourite { universe, starred })
+}
+
 fn parse_private(value: &Value) -> Option<PrivateServer> {
     let id = text_at(value, &["id", "vipServerId", "serverId"])?;
     let owner = match value.get("owner") {
@@ -2322,6 +2417,20 @@ mod tests {
             .filter_map(|game| number_at(game, &["id", "universeId", "universe_id"]))
             .collect();
         assert_eq!(ids, vec![1, 2, 3]);
+    }
+
+    #[test]
+    fn a_favourite_state_reads_under_any_of_its_names() {
+        let listed: Value = serde_json::from_str(r#"{"isFavorited":true}"#).unwrap();
+        assert_eq!(favourite_bool(&listed), Some(true));
+        let older: Value = serde_json::from_str(r#"{"favorited":false}"#).unwrap();
+        assert_eq!(favourite_bool(&older), Some(false));
+        let unknown: Value = serde_json::from_str(r#"{"data":[]}"#).unwrap();
+        assert_eq!(
+            favourite_bool(&unknown),
+            None,
+            "an answer with no state is not a state"
+        );
     }
 
     #[test]

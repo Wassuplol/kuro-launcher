@@ -1,4 +1,4 @@
-import { Plus, RefreshCw } from "lucide-react";
+import { Plus, RefreshCw, UserRound } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -47,6 +47,10 @@ export function StageScreen() {
   const prefill = useShell((state) => state.prefill);
   const settings = useShell((state) => state.settings);
   const setMulti = useShell((state) => state.setMultiInstance);
+  // The same switch the sidebar honours. Off, a pad shows a masked mark and a number:
+  // the stage is the page a person screenshots to show a squad, and it carried the
+  // account's own render and name with nothing to turn them off.
+  const showAccounts = useShell((state) => state.showAccounts);
 
   const roster = useSocial((state) => state.roster);
   const loadRoster = useSocial((state) => state.load);
@@ -183,7 +187,7 @@ export function StageScreen() {
       if (squad.started === squad.attempted) {
         toast.success(
           squad.attempted === 1
-            ? `${squad.pads[0]?.display || "The pad"} started.`
+            ? `${showAccounts ? squad.pads[0]?.display || "The pad" : "The pad"} started.`
             : `All ${squad.attempted} pads started.`,
           { description: destination?.name },
         );
@@ -521,10 +525,12 @@ export function StageScreen() {
               ref={pads}
               className="relative mx-auto flex w-full max-w-[1120px] flex-wrap items-end justify-center gap-x-[clamp(10px,3vw,44px)] gap-y-6 px-1 pt-2 pb-7"
             >
-              {everyPad.map((pad) => (
+              {everyPad.map((pad, index) => (
                 <Pad
                   key={pad.user}
                   pad={pad}
+                  order={index + 1}
+                  masked={!showAccounts}
                   lit={!off.has(pad.user)}
                   outcome={out(pad.user)}
                   onToggle={() => toggle(pad)}
@@ -681,11 +687,15 @@ export function StageScreen() {
 /** One account: its figure, its pad, and what the last press did with it. */
 function Pad({
   pad,
+  order,
+  masked,
   lit,
   outcome,
   onToggle,
 }: {
   pad: StagePad;
+  order: number;
+  masked: boolean;
   lit: boolean;
   outcome: { ok: boolean; detail: string } | null;
   onToggle: () => void;
@@ -693,12 +703,15 @@ function Pad({
   const live = pad.presence.kind === 2;
   const ready = pad.health !== "expired";
   const state = !lit ? "off the stage" : live ? "in game" : ready ? "ready" : "sign in again";
+  // Masked, a pad is a position, not a person: no render, no name, no initials. The
+  // switch in Settings > You brings the real thing back.
+  const label = masked ? `Pad ${order}` : pad.display || pad.name;
 
   return (
     <figure className="m-0 flex w-[clamp(136px,17.5vw,232px)] flex-col items-center">
       <figcaption className="mb-1.5 min-h-[34px] text-center">
         <span className="block text-[12.5px] font-semibold tracking-[0.01em] text-body">
-          {pad.display || pad.name}
+          {label}
         </span>
         <span
           className={cn(
@@ -714,7 +727,7 @@ function Pad({
         type="button"
         role="checkbox"
         aria-checked={lit}
-        aria-label={`${pad.display || pad.name}, ${state}. ${lit ? "Take off the stage" : "Put on the stage"}`}
+        aria-label={`${label}, ${state}. ${lit ? "Take off the stage" : "Put on the stage"}`}
         onClick={onToggle}
         className="group relative flex w-full items-end justify-center rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
         style={{ aspectRatio: "1 / 1.06" }}
@@ -747,7 +760,7 @@ function Pad({
           }}
         />
 
-        {pad.body ? (
+        {!masked && pad.body ? (
           <img
             src={pad.body}
             alt=""
@@ -763,8 +776,19 @@ function Pad({
             }}
           />
         ) : (
-          <span className="relative mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-white/10 text-[11px] text-[var(--dim)]">
-            {pad.name.slice(0, 3)}
+          <span
+            className={cn(
+              "relative flex items-center justify-center rounded-full border",
+              masked
+                ? "mb-[7%] aspect-square h-[62%] border-gold/25 bg-gold/[0.05] text-gold/70 shadow-[0_0_56px_-8px_rgb(231_193_105/0.45)]"
+                : "mb-4 h-16 w-16 border-white/10 text-[11px] text-[var(--dim)]",
+            )}
+          >
+            {masked ? (
+              <UserRound className="h-[52%] w-[52%]" strokeWidth={1.3} />
+            ) : (
+              pad.name.slice(0, 3)
+            )}
           </span>
         )}
 
@@ -785,7 +809,7 @@ function Pad({
         {outcome ? (
           <span
             className={cn(outcome.ok ? "text-success" : "text-danger")}
-            title={outcome.detail}
+            title={masked ? undefined : outcome.detail}
           >
             {outcome.ok ? "started" : "stopped"}
           </span>

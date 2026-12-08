@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ExternalLink, Play } from "lucide-react";
+import { ArrowLeft, ExternalLink, Play, Star } from "lucide-react";
 
 import { GameTile, TileGrid } from "../components/GameTile";
 import { PageFrame } from "../components/PageFrame";
@@ -41,6 +41,11 @@ export function GameScreen() {
   const similar = useDiscovery((state) => state.similar);
   const loadSimilar = useDiscovery((state) => state.loadSimilar);
 
+  const favourite = useDiscovery((state) => state.favourite);
+  const favouriteBusy = useDiscovery((state) => state.favouriteBusy);
+  const loadFavourite = useDiscovery((state) => state.loadFavourite);
+  const setFavourite = useDiscovery((state) => state.setFavourite);
+
   const privates = useDiscovery((state) => state.privates);
   const privatesLoading = useDiscovery((state) => state.privatesLoading);
   const privatesProblem = useDiscovery((state) => state.privatesProblem);
@@ -75,6 +80,10 @@ export function GameScreen() {
   useEffect(() => {
     if (target && signedIn) void loadSimilar(target.universe);
   }, [target, signedIn, loadSimilar]);
+
+  useEffect(() => {
+    if (target && signedIn) void loadFavourite(target.universe);
+  }, [target, signedIn, loadFavourite]);
 
   useEffect(() => {
     setTab("about");
@@ -208,6 +217,36 @@ export function GameScreen() {
                 <ExternalLink size={12} strokeWidth={1.8} />
                 Open on roblox.com
               </button>
+              {/* The star. It exists only for a signed-in account, and the count on the
+                  strip below moves with it, because a star that changes while the number
+                  does not reads as broken. */}
+              {signedIn && favourite ? (
+                <button
+                  type="button"
+                  onClick={() => void setFavourite(target.universe, !favourite.starred)}
+                  disabled={favouriteBusy}
+                  aria-pressed={favourite.starred}
+                  aria-label={
+                    favourite.starred
+                      ? "Remove this game from your favourites"
+                      : "Add this game to your favourites"
+                  }
+                  title={favourite.starred ? "Remove from your favourites" : "Add to your favourites"}
+                  className={cn(
+                    "ui flex h-[32px] w-[32px] items-center justify-center rounded-[7px] border transition-colors",
+                    favourite.starred
+                      ? "border-gold/45 bg-gold/12 text-gold"
+                      : "border-white/12 text-body/80 hover:border-white/22 hover:text-body",
+                    favouriteBusy ? "opacity-50" : null,
+                  )}
+                >
+                  <Star
+                    size={14}
+                    strokeWidth={1.8}
+                    fill={favourite.starred ? "currentColor" : "none"}
+                  />
+                </button>
+              ) : null}
               {loading ? (
                 <span className="ml-1 text-[11px] text-[var(--dim)]">Reading</span>
               ) : null}

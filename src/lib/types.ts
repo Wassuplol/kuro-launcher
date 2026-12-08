@@ -735,6 +735,12 @@ export type GameSimilar = {
   cached: boolean;
 };
 
+/** The account's star on a game. The only account write this app makes. */
+export type GameFavourite = {
+  universe: number;
+  starred: boolean;
+};
+
 /** The assistant's connection, as the screen is allowed to know it. */
 export type AssistantConnection = {
   baseUrl: string;

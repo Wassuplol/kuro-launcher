@@ -67,6 +67,12 @@ type DiscoveryState = {
   similarLoading: boolean;
   similarProblem: Problem | null;
   loadSimilar: (universe: number) => Promise<void>;
+
+  /** The account's star on the open game, and the press that flips it. */
+  favourite: { universe: number; starred: boolean } | null;
+  favouriteBusy: boolean;
+  loadFavourite: (universe: number) => Promise<void>;
+  setFavourite: (universe: number, starred: boolean) => Promise<void>;
 };
 
 export const useDiscovery = create<DiscoveryState>()((set, get) => ({
@@ -93,6 +99,8 @@ export const useDiscovery = create<DiscoveryState>()((set, get) => ({
   similar: null,
   similarLoading: false,
   similarProblem: null,
+  favourite: null,
+  favouriteBusy: false,
 
   load: async (force = false) => {
     // A second caller waits for the answer instead of being handed nothing. Returning
@@ -194,6 +202,7 @@ export const useDiscovery = create<DiscoveryState>()((set, get) => ({
       privatesProblem: null,
       similar: null,
       similarProblem: null,
+      favourite: null,
     });
     try {
       set({ detail: await api.discoveryGame(universe), detailLoading: false });
@@ -302,6 +311,55 @@ export const useDiscovery = create<DiscoveryState>()((set, get) => ({
           message: failure?.message ?? "Recommendations could not be read.",
           detail: failure ? detailOf(failure.code, failure.action) : undefined,
         },
+      });
+    }
+  },
+
+  /**
+   * The star, read for the signed-in account.
+   *
+   * Deliberately uncached: the value changes when a person presses it, and a star that
+   * persists after it was cleared is the one thing worse than one that is busy.
+   */
+  loadFavourite: async (universe) => {
+    if (get().favourite?.universe === universe) return;
+    try {
+      const state = await api.discoveryFavourite(universe);
+      set({ favourite: { universe: state.universe, starred: state.starred } });
+    } catch {
+      // Signed out, or the route refused: the page simply draws no star.
+      set({ favourite: null });
+    }
+  },
+
+  /**
+   * Flip it. The answer decides the state, and the count on the facts strip moves with
+   * it by one: a star that changes while the number does not reads as broken.
+   */
+  setFavourite: async (universe, starred) => {
+    if (get().favouriteBusy) return;
+    set({ favouriteBusy: true });
+    try {
+      const answer = await api.discoveryFavouriteSet(universe, starred);
+      set((state) => ({
+        favouriteBusy: false,
+        favourite: { universe: answer.universe, starred: answer.starred },
+        detail:
+          state.detail && state.detail.universe === universe && state.detail.favourites != null
+            ? {
+                ...state.detail,
+                favourites: Math.max(
+                  0,
+                  state.detail.favourites + (answer.starred ? 1 : -1),
+                ),
+              }
+            : state.detail,
+      }));
+    } catch (value) {
+      set({ favouriteBusy: false });
+      const failure = value instanceof CommandError ? value : null;
+      toast.error(failure?.message ?? "The star did not change.", {
+        description: failure ? detailOf(failure.code, failure.action) : undefined,
       });
     }
   },

@@ -19,6 +19,7 @@ import type {
   FlagsView,
   GameDetail,
   GameBadges,
+  GameFavourite,
   GamePrivates,
   GameServers,
   GameSimilar,
@@ -219,6 +220,12 @@ export const api = {
   /** The private servers this account owns. Nine calls a minute, so asked once. */
   discoveryPrivateServers: (universe: number, place: number) =>
     call<GamePrivates>("discovery_private_servers", { universe, place }),
+  /** Whether this account has starred the game. A session read, no cache. */
+  discoveryFavourite: (universe: number) =>
+    call<GameFavourite>("discovery_favourite", { universe }),
+  /** Set or clear the star. A write against the account, and undoable by the same press. */
+  discoveryFavouriteSet: (universe: number, starred: boolean) =>
+    call<GameFavourite>("discovery_favourite_set", { universe, starred }),
 
   /** One page of the account's favourites. Public data: no session needed. */
   libraryFavorites: (userId: number, cursor: string | null) =>

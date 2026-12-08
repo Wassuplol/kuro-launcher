@@ -40,9 +40,9 @@ folder and run `sha256sum -c SHA256SUMS.txt` before running anything.
 |---|---|
 | **Home** | Roblox's whole catalogue, and it needs no session: twenty-five shelves across five pages, composed rather than stacked. One spotlight over the game Roblox ranks first, drawn on that game's own sixteen by nine key art; a card of the launches this machine made; then the charts, the music rows and the seventeen genre rows under three group labels, in three card sizes, with a sticky genre index beside them on a wide window. Every card arrives complete in the same call, and sponsored tiles are dropped rather than drawn |
 | **Profile** | Any account's page: name, join date, description, friends and followers, the groups they are in with the role held in each, and what they published. Public, so a stranger opens before anybody signs in |
-| **Stage** | One pad per account on this machine, with the avatar Roblox renders for that account right now, lit when it can start and unlit when it is left off. A server can be picked from the place's public list, lowest ping first, and one press starts every lit pad in that exact instance. Two pads need the multi-instance lock, and the page says so before it needs it |
+| **Stage** | One pad per account on this machine, with the avatar Roblox renders for that account right now, lit when it can start and unlit when it is left off. Masked by default: a pad is then a number with a mark, and no avatar is fetched. A server can be picked from the place's public list, lowest ping first, and one press starts every lit pad in that exact instance. Two pads need the multi-instance lock, and the page says so before it needs it |
 | **Search** | Games and people from Roblox's index, one deliberate query at a time |
-| **Game page** | The banner Roblox renders for the game, five facts on a ruled strip, the badges it hands out with their award counts, the public servers it is running, the account's private servers where the game offers them, and what Roblox recommends after it |
+| **Game page** | The banner Roblox renders for the game, five facts on a ruled strip, the badges it hands out with their award counts, the public servers it is running, the account's private servers where the game offers them, what Roblox recommends after it, and a star that favourites the game for the signed-in account |
 | **Library** | The games the account has starred, paged and filterable, and this machine's own record of what it launched |
 | **Sessions** | Every launch this machine still has a log for, read from the client's own file: where it went, how long it lasted, and what it said when it stopped. Roblox's own tray clients are counted on their own line, because they are not launches |
 | **Friends** | The account's friends with live presence, and a Join that lands in the exact server a friend is in |
@@ -218,6 +218,17 @@ installed.
 The one thing it writes is the flag file, and only as a lease: it is put in place
 before a launch, and the previous state is restored when that client exits, when the
 launcher closes, or on the next start if the last run died.
+
+The one thing it writes on Roblox is a star. The game page can favourite a game for
+the signed-in account — one `POST` with your session and the usual XSRF dance — and
+pressing it again takes the star back. Nothing else on an account is changed: no
+votes, no friends, no follows, no messages.
+
+It also will not publish your account. The sidebar row says how many accounts are
+saved and what they are worth, never a face or a name; the Stage draws a numbered,
+masked pad and fetches no avatar; and the settings switch that reveals both is off
+until somebody turns it on. The pictures in this README and on the site follow the
+same rule, which is why the stage there is a masked mark and not somebody's render.
 
 ## Licence
 
